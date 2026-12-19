@@ -27,7 +27,7 @@ export const match = {
   ],
 };
 
-export const raju = { name: "Raju", photo: "/players/raju.jpg" };
+export const raju = { name: "Raju", photo: "/players/raju.svg" };
 
 export const season = {
   runs: 68,
@@ -43,6 +43,8 @@ export const season = {
 
 export type HomeState = "hotel" | "nets" | "night" | "bus" | "after";
 export const readinessParts = ["Study", "Rehearse", "Practice", "Recovery"] as const;
+/** What counts towards each part, in the same order. */
+export const readinessDetails = ["matchups", "overs", "nets", "sleep"];
 /** Points per part, in the order of readinessParts. They add up to the score. */
 export type Readiness = [number, number, number, number];
 
@@ -119,24 +121,21 @@ export const players: Player[] = [
 ];
 
 export const threatLabels: Record<Threat, string> = { high: "High threat", medium: "Medium threat", low: "Low threat" };
-export const getPhoto = (id: string) => `/players/${id}.jpg`;
+export const getPhoto = (id: string) => `/players/${id}.svg`;
 export const getPlayer = (id: string) => players.find((player) => player.id === id)!;
 export const mehta = getPlayer("mehta");
 export const topMatchups = ["mehta", "joshi", "nair"].map(getPlayer);
 
 /* Ground */
 
-const SHORT_SIDE = 58;
-
 export const ground = {
   ends: { kumble: "Anil Kumble End", dravid: "Rahul Dravid End" } satisfies Record<End, string>,
   shortEnds: { kumble: "Kumble End", dravid: "Dravid End" } satisfies Record<End, string>,
-  boundaries: { west: SHORT_SIDE, east: 72, dravid: 68, kumble: 70 },
+  boundaries: { west: 58, east: 72, dravid: 68, kumble: 70 },
   strip: { number: 4, metresWest: 6 },
   status: "Set by analyst · Pending until final",
   wind: "Wind light, west to east",
   outfield: "Outfield fast",
-  conditions: ["Flat deck", `Short side ${SHORT_SIDE}m`, "Dew likely"],
 };
 
 /** Leg and off for a right hand batter, given the end the bowler runs in from. */

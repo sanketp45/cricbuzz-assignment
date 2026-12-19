@@ -8,7 +8,7 @@ import { PlayerList } from "@/components/raju/PlayerList";
 import { PlayerSheet } from "@/components/raju/PlayerSheet";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { focusRing, whiteCard } from "@/components/raju/styles";
-import { ground, homeStates, topMatchups, type Player, type Readiness } from "@/lib/raju-data";
+import { homeStates, topMatchups, type Player, type Readiness } from "@/lib/raju-data";
 
 export function HotelHome({ readiness }: { readiness: Readiness }) {
   const [player, setPlayer] = useState<Player | null>(null);
@@ -34,12 +34,6 @@ export function HotelHome({ readiness }: { readiness: Readiness }) {
         </div>
         <PlayerList players={topMatchups} onSelect={setPlayer} />
       </section>
-
-      <ul aria-label="Conditions" className="flex flex-wrap gap-2">
-        {ground.conditions.map((item) => (
-          <li key={item} className="rounded-full border border-default bg-page px-2.5 py-1 text-caption text-primary">{item}</li>
-        ))}
-      </ul>
 
       {groundOpen && <GroundSheet onClose={() => setGroundOpen(false)} />}
       {player && <PlayerSheet player={player} onClose={() => setPlayer(null)} />}
