@@ -93,14 +93,11 @@ export function PlayerMatchup({ id }: { id: string }) {
           <ClipRow ids={matchup.clipIds} />
         </section>
 
-        <div className="space-y-2">
-          {id === "mehta" && (
-            <button type="button" aria-pressed={drillAdded} onClick={actions.addDrill} className={secondaryButton}>
-              {drillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
-            </button>
-          )}
-          <Link href="/ground" className={secondaryButton}>Ground plan</Link>
-        </div>
+        {id === "mehta" && (
+          <button type="button" aria-pressed={drillAdded} onClick={actions.addDrill} className={secondaryButton}>
+            {drillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
+          </button>
+        )}
       </main>
       {over && (
         <div className="sticky bottom-0 z-10 mt-auto border-t border-default bg-page p-4">

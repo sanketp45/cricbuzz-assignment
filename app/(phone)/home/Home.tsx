@@ -9,7 +9,7 @@ import { Screen } from "@/components/raju/Screen";
 import { IllustrativeLabel } from "@/components/raju/Small";
 import { Toast } from "@/components/raju/Toast";
 import { isHomeState, useProto } from "@/lib/proto-store";
-import { getReadiness, yorkerDrillToast } from "@/lib/raju-data";
+import { getReadiness, getReadinessNote, yorkerDrillToast } from "@/lib/raju-data";
 import { BusHome } from "./BusHome";
 import { DevSwitcher } from "./DevSwitcher";
 import { HotelHome } from "./HotelHome";
@@ -22,7 +22,7 @@ export function Home() {
   const showDev = params.get("demo") !== "0";
   const href = `/home?state=${state}${showDev ? "" : "&demo=0"}`;
 
-  const { ready, drillAdded, drillSeen, drillsDone, coachSignOff, homeHref, actions } = useProto();
+  const { ready, drillAdded, drillSeen, drillsDone, coachSignOff, scenariosDone, homeHref, actions } = useProto();
   const [toast, setToast] = useState(false);
   const closeToast = useCallback(() => setToast(false), [setToast]);
 
@@ -32,7 +32,9 @@ export function Home() {
 
   // A newly added drill is held back for a moment, so Raju sees the score rise.
   const fresh = drillAdded && !drillSeen;
-  const readiness = getReadiness(state, { drillAdded: drillAdded && !fresh, drillsDone, coachSignOff });
+  const progress = { drillAdded: drillAdded && !fresh, drillsDone, coachSignOff, scenariosDone };
+  const readiness = getReadiness(state, progress);
+  const note = getReadinessNote(state, progress);
   const reveal = ready && fresh && readiness !== null;
   useEffect(() => {
     if (!reveal) return;
@@ -49,9 +51,9 @@ export function Home() {
       <main className="space-y-3 p-3">
         <MatchCard state={state} />
         {/* The key skips the animation when saved progress first loads. */}
-        {state === "hotel" && <HotelHome key={String(ready)} readiness={readiness!} />}
-        {state === "nets" && <NetsHome key={String(ready)} readiness={readiness!} />}
-        {state === "night" && <NightHome key={String(ready)} readiness={readiness!} />}
+        {state === "hotel" && <HotelHome key={String(ready)} readiness={readiness!} note={note} />}
+        {state === "nets" && <NetsHome key={String(ready)} readiness={readiness!} note={note} />}
+        {state === "night" && <NightHome key={String(ready)} readiness={readiness!} note={note} />}
         {state === "bus" && <BusHome />}
         {state === "after" && <AfterHome />}
         <IllustrativeLabel />

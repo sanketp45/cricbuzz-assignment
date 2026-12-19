@@ -2,13 +2,13 @@ import Link from "next/link";
 import { PracticePlan } from "@/components/raju/PracticePlan";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
-import { homeStates, type Readiness } from "@/lib/raju-data";
+import type { Readiness } from "@/lib/raju-data";
 
-export function NetsHome({ readiness }: { readiness: Readiness }) {
+export function NetsHome({ readiness, note }: { readiness: Readiness; note: string }) {
   return (
     <>
       <section aria-label="Readiness" className={whiteCard}>
-        <ReadinessRing parts={readiness} note={homeStates.nets.note} />
+        <ReadinessRing parts={readiness} note={note} />
       </section>
       <section className={whiteCard}>
         <h2 className="text-h2 text-heading">Practice plan</h2>
@@ -18,11 +18,11 @@ export function NetsHome({ readiness }: { readiness: Readiness }) {
   );
 }
 
-export function NightHome({ readiness }: { readiness: Readiness }) {
+export function NightHome({ readiness, note }: { readiness: Readiness; note: string }) {
   return (
     <>
       <section aria-label="Readiness" className={whiteCard}>
-        <ReadinessRing parts={readiness} note={homeStates.night.note} />
+        <ReadinessRing parts={readiness} note={note} />
       </section>
       <Link href="/match-day-card" className={primaryButton}>Open match day card</Link>
     </>

@@ -22,6 +22,8 @@ export function ReadinessNow() {
 }
 
 function CheckRow({ title, detail, points, checked, onToggle }: { title: string; detail: string; points: number; checked: boolean; onToggle: () => void }) {
+  // The strike is a background line, so it can draw itself across every line of text.
+  const strike = `bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_55%] bg-no-repeat transition-[background-size,color] duration-300 motion-reduce:transition-none ${checked ? "bg-[length:100%_1.5px]" : "bg-[length:0%_1.5px]"}`;
   return (
     <li>
       <button type="button" role="checkbox" aria-checked={checked} onClick={onToggle} className={`flex min-h-16 w-full items-center gap-3 rounded-lg py-3.5 text-left ${focusRing}`}>
@@ -29,11 +31,8 @@ function CheckRow({ title, detail, points, checked, onToggle }: { title: string;
           {checked && <Icon name="check" className="size-4" />}
         </span>
         <span className="min-w-0 flex-1">
-          {/* The strike is a background line, so it can draw itself from left to right. */}
-          <span className={`bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_55%] bg-no-repeat text-body-semibold transition-[background-size,color] duration-300 motion-reduce:transition-none ${checked ? "bg-[length:100%_1.5px] text-secondary" : "bg-[length:0%_1.5px] text-primary"}`}>
-            {title}
-          </span>
-          <span className="mt-0.5 block text-caption text-secondary">{detail}</span>
+          <span className={`text-body-semibold ${strike} ${checked ? "text-secondary" : "text-primary"}`}>{title}</span>
+          <span className="mt-0.5 block text-caption text-secondary"><span className={strike}>{detail}</span></span>
         </span>
         <span className={`text-body-semibold ${checked ? "text-brand-strong" : "text-muted"}`}>+{points}</span>
       </button>

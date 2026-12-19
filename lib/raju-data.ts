@@ -54,14 +54,12 @@ export interface HomeStateData {
   label: string;
   moment: string;
   readiness: Readiness | null;
-  /** One line under the readiness heading. */
-  note?: string;
 }
 
 export const homeStates: Record<HomeState, HomeStateData> = {
-  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to toss", moment: "45 min deep study", readiness: [14, 8, 12, 14], note: "45 min deep study today. Start with Mehta, your biggest threat." },
-  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to toss", moment: "Practice plan", readiness: [18, 14, 14, 15], note: "Nets today. Tick off each drill as you finish it." },
-  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [22, 18, 18, 20], note: "Read your 5 cues once, then sleep. Nothing new tonight." },
+  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to toss", moment: "45 min deep study", readiness: [14, 8, 12, 14] },
+  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to toss", moment: "Practice plan", readiness: [18, 14, 14, 15] },
+  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [22, 18, 18, 20] },
   bus: { name: "Bus", clock: "Sat", headline: "0h 38m", label: "to phone hand in", moment: "Last look, about 10 min", readiness: null },
   after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "You 27 (16), 1/32", moment: "Match done", readiness: null },
 };
@@ -89,6 +87,31 @@ export function getReadiness(
   return [study, rehearse, Math.min(practice + extra, 100 - study - rehearse - recovery), recovery];
 }
 
+/** What to do next, from the time to the match and what is already done. */
+export function getReadinessNote(
+  state: HomeState,
+  { drillAdded, drillsDone, coachSignOff, scenariosDone }: { drillAdded: boolean; drillsDone: string[]; coachSignOff: boolean; scenariosDone: string[] },
+) {
+  const overs = 4 - scenariosDone.length;
+  const open = drills.filter((drill) => (!drill.needsAdding || drillAdded) && !drillsDone.includes(drill.id));
+  if (state === "hotel") {
+    if (!drillAdded) return "45 min deep study today. Start with Mehta, your biggest threat.";
+    if (overs) return `Yorker drill is set for Thursday nets. Next, rehearse ${overs === 4 ? "an over" : `${overs} more ${overs === 1 ? "over" : "overs"}`}.`;
+    return "Study and overs are done for today. Rest before nets.";
+  }
+  if (state === "nets") {
+    if (open.length) return `${open.length} ${open.length === 1 ? "drill" : "drills"} left at nets. Next up, ${open[0].name.toLowerCase()}.`;
+    return coachSignOff ? "Nets are done and signed off. Eat, stretch, recover." : "All drills done. Ask your coach to sign off.";
+  }
+  return overs
+    ? `Nets are over. Rehearse ${overs === 4 ? "one over" : `${overs} more ${overs === 1 ? "over" : "overs"}`} if you want, read your 5 cues, then sleep.`
+    : "All 4 overs rehearsed. Read your 5 cues once, then sleep.";
+}
+
+/** A name for how far along the score is. */
+export const getReadinessStage = (score: number) =>
+  score >= 100 ? "Match ready" : score >= 85 ? "Nearly there" : score >= 60 ? "On track" : "Getting started";
+
 export const getScore = (parts: Readiness) => parts.reduce((sum, points) => sum + points, 0);
 
 /* Mumbai players */
@@ -96,11 +119,8 @@ export const getScore = (parts: Readiness) => parts.reduce((sum, points) => sum 
 /** A sign that gives away the bowler's delivery, or the batter's shot. Illustrative. */
 export interface WatchCue {
   delivery: string;
-  /** The first part, up to the comma, is used where there is only one line. */
   cue: string;
-  clipId?: string;
-  /** The one cue to show in lists. One per player. */
-  primary?: boolean;
+  clipId: string;
 }
 
 export interface Player {
@@ -120,37 +140,35 @@ export interface Player {
 
 export const players: Player[] = [
   { id: "mehta", name: "R Mehta", role: "Left arm pace, death", threat: "high", matchup: "Faces", likelihood: 0.86, threatScore: 0.88, summary: "Left arm pace · death · yorker got you 6 times", watchFor: [
-    { delivery: "Slower ball", cue: "split fingers, ball held deep", clipId: "slow", primary: true },
+    { delivery: "Slower ball", cue: "split fingers, ball held deep", clipId: "slow" },
     { delivery: "Yorker", cue: "longer last stride, low arm", clipId: "yorker" },
     { delivery: "Bouncer", cue: "shoulder drops early", clipId: "short" },
   ] },
   { id: "rao", name: "A Rao", role: "Finisher", threat: "high", matchup: "Bowls to", likelihood: 0.58, threatScore: 0.78, summary: "Finisher · wide yorker at the death", watchFor: [
-    { delivery: "Leg side hit", cue: "front leg clears, hands drop low", clipId: "straight", primary: true },
-    { delivery: "Ramp", cue: "shuffles across early" },
+    { delivery: "Leg side hit", cue: "front leg clears, hands drop low", clipId: "straight" },
+    { delivery: "Ramp", cue: "shuffles across early", clipId: "sweep" },
   ] },
   { id: "joshi", name: "K Joshi", role: "Leg spin", threat: "medium", matchup: "Faces", likelihood: 0.66, threatScore: 0.5, summary: "Leg spin · play with the spin, no early sweep", watchFor: [
-    { delivery: "Googly", cue: "wrist faces you at release", clipId: "spin", primary: true },
-    { delivery: "Flipper", cue: "flatter arm, quicker pace" },
+    { delivery: "Googly", cue: "wrist faces you at release", clipId: "spin" },
+    { delivery: "Flipper", cue: "flatter arm, quicker pace", clipId: "beaten" },
   ] },
   { id: "nair", name: "V Nair", role: "Right arm pace, powerplay", threat: "medium", matchup: "Faces", likelihood: 0.32, threatScore: 0.43, summary: "Right arm pace · powerplay · leave wide early", watchFor: [
-    { delivery: "Inswinger", cue: "wide of the crease, angles in", clipId: "pace", primary: true },
-    { delivery: "Bouncer", cue: "shorter run up" },
+    { delivery: "Inswinger", cue: "wide of the crease, angles in", clipId: "pace" },
+    { delivery: "Bouncer", cue: "shorter run up", clipId: "short" },
   ] },
   { id: "patil", name: "S Patil", role: "Opener", threat: "medium", matchup: "Bowls to", likelihood: 0.15, threatScore: 0.62, summary: "Opener · hard length, cramp him for room", watchFor: [
-    { delivery: "Cut shot", cue: "stays back on leg stump", primary: true },
+    { delivery: "Cut shot", cue: "stays back on leg stump", clipId: "wide-yorker" },
     { delivery: "Cover drive", cue: "front foot stretches early", clipId: "drive" },
   ] },
   { id: "khan", name: "D Khan", role: "Off spin", threat: "low", matchup: "Faces", likelihood: 0.46, threatScore: 0.17, summary: "Off spin · use the feet, take the single", watchFor: [
-    { delivery: "Arm ball", cue: "seam upright, wrist stays firm", clipId: "spin", primary: true },
-    { delivery: "Flighted ball", cue: "slower run in, higher arm" },
+    { delivery: "Arm ball", cue: "seam upright, wrist stays firm", clipId: "spin" },
+    { delivery: "Flighted ball", cue: "slower run in, higher arm", clipId: "straight" },
   ] },
   { id: "iyer", name: "P Iyer", role: "Medium pace", threat: "low", matchup: "Faces", likelihood: 0.8, threatScore: 0.22, summary: "Medium pace · wait for the slower ball", watchFor: [
-    { delivery: "Cutter", cue: "fingers roll over the ball, arm slows", clipId: "slow", primary: true },
+    { delivery: "Cutter", cue: "fingers roll over the ball, arm slows", clipId: "slow" },
     { delivery: "Bouncer", cue: "longer run up", clipId: "short" },
   ] },
 ];
-
-export const getPrimaryCue = (player: Player) => player.watchFor.find((cue) => cue.primary)!;
 
 export const threatLabels: Record<Threat, string> = { high: "High threat", medium: "Medium threat", low: "Low threat" };
 export const getPhoto = (id: string) => `/players/${id}.svg`;
@@ -278,6 +296,8 @@ export const clips = [
   { id: "spin", title: "Beaten by the turn", detail: "Spin · Middle overs", length: "0:13" },
   { id: "straight", title: "Straight down the ground", detail: "Big shot · Front leg clear", length: "0:11" },
   { id: "drive", title: "Drive through cover", detail: "Off side · On the up", length: "0:10" },
+  { id: "sweep", title: "Down on one knee", detail: "Big shot · Leg side", length: "0:12" },
+  { id: "beaten", title: "Beaten by pace off the pitch", detail: "Quicker ball · Middle overs", length: "0:09" },
 ].map((clip) => ({ ...clip, image: `/clips/${clip.id}.jpg` }));
 export const getClips = (ids: string[]) => ids.flatMap((id) => clips.filter((clip) => clip.id === id));
 

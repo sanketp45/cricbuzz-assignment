@@ -17,7 +17,10 @@ export function Clips() {
   const zone = zoneNames.get(params.get("zone") ?? "");
   const id = params.get("bowler") ?? "";
   const player = players.find((item) => item.id === id) ?? mehta;
-  const list = getClips(matchups[player.id].clipIds);
+  // The clip you tapped comes first.
+  const first = params.get("clip");
+  const ids = [...matchups[player.id].clipIds, ...player.watchFor.map((cue) => cue.clipId)];
+  const list = getClips([...new Set(first && ids.includes(first) ? [first, ...ids] : ids)]);
   return (
     <Screen grey>
       <ScreenHeader title="Clips" previous />

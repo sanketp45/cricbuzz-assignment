@@ -2,14 +2,13 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { raoShare } from "./faceTheOver.ts";
 import { countShots, getSpikes, getZoneRuns, matchups, raoShots, type ShotFilter } from "./matchups.ts";
-import { clips, players } from "./raju-data.ts";
+import { clips, getReadinessNote, getReadinessStage, players } from "./raju-data.ts";
 
-test("every player has a matchup, one primary cue and real clips", () => {
+test("every player has a matchup and real clips", () => {
   assert.deepEqual(Object.keys(matchups).sort(), players.map((p) => p.id).sort());
   for (const player of players) {
-    assert.equal(player.watchFor.filter((cue) => cue.primary).length, 1, player.id);
     assert.equal(matchups[player.id].kind, player.matchup === "Faces" ? "bowler" : "batter");
-    for (const id of [...matchups[player.id].clipIds, ...player.watchFor.flatMap((cue) => cue.clipId ?? [])]) assert.ok(clips.some((clip) => clip.id === id), id);
+    for (const id of [...matchups[player.id].clipIds, ...player.watchFor.map((cue) => cue.clipId)]) assert.ok(clips.some((clip) => clip.id === id), id);
   }
 });
 
@@ -42,4 +41,18 @@ test("Rao's zones are the shares used in Face the over", () => {
   const share = getZoneRuns(raoShots).zones.map((zone) => zone.share);
   assert.deepEqual(share, [6, 9, 24, 21, 15, 11, 8, 6]);
   assert.deepEqual([share[1] + share[2], share[3] + share[4], share[5] + share[6], share[7] + share[0]], [0, 1, 2, 3].map(raoShare));
+});
+
+test("readiness text follows the stage and the progress", () => {
+  const start = { drillAdded: false, drillsDone: [] as string[], coachSignOff: false, scenariosDone: [] as string[] };
+  const all = ["bat-first", "bat-chase", "bowl-first", "bowl-chase"];
+  assert.match(getReadinessNote("hotel", start), /Start with Mehta/);
+  assert.match(getReadinessNote("hotel", { ...start, drillAdded: true }), /rehearse an over/);
+  assert.match(getReadinessNote("hotel", { ...start, drillAdded: true, scenariosDone: all.slice(1) }), /1 more over\./);
+  assert.match(getReadinessNote("nets", start), /^2 drills left.*googly reads/);
+  assert.match(getReadinessNote("nets", { ...start, drillAdded: true }), /^3 drills left.*yorker drill/);
+  assert.match(getReadinessNote("nets", { ...start, drillsDone: ["spin", "wide"] }), /sign off/);
+  assert.match(getReadinessNote("nets", { ...start, drillsDone: ["spin", "wide"], coachSignOff: true }), /recover/);
+  assert.match(getReadinessNote("night", { ...start, scenariosDone: all }), /All 4 overs/);
+  assert.deepEqual([48, 61, 89, 100].map(getReadinessStage), ["Getting started", "On track", "Nearly there", "Match ready"]);
 });

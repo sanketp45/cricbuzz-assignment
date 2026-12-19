@@ -5,9 +5,9 @@ import { Icon } from "@/components/raju/Icons";
 import { PlayerList } from "@/components/raju/PlayerList";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { focusRing, whiteCard } from "@/components/raju/styles";
-import { homeStates, topMatchups, type Readiness } from "@/lib/raju-data";
+import { topMatchups, type Readiness } from "@/lib/raju-data";
 
-export function HotelHome({ readiness }: { readiness: Readiness }) {
+export function HotelHome({ readiness, note }: { readiness: Readiness; note: string }) {
   const tile = `flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-page text-body-medium text-primary shadow-xs ${focusRing}`;
 
   return (
@@ -19,7 +19,7 @@ export function HotelHome({ readiness }: { readiness: Readiness }) {
       </div>
 
       <section aria-label="Readiness" className={whiteCard}>
-        <ReadinessRing parts={readiness} note={homeStates.hotel.note} />
+        <ReadinessRing parts={readiness} note={note} />
       </section>
 
       <section className="rounded-xl bg-page px-4 pt-1 pb-1 shadow-xs">

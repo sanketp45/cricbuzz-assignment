@@ -5,8 +5,9 @@ import { countShots, getSpikes, getZoneRuns, type ShotData, type ShotFilter } fr
 import { heatColor, HeatLegend } from "./heat";
 import { ConfidenceBadge, FilterChips, UnderlineTabs } from "./Small";
 
-const C = 170;
-const ROPE = 98;
+// The drawing is never wider than its box, so 12px text stays at least 12px on screen.
+const C = 150;
+const ROPE = 84;
 const point = (reach: number, turn: number) => {
   const angle = turn * 2 * Math.PI - Math.PI / 2;
   return [C + ROPE * reach * Math.cos(angle), C + ROPE * reach * Math.sin(angle)].map((n) => Number(n.toFixed(1)));
@@ -37,7 +38,7 @@ export function ShotMap({ name, data }: { name: string; data: ShotData }) {
       <svg
         role="img"
         aria-label={`${wheel ? "Wagon wheel" : "Spike graph"}, ${name}. ${zones.map((zone) => `${zone.name} ${zone.runs} runs`).join(", ")}.`}
-        viewBox="-4 40 352 268"
+        viewBox="0 30 300 240"
         className="block w-full"
       >
         <circle cx={C} cy={C} r={ROPE} fill="var(--color-bg-brand-subtle)" />
@@ -69,12 +70,16 @@ export function ShotMap({ name, data }: { name: string; data: ShotData }) {
 
         {zones.map((zone, i) => {
           const turn = (i + 0.5) / zones.length;
-          const [x, y] = point(1.2, turn);
+          const [edgeX, edgeY] = point(1, turn);
+          const x = edgeX + (turn < 0.5 ? 10 : -10);
+          const below = turn > 0.25 && turn < 0.75;
+          const side = Math.abs(edgeY - C) < ROPE / 2;
+          const y = edgeY + (side ? (below ? 4 : -8) : below ? 18 : -22);
           const [inX, inY] = point(0.68, turn);
           const dark = Math.ceil((zone.runs / max) * 8) <= 5;
           return (
             <g key={zone.name}>
-              <text x={x} y={turn > 0.25 && turn < 0.75 ? y + 6 : y - 8} textAnchor={turn < 0.5 ? "start" : "end"} className="fill-(--color-text-primary) text-caption">
+              <text x={x} y={y} textAnchor={turn < 0.5 ? "start" : "end"} className="fill-(--color-text-primary) text-caption">
                 <tspan x={x}>{zone.name}</tspan>
                 <tspan x={x} dy="15" fontWeight="600">{zone.share}%</tspan>
               </text>

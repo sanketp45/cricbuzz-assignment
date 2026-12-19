@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { readinessDetails, readinessParts, type Readiness } from "@/lib/raju-data";
+import { getReadinessStage, readinessDetails, readinessParts, type Readiness } from "@/lib/raju-data";
 import { variants, type ReadinessVariant } from "./variants";
 
 /** Moves to new values over 600ms. Jumps straight there with reduced motion. */
@@ -81,7 +81,8 @@ export function ReadinessRing({ parts, note, variant = variants.readinessRing }:
           <div>
             <p className="text-caption tracking-widest text-secondary uppercase">Readiness score</p>
             <p data-testid="readiness" className="text-display-score text-heading">{score}</p>
-            <p className="text-body text-primary"><strong className="font-semibold">{100 - score}</strong> left to match ready</p>
+            <p className="text-body-semibold text-primary">{getReadinessStage(total)}</p>
+            {score < 100 && <p className="text-body text-secondary">{100 - score} left to match ready</p>}
           </div>
         </div>
         <dl className="mt-5 space-y-3">
