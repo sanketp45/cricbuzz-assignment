@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CueList } from "@/components/raju/CueList";
 import { FeedbackCard } from "@/components/raju/FeedbackCard";
 import { GroundMap } from "@/components/raju/GroundMap";
-import { MatchHero } from "@/components/raju/MatchHero";
+import { MatchCard } from "@/components/raju/MatchCard";
 import { PitchMap } from "@/components/raju/PitchMap";
 import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
@@ -71,11 +71,11 @@ export function Lab() {
         </p>
       </section>
       <section className={section}>
-        <SectionHeader title="MatchHero" />
-        <div className="space-y-3">
-          <MatchHero state="hotel" />
-          <MatchHero state="bus" />
-          <MatchHero state="after" />
+        <SectionHeader title="MatchCard" />
+        <div className="-mx-4 space-y-3 bg-section p-4">
+          <MatchCard state="hotel" />
+          <MatchCard state="bus" />
+          <MatchCard state="after" />
         </div>
       </section>
       <section className={section}>

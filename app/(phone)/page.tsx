@@ -11,7 +11,7 @@ const score = getReadiness("hotel", { yorkerDrillAdded: false, drillsDone: [], c
 
 const flow = [
   `Home, two days out. Readiness is ${score}.`,
-  "Tap R Mehta in the chart or the top matchups.",
+  "Tap R Mehta in Top threats.",
   "Tap Face the over vs Mehta.",
   "Play 6 balls and read the feedback.",
   "Tap Add yorker drill.",
@@ -21,6 +21,8 @@ const flow = [
 const screens = [
   { href: "/home?state=hotel", title: "Home, hotel", detail: "Two days out, deep study" },
   { href: "/home?state=bus", title: "Home, bus", detail: "Last look before phone hand in" },
+  { href: "/matchups", title: "Matchups", detail: "Threat chart and every player" },
+  { href: "/practice", title: "Practice", detail: "Drills that raise readiness" },
   { href: "/matchups/mehta", title: "Matchup detail", detail: "Raju vs R Mehta" },
   { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal, broadcast mode" },
   { href: "/match-day-card", title: "Match day card", detail: "5 cues a side, quiz and print" },

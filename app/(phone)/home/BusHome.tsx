@@ -5,7 +5,7 @@ import { CueList } from "@/components/raju/CueList";
 import { Icon } from "@/components/raju/Icons";
 import { SideToggle } from "@/components/raju/SideToggle";
 import { SectionHeader } from "@/components/raju/Small";
-import { primaryButton, secondaryButton } from "@/components/raju/styles";
+import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { Toast } from "@/components/raju/Toast";
 import { useShareCues } from "@/components/raju/useShareCues";
 import { useProto } from "@/lib/proto-store";
@@ -15,12 +15,12 @@ export function BusHome() {
   const { side, end } = useProto();
   const { share, message, setMessage } = useShareCues();
   return (
-    <div className="space-y-5 px-4 py-4">
-      <div className="flex gap-3 rounded-2xl bg-inverse p-4 text-inverse">
+    <>
+      <div className="flex gap-3 rounded-xl bg-inverse p-4 text-inverse">
         <Icon name="alert" className="mt-0.5 size-6" />
         <p className="text-body-semibold">{handInWarning}</p>
       </div>
-      <section>
+      <section className={whiteCard}>
         <SectionHeader title="Your 5 cues" aside={homeStates.bus.moment} />
         <SideToggle />
         <div className="mt-1"><CueList large cues={getCues(side, end)} /></div>
@@ -34,6 +34,6 @@ export function BusHome() {
         <button type="button" onClick={share} className={secondaryButton}>Share with coach</button>
       </div>
       {message && <Toast message={message} onDone={() => setMessage(null)} />}
-    </div>
+    </>
   );
 }

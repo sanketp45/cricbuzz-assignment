@@ -1,9 +1,9 @@
 import { ILLUSTRATIVE, OVER_BALLS, threatLabels, type PlayedBall, type Threat } from "@/lib/raju-data";
 import { focusRing } from "./styles";
 
-export function IllustrativeLabel({ onGreen = false }: { onGreen?: boolean }) {
+export function IllustrativeLabel() {
   return (
-    <span className={`shrink-0 rounded-full border px-2 py-0.5 text-caption ${onGreen ? "border-(--color-bg-overlay-white-20) text-inverse" : "border-default text-secondary"}`}>
+    <span className="inline-block shrink-0 rounded-full border border-strong px-2 py-0.5 text-caption text-muted">
       {ILLUSTRATIVE}
     </span>
   );
@@ -23,15 +23,18 @@ export function ConfidenceBadge({ children }: { children: React.ReactNode }) {
 }
 
 const threatClasses: Record<Threat, string> = {
-  high: "bg-threat-high text-inverse",
-  medium: "bg-threat-medium text-on-light",
-  low: "bg-threat-low text-on-light",
+  high: "bg-danger-subtle text-danger",
+  medium: "bg-warning-subtle text-warning",
+  low: "bg-muted text-muted",
 };
+
+const threatShort: Record<Threat, string> = { high: "HIGH", medium: "MED", low: "LOW" };
 
 export function ThreatPill({ threat }: { threat: Threat }) {
   return (
-    <span className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-caption-semibold ${threatClasses[threat]}`}>
-      {threatLabels[threat]}
+    <span className={`inline-flex shrink-0 rounded-md px-1.5 py-0.5 text-caption-bold ${threatClasses[threat]}`}>
+      <span aria-hidden="true">{threatShort[threat]}</span>
+      <span className="sr-only">{threatLabels[threat]}</span>
     </span>
   );
 }

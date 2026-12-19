@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Home" };
 export default function HomePage() {
   // The state is in the query string, so it is only known in the browser.
   return (
-    <Suspense fallback={<div className="h-44 bg-brand-strong" />}>
+    <Suspense fallback={<div className="h-14 bg-brand" />}>
       <Home />
     </Suspense>
   );

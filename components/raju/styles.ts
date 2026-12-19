@@ -10,4 +10,6 @@ export const focusOnGreen =
 /* The strong green keeps small white labels at AA contrast. */
 export const primaryButton = `${base} ${focusRing} bg-brand-strong text-inverse active:opacity-90`;
 export const secondaryButton = `${base} ${focusRing} border border-strong bg-page text-primary active:bg-muted`;
+/** White card for grey pages. */
+export const whiteCard = "rounded-xl bg-page p-4 shadow-xs";
 export const card = "rounded-2xl border border-default bg-subtle p-4";

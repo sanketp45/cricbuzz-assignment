@@ -54,9 +54,17 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `--color-text-brand-strong` | `text-brand-strong` | Small green text, passes AA on white |
 | `--color-text-on-light` | `text-on-light` | Text on amber and light green fills, same in both themes |
 | `--color-bg-data-muted` | `bg-data-muted` | Chart bars that are not the highlight |
+| `--color-text-danger`, `-warning` | `text-danger`, `text-warning` | Red and amber text on light fills |
+| `--color-bg-danger-subtle`, `-warning-subtle` | `bg-danger-subtle`, `bg-warning-subtle` | Threat badges |
+| `--color-bg-info` | `bg-info` | Format badge |
+| `--color-bg-strip` | `bg-strip` | Action strip on the match card |
 | `--color-threat-high`, `-medium`, `-low` | `bg-threat-*`, `border-threat-*` | Threat level: red, amber, grey |
 | `--color-heat-1` to `--color-heat-8` | `bg-heat-1` to `bg-heat-8` | Heat maps and pitch maps, fewest to most |
 | `--color-broadcast-*` (6) | none | Dark values used by `data-theme="broadcast"`, which remaps the tokens above |
+
+## Images
+
+`public/teams/` holds the real club logos (trademarks of their owners, from Wikipedia). `public/players/` holds stock portraits from randomuser.me. They do not show the made up players they stand in for.
 
 `text-body` is a type style, so the body text color uses `text-body-color`.
 

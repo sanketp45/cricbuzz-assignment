@@ -10,10 +10,10 @@ export function DevSwitcher({ state }: { state: HomeState }) {
   const { actions } = useProto();
   const chip = `flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-caption ${focusRing}`;
   return (
-    <nav aria-label="Demo controls" className="border-t border-divider px-2 pt-1 pb-3">
+    <nav aria-label="Demo controls" className="px-2 pb-2">
       <div className="flex justify-between">
         {(Object.keys(homeStates) as HomeState[]).map((key) => (
-          <Link key={key} href={`/home?state=${key}`} replace aria-current={key === state ? "page" : undefined} className={`${chip} ${key === state ? "font-semibold text-primary underline underline-offset-4" : "text-secondary"}`}>
+          <Link key={key} href={`/home?state=${key}`} replace aria-current={key === state ? "page" : undefined} className={`${chip} ${key === state ? "font-semibold text-primary underline underline-offset-4" : "text-muted"}`}>
             {homeStates[key].name}
           </Link>
         ))}

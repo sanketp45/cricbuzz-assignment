@@ -45,7 +45,7 @@ function Arcs({ values, d }: { values: number[]; d: string }) {
   );
 }
 
-export function ReadinessRing({ parts, variant = variants.readinessRing }: { parts: Readiness; variant?: ReadinessVariant }) {
+export function ReadinessRing({ parts, note, variant = variants.readinessRing }: { parts: Readiness; note?: string; variant?: ReadinessVariant }) {
   const values = useAnimated(parts);
   const score = Math.round(values.reduce((a, b) => a + b, 0));
   const total = parts.reduce((a, b) => a + b, 0);
@@ -68,6 +68,32 @@ export function ReadinessRing({ parts, variant = variants.readinessRing }: { par
       ))}
     </dl>
   );
+
+  if (variant === "solid") {
+    return (
+      <div className="flex items-center gap-4">
+        <div className="relative size-19 shrink-0">
+          <svg role="img" aria-label={label} viewBox="0 0 76 76" className="block w-full -rotate-90 fill-none" strokeWidth="7">
+            <circle cx="38" cy="38" r="34" stroke="var(--color-border-divider)" />
+            <circle cx="38" cy="38" r="34" pathLength="100" stroke="var(--color-bg-brand)" strokeLinecap="round" strokeDasharray={`${values.reduce((a, b) => a + b, 0)} 100`} />
+          </svg>
+          <span data-testid="readiness" className="absolute inset-0 flex items-center justify-center text-display-score text-heading">{score}</span>
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-h2 text-heading">Readiness</h2>
+          {note && <p className="text-body text-secondary">{note}</p>}
+          <dl className="mt-1 grid grid-cols-2 gap-x-2">
+            {readinessParts.map((part, i) => (
+              <div key={part} className="flex gap-1 text-caption text-secondary">
+                <dt>{part}</dt>
+                <dd>{Math.round(values[i])}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    );
+  }
 
   if (variant === "bar") {
     return (

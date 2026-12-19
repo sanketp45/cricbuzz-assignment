@@ -15,10 +15,19 @@ export const ILLUSTRATIVE = "Illustrative data";
 export const match = {
   number: "Match 14",
   venue: "M Chinnaswamy Stadium",
+  league: "Indian T20 League",
+  format: "T20",
+  venueShort: "Chinnaswamy, Bengaluru",
   start: "Sat 7:30 PM",
   home: "BLR",
   away: "MUM",
+  teams: [
+    { code: "BLR", name: "Bangalore", logo: "/teams/blr.png" },
+    { code: "MUM", name: "Mumbai", logo: "/teams/mum.png" },
+  ],
 };
+
+export const raju = { name: "Raju", photo: "/players/raju.jpg" };
 
 export const season = {
   runs: 68,
@@ -29,7 +38,6 @@ export const season = {
   hand: "Right hand bat",
   basis: "Based on 3 innings, 48 balls faced",
 };
-export const seasonLine = `${season.runs} runs · SR ${season.strikeRate} · ${season.wickets} wkts · Eco ${season.economy}`;
 
 /* Home states and readiness */
 
@@ -46,12 +54,14 @@ export interface HomeStateData {
   label: string;
   moment: string;
   readiness: Readiness | null;
+  /** One line under the readiness heading. */
+  note?: string;
 }
 
 export const homeStates: Record<HomeState, HomeStateData> = {
-  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to toss", moment: "45 min deep study", readiness: [16, 10, 8, 14] },
-  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to toss", moment: "Practice plan", readiness: [18, 14, 14, 15] },
-  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [22, 18, 18, 20] },
+  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to toss", moment: "45 min deep study", readiness: [14, 8, 12, 14], note: "45 min deep study today. Start with Mehta, your biggest threat." },
+  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to toss", moment: "Practice plan", readiness: [18, 14, 14, 15], note: "Nets today. Tick off each drill as you finish it." },
+  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [22, 18, 18, 20], note: "Read your 5 cues once, then sleep. Nothing new tonight." },
   bus: { name: "Bus", clock: "Sat", headline: "0h 38m", label: "to phone hand in", moment: "Last look, about 10 min", readiness: null },
   after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "Raju 27 (16), 1/32", moment: "Match done", readiness: null },
 };
@@ -91,37 +101,42 @@ export interface Player {
   /** 0 to 1, for the threat scatter. */
   likelihood: number;
   threatScore: number;
+  /** One line for lists. */
+  summary: string;
   plan: string;
   similar: string;
   href?: string;
 }
 
 export const players: Player[] = [
-  { id: "mehta", name: "R Mehta", role: "Left arm pace, death", threat: "high", matchup: "Faces", likelihood: 0.86, threatScore: 0.88, plan: "Deep in the crease. Dig out the yorker and run.", similar: "No head to head yet, it is Raju's debut season. Numbers use similar left arm pace bowlers, domestic cricket included.", href: "/matchups/mehta" },
-  { id: "rao", name: "A Rao", role: "Finisher", threat: "high", matchup: "Bowls to", likelihood: 0.58, threatScore: 0.78, plan: "Wide yorker at the death. Keep it away from his leg side.", similar: "No head to head yet. Uses similar right hand finishers." },
-  { id: "joshi", name: "K Joshi", role: "Leg spin", threat: "medium", matchup: "Faces", likelihood: 0.66, threatScore: 0.5, plan: "Play the googly with the spin. No sweep early.", similar: "No head to head yet. Uses similar leg spinners." },
-  { id: "nair", name: "V Nair", role: "Right arm pace, powerplay", threat: "medium", matchup: "Faces", likelihood: 0.32, threatScore: 0.43, plan: "Leave the ball that swings away. Score straight.", similar: "No head to head yet. Uses similar new ball bowlers." },
-  { id: "patil", name: "S Patil", role: "Opener", threat: "medium", matchup: "Bowls to", likelihood: 0.15, threatScore: 0.62, plan: "Hit a hard length and cramp him for room.", similar: "No head to head yet. Uses similar attacking openers." },
-  { id: "khan", name: "D Khan", role: "Off spin", threat: "low", matchup: "Faces", likelihood: 0.46, threatScore: 0.17, plan: "Use the feet and take the single down the ground.", similar: "No head to head yet. Uses similar off spinners." },
-  { id: "iyer", name: "P Iyer", role: "Medium pace", threat: "low", matchup: "Faces", likelihood: 0.8, threatScore: 0.22, plan: "Wait for the slower ball and hit through the line.", similar: "No head to head yet. Uses similar medium pacers." },
+  { id: "mehta", name: "R Mehta", role: "Left arm pace, death", threat: "high", matchup: "Faces", likelihood: 0.86, threatScore: 0.88, summary: "Left arm pace · death · yorker got you 6 times", plan: "Deep in the crease. Dig out the yorker and run.", similar: "No head to head yet, it is Raju's debut season. Numbers use similar left arm pace bowlers, domestic cricket included.", href: "/matchups/mehta" },
+  { id: "rao", name: "A Rao", role: "Finisher", threat: "high", matchup: "Bowls to", likelihood: 0.58, threatScore: 0.78, summary: "Finisher · wide yorker at the death", plan: "Wide yorker at the death. Keep it away from his leg side.", similar: "No head to head yet. Uses similar right hand finishers." },
+  { id: "joshi", name: "K Joshi", role: "Leg spin", threat: "medium", matchup: "Faces", likelihood: 0.66, threatScore: 0.5, summary: "Leg spin · play with the spin, no early sweep", plan: "Play the googly with the spin. No sweep early.", similar: "No head to head yet. Uses similar leg spinners." },
+  { id: "nair", name: "V Nair", role: "Right arm pace, powerplay", threat: "medium", matchup: "Faces", likelihood: 0.32, threatScore: 0.43, summary: "Right arm pace · powerplay · leave wide early", plan: "Leave the ball that swings away. Score straight.", similar: "No head to head yet. Uses similar new ball bowlers." },
+  { id: "patil", name: "S Patil", role: "Opener", threat: "medium", matchup: "Bowls to", likelihood: 0.15, threatScore: 0.62, summary: "Opener · hard length, cramp him for room", plan: "Hit a hard length and cramp him for room.", similar: "No head to head yet. Uses similar attacking openers." },
+  { id: "khan", name: "D Khan", role: "Off spin", threat: "low", matchup: "Faces", likelihood: 0.46, threatScore: 0.17, summary: "Off spin · use the feet, take the single", plan: "Use the feet and take the single down the ground.", similar: "No head to head yet. Uses similar off spinners." },
+  { id: "iyer", name: "P Iyer", role: "Medium pace", threat: "low", matchup: "Faces", likelihood: 0.8, threatScore: 0.22, summary: "Medium pace · wait for the slower ball", plan: "Wait for the slower ball and hit through the line.", similar: "No head to head yet. Uses similar medium pacers." },
 ];
 
 export const threatLabels: Record<Threat, string> = { high: "High threat", medium: "Medium threat", low: "Low threat" };
+export const getPhoto = (id: string) => `/players/${id}.jpg`;
 export const getPlayer = (id: string) => players.find((player) => player.id === id)!;
 export const mehta = getPlayer("mehta");
-export const topMatchups = ["mehta", "rao", "joshi"].map(getPlayer);
+export const topMatchups = ["mehta", "joshi", "nair"].map(getPlayer);
 
 /* Ground */
+
+const SHORT_SIDE = 58;
 
 export const ground = {
   ends: { kumble: "Anil Kumble End", dravid: "Rahul Dravid End" } satisfies Record<End, string>,
   shortEnds: { kumble: "Kumble End", dravid: "Dravid End" } satisfies Record<End, string>,
-  boundaries: { west: 58, east: 72, dravid: 68, kumble: 70 },
+  boundaries: { west: SHORT_SIDE, east: 72, dravid: 68, kumble: 70 },
   strip: { number: 4, metresWest: 6 },
   status: "Set by analyst · Pending until final",
   wind: "Wind light, west to east",
   outfield: "Outfield fast",
-  conditions: ["Flat deck", "Short boundaries", "Dew likely"],
+  conditions: ["Flat deck", `Short side ${SHORT_SIDE}m`, "Dew likely"],
 };
 
 /** Leg and off for a right hand batter, given the end the bowler runs in from. */

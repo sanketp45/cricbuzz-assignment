@@ -14,14 +14,16 @@ export function scrollToTop() {
 }
 
 /** Page wrapper: starts at the top each visit and slides in. */
-export function Screen({ from = "right", broadcast = false, children }: {
+export function Screen({ from = "right", broadcast = false, grey = false, children }: {
   from?: "left" | "right";
   broadcast?: boolean;
+  /** Grey page, for screens built from white cards. */
+  grey?: boolean;
   children: React.ReactNode;
 }) {
   useEffect(scrollToTop, []);
   return (
-    <div data-theme={broadcast ? "broadcast" : undefined} className="flex flex-1 flex-col bg-page text-primary">
+    <div data-theme={broadcast ? "broadcast" : undefined} className={`flex flex-1 flex-col text-primary ${grey ? "bg-section" : "bg-page"}`}>
       <div className={`flex flex-1 flex-col ${from === "left" ? "motion-safe:animate-enter-left" : "motion-safe:animate-enter-right"}`}>
         {children}
       </div>

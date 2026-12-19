@@ -1,6 +1,6 @@
 /** Change a value here to switch the version used in every screen. Compare them at /lab. */
 export const variantOptions = {
-  readinessRing: ["ring", "gauge", "bar"],
+  readinessRing: ["solid", "ring", "gauge", "bar"],
   probabilityBars: ["thick", "thin"],
   feedbackCard: ["expanded", "compact"],
 } as const;
@@ -14,7 +14,7 @@ export const variants: {
   probabilityBars: BarsVariant;
   feedbackCard: FeedbackVariant;
 } = {
-  readinessRing: "ring",
+  readinessRing: "solid",
   probabilityBars: "thick",
   feedbackCard: "expanded",
 };

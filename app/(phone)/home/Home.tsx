@@ -2,8 +2,11 @@
 
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { MatchHero } from "@/components/raju/MatchHero";
+import { AppHeader } from "@/components/raju/AppHeader";
+import { BottomNav } from "@/components/raju/BottomNav";
+import { MatchCard } from "@/components/raju/MatchCard";
 import { Screen } from "@/components/raju/Screen";
+import { IllustrativeLabel } from "@/components/raju/Small";
 import { Toast } from "@/components/raju/Toast";
 import { isHomeState, useProto } from "@/lib/proto-store";
 import { getReadiness, yorkerDrillToast } from "@/lib/raju-data";
@@ -41,17 +44,20 @@ export function Home() {
   }, [reveal, actions]);
 
   return (
-    <Screen from="left" key={state}>
-      <MatchHero state={state} />
-      <main className="flex-1">
+    <Screen grey from="left" key={state}>
+      <AppHeader title="Match prep" />
+      <main className="space-y-3 p-3">
+        <MatchCard state={state} />
         {/* The key skips the animation when saved progress first loads. */}
         {state === "hotel" && <HotelHome key={String(ready)} readiness={readiness!} />}
         {state === "nets" && <NetsHome key={String(ready)} readiness={readiness!} />}
         {state === "night" && <NightHome key={String(ready)} readiness={readiness!} />}
         {state === "bus" && <BusHome />}
         {state === "after" && <AfterHome />}
+        <IllustrativeLabel />
       </main>
       {showDev && <DevSwitcher state={state} />}
+      <BottomNav current="Home" />
       {toast && <Toast message={yorkerDrillToast} onDone={closeToast} />}
     </Screen>
   );

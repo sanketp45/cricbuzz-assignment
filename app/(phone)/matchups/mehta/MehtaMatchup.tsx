@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Avatar } from "@/components/raju/Avatar";
 import { GroundSheet } from "@/components/raju/GroundSheet";
 import { Icon } from "@/components/raju/Icons";
 import { PitchMap } from "@/components/raju/PitchMap";
@@ -19,8 +20,9 @@ export function MehtaMatchup() {
       <ScreenHeader title="Raju vs R Mehta" />
       <main className="space-y-8 px-4 py-5">
         <section>
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-body text-secondary">{mehta.role}</p>
+          <div className="flex items-center gap-3">
+            <Avatar id={mehta.id} className="size-12" />
+            <p className="flex-1 text-body text-secondary">{mehta.role}</p>
             <ThreatPill threat={mehta.threat} />
           </div>
           <dl className="my-4 grid grid-cols-3 divide-x divide-(--color-border-default) border-y border-default py-3">

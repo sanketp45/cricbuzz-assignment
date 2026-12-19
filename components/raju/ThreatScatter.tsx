@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { players, type Player, type Threat } from "@/lib/raju-data";
-import { ConfidenceBadge, ThreatPill } from "./Small";
+import { players, threatLabels, type Player, type Threat } from "@/lib/raju-data";
+import { ConfidenceBadge } from "./Small";
 import { focusRing } from "./styles";
 
 const dot: Record<Threat, { fill: string; outline: string }> = {
@@ -42,7 +42,14 @@ export function ThreatScatter({ onSelect }: { onSelect: (player: Player) => void
       </div>
       <p aria-hidden="true" className="mt-1 pl-5 text-center text-caption text-secondary">How likely he faces them</p>
       <figcaption className="mt-3 space-y-2">
-        <div className="flex flex-wrap gap-2"><ThreatPill threat="high" /><ThreatPill threat="medium" /><ThreatPill threat="low" /></div>
+        <ul aria-label="Threat colors" className="flex gap-4 text-caption text-secondary">
+          {(["high", "medium", "low"] as const).map((threat) => (
+            <li key={threat} className="flex items-center gap-1.5">
+              <span aria-hidden="true" className={`size-3 rounded-full ${dot[threat].fill}`} />
+              {threatLabels[threat]}
+            </li>
+          ))}
+        </ul>
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-secondary">
           <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full bg-(--color-text-secondary)" />Raju bats vs them</span>
           <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full border-3 border-(--color-text-secondary)" />Raju bowls to them</span>
