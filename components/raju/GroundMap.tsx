@@ -63,10 +63,10 @@ export function GroundMap({ end, onEndChange }: { end: End; onEndChange: (end: E
           <text x={67} y={labelY + 20} className="text-h2">{boundaries.west}m</text>
           <text x={258} y={labelY}>{sideName[view.east]}</text>
           <text x={258} y={labelY + 20} className="text-h2">{boundaries.east}m</text>
-          <text x={C + 24} y={62}>Kumble End</text>
-          <text x={C + 24} y={80} className="text-h2">{boundaries.kumble}m</text>
-          <text x={C + 24} y={274}>Dravid End</text>
-          <text x={C + 24} y={292} className="text-h2">{boundaries.dravid}m</text>
+          <text x={C + 30} y={62}>Kumble End</text>
+          <text x={C + 30} y={80} className="text-h2">{boundaries.kumble}m</text>
+          <text x={C + 30} y={274}>Dravid End</text>
+          <text x={C + 30} y={292} className="text-h2">{boundaries.dravid}m</text>
         </g>
       </svg>
       <p className="mt-3 text-body-semibold text-primary">
