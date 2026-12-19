@@ -1,53 +1,66 @@
 "use client";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { CueList } from "@/components/raju/CueList";
+import Image from "next/image";
+import { Avatar } from "@/components/raju/Avatar";
+import { CuesCard } from "@/components/raju/CuesCard";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
-import { SideToggle } from "@/components/raju/SideToggle";
-import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
+import { SectionHeader } from "@/components/raju/Small";
+import { secondaryButton, whiteCard } from "@/components/raju/styles";
 import { Toast } from "@/components/raju/Toast";
 import { useShareCues } from "@/components/raju/useShareCues";
 import { useProto } from "@/lib/proto-store";
-import { captain, getCues, getWatchCues, match, printNote, routine, sideLabels } from "@/lib/raju-data";
+import { captain, getWatchCues, match, printNote, routine } from "@/lib/raju-data";
 
 export function MatchDayCard() {
-  const quiz = useSearchParams().get("quiz") === "1";
-  const { side, end, watchForAdded } = useProto();
-  const cues = getCues(side, end);
+  const { watchForAdded } = useProto();
   const watch = getWatchCues(watchForAdded);
   const { share, message, setMessage } = useShareCues();
   return (
     <Screen grey>
-      <ScreenHeader title="Match day card" />
+      <ScreenHeader title="Match day card" caption={`${match.home} vs ${match.away} · ${match.start}`} />
       <main className="space-y-3 p-3 pb-6">
-        <article className={whiteCard}>
-          <div className="mb-4"><SideToggle /></div>
-          <p className="text-caption text-secondary">{match.home} vs {match.away} · {match.start}</p>
-          <h2 className="text-h1 text-heading">{sideLabels[side]}</h2>
-          {quiz && <p className="mt-1 text-body text-secondary">Say each cue out loud, then tap to check.</p>}
-          <div className="mt-1 border-b border-divider">
-            <CueList key={`${side}-${end}-${quiz}`} cues={cues} quiz={quiz} />
-          </div>
-          {watch.map(({ player, cues: watchCues }, i) => (
-            <div key={player.id} className="border-b border-divider">
-              <h3 className="mt-4 text-body-bold text-heading">Watch for: {player.name}</h3>
-              <CueList key={String(quiz)} cues={watchCues} start={cues.length + 1 + watch.slice(0, i).flatMap((item) => item.cues).length} quiz={quiz} />
-            </div>
-          ))}
-          <h3 className="mt-4 mb-1 text-body-bold text-heading">Walk out routine</h3>
-          <ol>
-            {routine.map((step, i) => <li key={step} className="text-body-relaxed text-body-color">{i + 1}. {step}</li>)}
+        <CuesCard />
+
+        {watch.length > 0 && (
+          <section aria-label="Watch for" className={whiteCard}>
+            <SectionHeader title="Watch for" />
+            <ul className="divide-y divide-(--color-border-divider)">
+              {watch.map(({ player, cues }) => (
+                <li key={player.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
+                  <Avatar id={player.id} className="size-10" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-body-semibold text-primary">{player.name}</h3>
+                    {cues.map((cue) => <p key={cue.id} className="mt-1 text-body text-secondary">{cue.text}</p>)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section aria-label="Walk out routine" className={whiteCard}>
+          <SectionHeader title="Walk out routine" />
+          <ol className="space-y-2">
+            {routine.map((step, i) => (
+              <li key={step} className="flex gap-2 text-body text-primary"><span className="w-5 shrink-0 text-body-bold text-heading">{i + 1}</span>{step}</li>
+            ))}
           </ol>
-          <h3 className="mt-4 mb-1 text-body-bold text-heading">{captain.name}</h3>
-          <p className="text-body-relaxed text-body-color">{captain.note}</p>
-        </article>
-        <div className="space-y-2">
-          <Link href={quiz ? "/match-day-card" : "/match-day-card?quiz=1"} replace scroll={false} className={primaryButton}>{quiz ? "Show all cues" : "Quiz me"}</Link>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={share} className={secondaryButton}>Share with coach</button>
-            <button type="button" onClick={() => window.print()} className={secondaryButton}>Print</button>
+        </section>
+
+        <section aria-label="Message from your captain" className={whiteCard}>
+          <SectionHeader title="Message" />
+          <div className="flex gap-3">
+            <Image src={captain.image} alt="" width={40} height={40} loading="eager" className="size-10 shrink-0 rounded-full" />
+            <div className="min-w-0 flex-1">
+              <p className="text-body-semibold text-primary">{captain.name} <span className="text-caption text-secondary">({captain.role})</span></p>
+              <p className="mt-1.5 rounded-xl rounded-tl-none bg-section px-3 py-2.5 text-body text-primary">{captain.note}</p>
+            </div>
           </div>
+        </section>
+
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={share} className={secondaryButton}>Share with coach</button>
+          <button type="button" onClick={() => window.print()} className={secondaryButton}>Print</button>
         </div>
         <p className="text-caption text-muted">{printNote}</p>
       </main>

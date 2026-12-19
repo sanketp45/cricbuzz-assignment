@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/raju/Icons";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
-import { SegmentedToggle } from "@/components/raju/Small";
+import { UnderlineTabs } from "@/components/raju/Small";
 import { primaryButton, whiteCard } from "@/components/raju/styles";
 import { inningsLabels, SCENARIO_KEYS, scenarios, type Innings, type Mode } from "@/lib/faceTheOver";
 import { scoreLine } from "@/lib/faceTheOverEngine";
@@ -28,16 +28,16 @@ export function ScenarioPicker() {
     <Screen grey>
       <ScreenHeader title="Face the over" caption="Rehearse the death overs" />
       <main className="flex-1 space-y-3 p-3">
-        <section aria-label="Choices" className={`space-y-3 ${whiteCard}`}>
-          <SegmentedToggle label="Mode" showLabel options={modes} value={mode} onChange={setMode} />
-          <SegmentedToggle
+        <section aria-label="Choices" className={`space-y-3 overflow-hidden ${whiteCard} pb-0`}>
+          <UnderlineTabs label="Mode" showLabel options={modes} value={mode} onChange={setMode} />
+          <UnderlineTabs
             label="Innings"
             showLabel
             options={(["first", "chase"] as const).map((value) => ({ value, label: inningsLabels[mode][value] }))}
             value={innings}
             onChange={setInnings}
           />
-          <SegmentedToggle label="End" showLabel options={ends} value={end} onChange={(value) => actions.update({ end: value })} />
+          <UnderlineTabs label="End" showLabel options={ends} value={end} onChange={(value) => actions.update({ end: value })} />
         </section>
 
         <section aria-label="Scenario" aria-live="polite" className={whiteCard}>

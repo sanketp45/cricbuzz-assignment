@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { raoShare } from "./faceTheOver.ts";
 import { countShots, getSpikes, getZoneRuns, matchups, raoShots, type ShotFilter } from "./matchups.ts";
-import { clips, drills, getReadiness, getReadinessNote, getReadinessStage, getScore, homeStates, players, readinessRules } from "./raju-data.ts";
+import { getQuiz } from "./quiz.ts";
+import { clips, drills, getCues, getReadiness, getReadinessNote, getReadinessStage, getScore, homeStates, players, readinessRules } from "./raju-data.ts";
 
 test("every player has a matchup and real clips", () => {
   assert.deepEqual(Object.keys(matchups).sort(), players.map((p) => p.id).sort());
@@ -73,4 +74,25 @@ test("readiness parts add up to the score, and every tick adds its points", () =
       }
     }
   }
+});
+
+test("the quiz has one fair question for each cue", () => {
+  for (const side of ["first", "chase"] as const) {
+    for (const end of ["kumble", "dravid"] as const) {
+      const quiz = getQuiz(side, end);
+      assert.deepEqual(quiz.map((item) => item.cue), getCues(side, end).map((cue) => cue.text));
+      for (const { question, options, answer, id, cue } of quiz) {
+        assert.ok(question && options.length === 3 && new Set(options).size === 3 && options[answer], id);
+        // The last word of the right answer is in the cue.
+        const key = id === "short-side" ? options[answer].split(" ")[0] : options[answer].split(" ").at(-1)!;
+        assert.ok(cue.toLowerCase().includes(key.toLowerCase()), `${id}: ${key}`);
+      }
+    }
+  }
+});
+
+test("a fully ticked Night reaches match ready", () => {
+  const parts = getReadiness("night", { drillAdded: true, drillsDone: drills.map((drill) => drill.id), coachSignOff: true })!;
+  assert.equal(getScore(parts), 100);
+  assert.equal(getReadinessStage(100), "Match ready");
 });

@@ -48,36 +48,6 @@ export function SectionHeader({ title, aside }: { title: string; aside?: React.R
   );
 }
 
-export function SegmentedToggle<T extends string>({ label, showLabel = false, options, value, onChange }: {
-  label: string;
-  showLabel?: boolean;
-  options: readonly { value: T; label: string }[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <div>
-      {showLabel && <p aria-hidden="true" className="mb-1 text-caption-semibold text-secondary">{label}</p>}
-      <div role="group" aria-label={label} className="flex rounded-xl bg-muted p-0.5">
-        {options.map((option) => {
-          const selected = option.value === value;
-          return (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onChange(option.value)}
-              className={`min-h-11 min-w-0 flex-1 rounded-lg px-2 transition-colors ${focusRing} ${selected ? "bg-page text-body-semibold text-primary shadow-sm" : "text-body text-muted"}`}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 interface PickerProps<T extends string> {
   label: string;
   options: readonly { value: T; label: string }[];
@@ -85,18 +55,21 @@ interface PickerProps<T extends string> {
   onChange: (value: T) => void;
 }
 
-/** Cricbuzz match page tabs: bold with a 4px line under the open one. */
-export function UnderlineTabs<T extends string>({ label, options, value, onChange }: PickerProps<T>) {
+/** Cricbuzz match page tabs: bold with a 4px line under the open one. Runs edge to edge inside 16px padding. */
+export function UnderlineTabs<T extends string>({ label, showLabel = false, options, value, onChange }: PickerProps<T> & { showLabel?: boolean }) {
   return (
-    <div role="group" aria-label={label} className="flex">
-      {options.map((option) => {
-        const selected = option.value === value;
-        return (
-          <button key={option.value} type="button" aria-pressed={selected} onClick={() => onChange(option.value)} className={`h-12 border-b-4 px-3 whitespace-nowrap ${focusRing} ${selected ? "border-(--color-bg-brand) text-body-bold text-brand-strong" : "border-transparent text-body-medium text-primary"}`}>
-            {option.label}
-          </button>
-        );
-      })}
+    <div>
+      {showLabel && <p aria-hidden="true" className="text-caption-semibold text-secondary">{label}</p>}
+      <div role="group" aria-label={label} className="-mx-4 flex border-b border-default px-1">
+        {options.map((option) => {
+          const selected = option.value === value;
+          return (
+            <button key={option.value} type="button" aria-pressed={selected} onClick={() => onChange(option.value)} className={`h-12 min-w-12 border-b-4 px-3 whitespace-nowrap ${focusRing} ${selected ? "border-(--color-bg-brand) text-body-bold text-brand-strong" : "border-transparent text-body-medium text-primary"}`}>
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

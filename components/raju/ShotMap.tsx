@@ -32,7 +32,7 @@ export function ShotMap({ name, data }: { name: string; data: ShotData }) {
 
   return (
     <div>
-      <div className="-mx-4 border-b border-default px-2"><UnderlineTabs label="Chart" options={views} value={view} onChange={setView} /></div>
+      <UnderlineTabs label="Chart" options={views} value={view} onChange={setView} />
       <div className="mt-1"><FilterChips label="Shots" options={filters} value={filter} onChange={setFilter} /></div>
       <svg
         role="img"

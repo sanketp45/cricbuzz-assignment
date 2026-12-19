@@ -1,6 +1,6 @@
 import { getGroundView, ground, type End } from "@/lib/raju-data";
 import { Icon } from "./Icons";
-import { SegmentedToggle } from "./Small";
+import { UnderlineTabs } from "./Small";
 
 const C = 170;
 const ROPE = 138;
@@ -21,7 +21,7 @@ export function GroundMap({ end, onEndChange }: { end: End; onEndChange: (end: E
     <div>
       <p className="text-body-semibold text-heading">End</p>
       <p className="mb-2 text-body text-secondary">Where the bowler runs in from.</p>
-      <SegmentedToggle label="End" options={endOptions} value={end} onChange={onEndChange} />
+      <UnderlineTabs label="End" options={endOptions} value={end} onChange={onEndChange} />
       <svg
         role="img"
         aria-label={`Ground, bowling from ${view.endName}. ${sideName[view.west]} ${boundaries.west} metres, the short side. ${sideName[view.east]} ${boundaries.east} metres. Kumble End ${boundaries.kumble} metres, Dravid End ${boundaries.dravid} metres.`}

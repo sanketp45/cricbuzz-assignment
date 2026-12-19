@@ -59,7 +59,7 @@ export interface HomeStateData {
 export const homeStates: Record<HomeState, HomeStateData> = {
   hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to toss", moment: "45 min deep study", readiness: [14, 8, 12, 14] },
   nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to toss", moment: "Practice plan", readiness: [18, 14, 14, 15] },
-  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [22, 18, 18, 20] },
+  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [23, 20, 19, 21] },
   bus: { name: "Bus", clock: "Sat", headline: "0h 38m", label: "to phone hand in", moment: "Last look, about 10 min", readiness: null },
   after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "You 27 (16), 1/32", moment: "Match done", readiness: null },
 };
@@ -346,7 +346,9 @@ export const routine = [
   "Say the first ball plan out loud.",
 ];
 export const captain = {
-  name: "Captain: F Shah",
+  name: "F Shah",
+  role: "Captain",
+  image: "/players/shah.svg",
   note: "Back your plan. Take it deep and we will be in the game.",
 };
 export const printNote = "Prints for the dressing room. Phones are handed in on arrival.";

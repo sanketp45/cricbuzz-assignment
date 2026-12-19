@@ -1,18 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { CueList } from "@/components/raju/CueList";
+import { CuesCard } from "@/components/raju/CuesCard";
 import { Icon } from "@/components/raju/Icons";
-import { SideToggle } from "@/components/raju/SideToggle";
-import { SectionHeader } from "@/components/raju/Small";
-import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
+import { primaryButton, secondaryButton } from "@/components/raju/styles";
 import { Toast } from "@/components/raju/Toast";
 import { useShareCues } from "@/components/raju/useShareCues";
-import { useProto } from "@/lib/proto-store";
-import { getCues, handInWarning, homeStates } from "@/lib/raju-data";
+import { handInWarning, homeStates } from "@/lib/raju-data";
 
 export function BusHome() {
-  const { side, end } = useProto();
   const { share, message, setMessage } = useShareCues();
   return (
     <>
@@ -20,18 +16,13 @@ export function BusHome() {
         <Icon name="alert" className="mt-0.5 size-6" />
         <p className="text-body-semibold">{handInWarning}</p>
       </div>
-      <section className={whiteCard}>
-        <SectionHeader title="Your 5 cues" aside={homeStates.bus.moment} />
-        <SideToggle />
-        <div className="mt-1"><CueList large cues={getCues(side, end)} /></div>
-      </section>
+      <CuesCard large note={homeStates.bus.moment} />
       <div className="space-y-2">
         <Link href="/match-day-card" className={primaryButton}>Open match day card</Link>
         <div className="grid grid-cols-2 gap-2">
-          <Link href="/match-day-card?quiz=1" className={secondaryButton}>Quiz me</Link>
+          <button type="button" onClick={share} className={secondaryButton}>Share with coach</button>
           <button type="button" onClick={() => window.print()} className={secondaryButton}>Print</button>
         </div>
-        <button type="button" onClick={share} className={secondaryButton}>Share with coach</button>
       </div>
       {message && <Toast message={message} onDone={() => setMessage(null)} />}
     </>

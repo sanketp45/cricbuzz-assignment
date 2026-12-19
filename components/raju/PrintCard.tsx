@@ -33,7 +33,7 @@ export function PrintCard() {
           <ol className="text-body-relaxed">
             {routine.map((step, i) => <li key={step}>{i + 1}. {step}</li>)}
           </ol>
-          <p className="mt-3 text-body-relaxed"><strong>{captain.name}.</strong> {captain.note}</p>
+          <p className="mt-3 text-body-relaxed"><strong>{captain.role} {captain.name}.</strong> {captain.note}</p>
           <p className="mt-3 text-caption">{printNote} {ILLUSTRATIVE}.</p>
         </section>
       ))}

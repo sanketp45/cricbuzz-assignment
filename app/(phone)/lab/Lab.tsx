@@ -8,7 +8,7 @@ import { MatchCard } from "@/components/raju/MatchCard";
 import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
-import { ConfidenceBadge, IllustrativeLabel, SectionHeader, SegmentedToggle, ThreatPill } from "@/components/raju/Small";
+import { ConfidenceBadge, IllustrativeLabel, SectionHeader, ThreatPill, UnderlineTabs } from "@/components/raju/Small";
 import { secondaryButton, whiteCard } from "@/components/raju/styles";
 import { ShotMap } from "@/components/raju/ShotMap";
 import { WatchFor } from "@/components/raju/WatchFor";
@@ -33,7 +33,7 @@ function Versions<T extends string>({ name, options, active, columns = false, re
   const title = (value: string) => value[0].toUpperCase() + value.slice(1);
   return (
     <>
-      <SegmentedToggle
+      <UnderlineTabs
         label={`${name} version`}
         options={[{ value: "all" as T | "all", label: "All" }, ...options.map((value) => ({ value, label: title(value) }))]}
         value={shown}
