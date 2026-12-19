@@ -75,7 +75,7 @@ export function UnderlineTabs<T extends string>({ label, showLabel = false, opti
 }
 
 /** Cricbuzz innings chips: a pale green pill for the open one. The tap area is taller than the pill. */
-export function FilterChips<T extends string>({ label, options, value, onChange }: PickerProps<T>) {
+export function FilterChips<T extends string>({ label, options, value, onChange }: Omit<PickerProps<T>, "value"> & { /** Empty until one is picked. */ value: T | undefined }) {
   return (
     <div role="group" aria-label={label} className="flex gap-2">
       {options.map((option) => {

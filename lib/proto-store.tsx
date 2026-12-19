@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 import type { ScenarioKey } from "./faceTheOver";
+import type { CueRating } from "./review";
 import {
   drills,
   homeStates,
@@ -21,6 +22,9 @@ export interface ProtoState {
   /** Bowlers whose watch for cues are on the match day card. */
   watchForAdded: string[];
   coachSignOff: boolean;
+  /** After the match: how each cue went, by cue id. */
+  cueFeedback: Record<string, CueRating>;
+  matchNote: string;
   end: End;
   side: Side;
   /** Goes up each time an over is started, so it begins from ball one. */
@@ -36,6 +40,8 @@ const initial: ProtoState = {
   drillsDone: [],
   watchForAdded: [],
   coachSignOff: false,
+  cueFeedback: {},
+  matchNote: "",
   end: "kumble",
   side: "first",
   overRun: 0,

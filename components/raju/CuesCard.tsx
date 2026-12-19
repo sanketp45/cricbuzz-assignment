@@ -9,7 +9,7 @@ import { SideToggle } from "./SideToggle";
 import { focusRing, whiteCard } from "./styles";
 
 /** The five cues for batting first or chasing, with a quick quiz on them. */
-export function CuesCard({ note, large }: { note?: string; large?: boolean }) {
+export function CuesCard() {
   const { side, end } = useProto();
   const [quiz, setQuiz] = useState(false);
   const cues = getCues(side, end);
@@ -19,9 +19,8 @@ export function CuesCard({ note, large }: { note?: string; large?: boolean }) {
         <h2 className="text-h2 text-heading">Your {cues.length} cues</h2>
         <button type="button" onClick={() => setQuiz(true)} className={`-mr-2 flex min-h-11 items-center rounded-lg px-2 text-body-medium text-link ${focusRing}`}>Quiz me</button>
       </div>
-      {note && <p className="text-body text-secondary">{note}</p>}
       <SideToggle />
-      <CueList cues={cues} large={large} />
+      <CueList cues={cues} />
       {quiz && <CueQuiz side={side} end={end} onClose={() => setQuiz(false)} />}
     </section>
   );

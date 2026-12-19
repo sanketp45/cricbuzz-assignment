@@ -52,16 +52,15 @@ export interface HomeStateData {
   clock: string;
   headline: string;
   label: string;
-  moment: string;
   readiness: Readiness | null;
 }
 
 export const homeStates: Record<HomeState, HomeStateData> = {
-  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to toss", moment: "45 min deep study", readiness: [14, 8, 12, 14] },
-  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to toss", moment: "Practice plan", readiness: [18, 14, 14, 15] },
-  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [23, 20, 19, 21] },
-  bus: { name: "Bus", clock: "Sat", headline: "0h 38m", label: "to phone hand in", moment: "Last look, about 10 min", readiness: null },
-  after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "You 27 (16), 1/32", moment: "Match done", readiness: null },
+  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to match start", readiness: [14, 8, 12, 14] },
+  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to match start", readiness: [18, 14, 14, 15] },
+  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 40m", label: "to match start", readiness: [23, 20, 19, 21] },
+  bus: { name: "Bus", clock: "Sat 4:52 PM", headline: "2h 38m", label: "to match start", readiness: null },
+  after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "You 27 (16), 1/32", readiness: null },
 };
 
 export const readinessRules = { yorkerDrill: 6, drillDone: 3, coachSignOff: 2 };
@@ -352,5 +351,8 @@ export const captain = {
   note: "Back your plan. Take it deep and we will be in the game.",
 };
 export const printNote = "Prints for the dressing room. Phones are handed in on arrival.";
-export const handInWarning =
-  "Phones and watches are handed to the security officer on arrival. This is your last look.";
+/** 5:30 PM on arrival, counted from the bus clock. */
+export const handIn = {
+  title: "38 min to phone hand in",
+  detail: "Phones and watches go to the security officer on arrival. This is your last look.",
+};

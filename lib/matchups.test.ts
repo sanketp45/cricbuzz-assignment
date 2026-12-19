@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { raoShare } from "./faceTheOver.ts";
 import { countShots, getSpikes, getZoneRuns, matchups, raoShots, type ShotFilter } from "./matchups.ts";
 import { getQuiz } from "./quiz.ts";
-import { clips, drills, getCues, getReadiness, getReadinessNote, getReadinessStage, getScore, homeStates, players, readinessRules } from "./raju-data.ts";
+import { batting, bowling, getTotals } from "./review.ts";
+import { clips, drills, getCues, getReadiness, getReadinessNote, getReadinessStage, getScore, homeStates, match, players, readinessRules } from "./raju-data.ts";
 
 test("every player has a matchup and real clips", () => {
   assert.deepEqual(Object.keys(matchups).sort(), players.map((p) => p.id).sort());
@@ -95,4 +96,26 @@ test("a fully ticked Night reaches match ready", () => {
   const parts = getReadiness("night", { drillAdded: true, drillsDone: drills.map((drill) => drill.id), coachSignOff: true })!;
   assert.equal(getScore(parts), 100);
   assert.equal(getReadinessStage(100), "Match ready");
+});
+
+test("every countdown runs to the match start", () => {
+  const days = ["Thu", "Fri", "Sat"];
+  const minutes = (text: string) => {
+    const [, day, hour, minute] = text.match(/^(\w+) (\d+):(\d+) PM$/)!;
+    return days.indexOf(day) * 1440 + (Number(hour) + 12) * 60 + Number(minute);
+  };
+  for (const state of ["hotel", "nets", "night", "bus"] as const) {
+    const { clock, headline, label } = homeStates[state];
+    const left = minutes(match.start) - minutes(clock);
+    const days = Math.floor(left / 1440), hours = Math.floor((left % 1440) / 60);
+    assert.equal(headline, days ? `${days}d ${String(hours).padStart(2, "0")}h` : `${hours}h ${left % 60}m`, state);
+    assert.equal(label, "to match start");
+  }
+});
+
+test("the review adds up to the match card", () => {
+  const bat = getTotals(batting), bowl = getTotals(bowling);
+  assert.equal(homeStates.after.label, `You ${bat.runs} (${bat.balls}), ${bowl.outs}/${bowl.runs}`);
+  assert.equal(bowl.balls, 24);
+  assert.ok(bat.outs <= 1);
 });

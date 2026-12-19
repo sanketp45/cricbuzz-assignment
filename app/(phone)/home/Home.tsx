@@ -10,10 +10,11 @@ import { IllustrativeLabel } from "@/components/raju/Small";
 import { Toast } from "@/components/raju/Toast";
 import { isHomeState, useProto } from "@/lib/proto-store";
 import { getReadiness, getReadinessNote, yorkerDrillToast } from "@/lib/raju-data";
+import { AfterHome } from "./AfterHome";
 import { BusHome } from "./BusHome";
 import { DevSwitcher } from "./DevSwitcher";
 import { HotelHome } from "./HotelHome";
-import { AfterHome, NetsHome, NightHome } from "./SimpleHomes";
+import { NetsHome, NightHome } from "./SimpleHomes";
 
 export function Home() {
   const params = useSearchParams();
