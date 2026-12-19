@@ -65,7 +65,7 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 
 ## Images
 
-`public/teams/` holds the real club logos (trademarks of their owners, from Wikipedia). `public/players/` holds illustrated avatars of the made up players.
+`public/teams/` holds the real club logos (trademarks of their owners, from Wikipedia). `public/players/` holds illustrated avatars of the made up players, and `public/clips/` illustrated clip banners.
 
 `text-body` is a type style, so the body text color uses `text-body-color`.
 

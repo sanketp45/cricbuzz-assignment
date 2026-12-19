@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { Avatar } from "@/components/raju/Avatar";
+import { ClipRow } from "@/components/raju/ClipRow";
 import { Icon } from "@/components/raju/Icons";
 import { PitchMap } from "@/components/raju/PitchMap";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { SectionHeader, ThreatPill } from "@/components/raju/Small";
 import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { useProto } from "@/lib/proto-store";
-import { clips, getMehtaPlan, getSwot, LEFT_ARM_NOTE, mehta, mehtaStats, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
+import { getMehtaPlan, getSwot, LEFT_ARM_NOTE, mehta, mehtaStats, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
 export function MehtaMatchup() {
   const { end, yorkerDrillAdded, actions } = useProto();
@@ -20,10 +21,13 @@ export function MehtaMatchup() {
         <section className={whiteCard}>
           <div className="flex items-center gap-3">
             <Avatar id={mehta.id} className="size-12" />
-            <p className="flex-1 text-body text-secondary">{mehta.role}</p>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-h2 text-heading">{mehta.name}</h2>
+              <p className="text-body text-secondary">{mehta.role}</p>
+            </div>
             <ThreatPill threat={mehta.threat} />
           </div>
-          <dl className="my-4 grid grid-cols-3 divide-x divide-(--color-border-default) border-y border-default py-3">
+          <dl className="mt-4 grid grid-cols-3 divide-x divide-(--color-border-default) border-t border-default pt-4">
             {mehtaStats.map((stat) => (
               <div key={stat.label} className="px-3 first:pl-0">
                 <dt className="text-caption text-secondary">{stat.label}</dt>
@@ -31,7 +35,6 @@ export function MehtaMatchup() {
               </div>
             ))}
           </dl>
-          <p className="text-caption text-secondary">{mehta.similar}</p>
         </section>
 
         <section className={whiteCard}>
@@ -65,18 +68,7 @@ export function MehtaMatchup() {
 
         <section className={whiteCard}>
           <SectionHeader title="Clips" aside="Placeholders" />
-          <ul className="grid grid-cols-3 gap-2">
-            {clips.map((clip) => (
-              <li key={clip.title}>
-                <div className="relative flex aspect-4/3 items-center justify-center rounded-lg bg-inverse text-inverse">
-                  <Icon name="play" className="size-6" />
-                  <span className="absolute right-1.5 bottom-1 text-caption">{clip.length}</span>
-                </div>
-                <p className="mt-1 text-caption-semibold text-primary">{clip.tag}</p>
-                <p className="text-caption text-secondary">{clip.title}</p>
-              </li>
-            ))}
-          </ul>
+          <ClipRow />
         </section>
 
         <div className="space-y-2">

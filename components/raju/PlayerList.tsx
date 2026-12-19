@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { Player } from "@/lib/raju-data";
 import { Avatar } from "./Avatar";
+import { Icon } from "./Icons";
 import { ThreatPill } from "./Small";
 import { focusRing } from "./styles";
 
@@ -20,6 +21,7 @@ export function PlayerList({ players, onSelect }: { players: Player[]; onSelect:
               <span className="block text-caption text-secondary">{player.summary}</span>
             </span>
             <ThreatPill threat={player.threat} />
+            <Icon name="chevron" className="-ml-1 size-4 text-secondary" />
           </>
         );
         return (

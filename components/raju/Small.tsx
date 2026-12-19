@@ -74,9 +74,36 @@ export function SegmentedToggle<T extends string>({ label, options, value, onCha
   );
 }
 
+/** Full width tabs with an underline, for switching the whole page. */
+export function UnderlineTabs<T extends string>({ label, options, value, onChange }: {
+  label: string;
+  options: readonly { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex bg-page shadow-xs">
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onChange(option.value)}
+            className={`h-12 flex-1 border-b-3 transition-colors ${focusRing} ${selected ? "border-(--color-bg-brand-strong) text-body-bold text-brand-strong" : "border-transparent text-body-medium text-secondary"}`}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function BallTracker({ balls, finished = false }: { balls: PlayedBall[]; finished?: boolean }) {
   return (
-    <ol aria-label="Balls in this over" className="flex gap-2">
+    <ol aria-label="Balls in this over" className="flex justify-between">
       {Array.from({ length: OVER_BALLS }, (_, i) => {
         const ball = balls[i];
         const current = i === balls.length && !finished;
@@ -89,7 +116,7 @@ export function BallTracker({ balls, finished = false }: { balls: PlayedBall[]; 
               ? "border-2 border-(--color-text-primary)"
               : "border border-strong";
         return (
-          <li key={i} className={`flex size-8 items-center justify-center rounded-full text-body-bold ${look}`}>
+          <li key={i} className={`flex size-11 items-center justify-center rounded-full text-body-bold ${look}`}>
             <span aria-hidden="true">{text}</span>
             <span className="sr-only">
               Ball {i + 1}: {ball ? (ball.outcome.out ? "wicket" : `${ball.outcome.runs} runs`) : current ? "next" : "to come"}

@@ -6,11 +6,11 @@ import { PitchMap } from "@/components/raju/PitchMap";
 import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { ScoringZones } from "@/components/raju/ScoringZones";
 import { Screen, ScreenHeader, scrollToTop } from "@/components/raju/Screen";
-import { BallTracker, ConfidenceBadge, SectionHeader, SegmentedToggle } from "@/components/raju/Small";
+import { BallTracker, ConfidenceBadge, SectionHeader, UnderlineTabs } from "@/components/raju/Small";
 import { focusRing, primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { useProto, type ProtoState } from "@/lib/proto-store";
 import {
-  getStatus, ground, likelyDeliveries, mehtaAtDeath, OVER_BALLS, playOver, raoZones, scenarios, type ScenarioKey,
+  getStatus, ground, likelyDeliveries, mehtaAtDeath, playOver, raoZones, scenarios, type ScenarioKey,
 } from "@/lib/raju-data";
 import { OverSummary } from "./OverSummary";
 
@@ -68,44 +68,38 @@ export function FaceTheOver() {
   return (
     <Screen grey>
       <ScreenHeader title="Face the over" />
-      <main className="flex-1 space-y-3 p-3 pb-6">
-        <section aria-label="Scenario" className={`space-y-4 ${whiteCard}`}>
-        <div className="grid grid-cols-[1fr_2fr] gap-2">
-          <SegmentedToggle label="Bat or bowl" options={modes} value={mode} onChange={(value) => change({ mode: value })} />
-          <SegmentedToggle
-            label="Innings"
-            options={[{ value: "first", label: "Batting first" }, { value: "chase", label: batting ? "Chasing" : "Defending" }] as const}
-            value={innings}
-            onChange={(value) => change({ innings: value })}
-          />
-        </div>
-
-        <div>
-          <p className="text-display-score text-heading">{innings === "chase" && !result.finished ? status : scenario.title}</p>
-          <p className="text-body text-primary">{scenario.situation}</p>
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-caption text-secondary">{scenario.opponent}<br />{scenario.conditions}</p>
-            <button
-              type="button"
-              aria-label={`Bowling from ${ground.shortEnds[end]}. Change end`}
-              onClick={() => actions.update({ end: end === "kumble" ? "dravid" : "kumble" })}
-              className={`min-h-11 shrink-0 rounded-full border border-strong px-3 text-caption-semibold text-primary ${focusRing}`}
-            >
-              {ground.shortEnds[end]} ⇄
-            </button>
+      <UnderlineTabs label="Bat or bowl" options={modes} value={mode} onChange={(value) => change({ mode: value })} />
+      <main className="flex-1 space-y-4 px-3 py-4 pb-8">
+        {/* Hidden once the over is under way, to keep the focus on the ball. */}
+        {(bowled === 0 || phase === "summary") && (
+          <div role="group" aria-label="Match situation" className="grid grid-cols-2 gap-3">
+            {(["first", "chase"] as const).map((value) => {
+              const selected = value === innings;
+              return (
+                <button key={value} type="button" aria-pressed={selected} onClick={() => change({ innings: value })} className={`rounded-xl border-2 bg-page p-4 text-left shadow-xs ${focusRing} ${selected ? "border-(--color-bg-brand-strong)" : "border-transparent"}`}>
+                  <span className="flex items-center justify-between gap-2 text-caption text-secondary">
+                    {value === "first" ? "Batting first" : batting ? "Chasing" : "Defending"}
+                    <span aria-hidden="true" className={`size-4 shrink-0 rounded-full ${selected ? "border-5 border-(--color-bg-brand-strong)" : "border-2 border-strong"}`} />
+                  </span>
+                  <span className="mt-2 block text-body-bold text-heading">{scenarios[`${mode}-${value}`].title}</span>
+                </button>
+              );
+            })}
           </div>
-        </div>
+        )}
 
-        <div className="flex items-center justify-between gap-2">
+        <section aria-label="Scenario" className={whiteCard}>
+          <p className="text-display-score text-heading">{innings === "chase" && !result.finished ? status : scenario.title}</p>
+          <p className="mt-1 text-body text-secondary">{scenario.situation}</p>
+          <div className="mt-5 mb-3 flex justify-between text-caption text-secondary">
+            <span>This over</span>
+            <span>{result.finished ? "Over done" : `${result.runs} off ${bowled}`}</span>
+          </div>
           <BallTracker balls={result.balls} finished={result.finished} />
-          <span className="text-right text-caption-semibold text-primary">
-            {result.finished ? "Over done" : innings === "chase" ? `${OVER_BALLS - bowled} left` : `${result.runs} off ${bowled}`}
-          </span>
-        </div>
         </section>
 
         {phase === "feedback" && (
-          <div aria-live="polite" className="space-y-3 motion-safe:animate-rise">
+          <div aria-live="polite" className="space-y-4 motion-safe:animate-rise">
             <FeedbackCard scenario={scenario} result={result} />
             <button ref={nextButton} type="button" onClick={next} className={primaryButton}>
               {result.finished ? "See over summary" : `Ball ${bowled + 1}`}
@@ -119,26 +113,49 @@ export function FaceTheOver() {
           <>
             {batting && (
               <section className={whiteCard}>
-                <h2 className="mb-2 text-body-bold text-heading">Likely delivery</h2>
+                <SectionHeader title="Likely delivery" />
                 <ProbabilityBars label="Likely delivery" bars={likelyDeliveries} basis={mehtaAtDeath.basis} />
               </section>
             )}
+
             <section className={whiteCard}>
-              <p className="mb-3 text-body-medium text-primary">{scenario.script[bowled].hint(end)}</p>
-              <h2 className="sr-only">{batting ? "Pick your intent" : "Pick your delivery"}</h2>
-              <div className="grid grid-cols-2 gap-2">
+              <h2 className="text-h2 text-heading">{batting ? "What will you play?" : "What will you bowl?"}</h2>
+              <p className="mt-1 mb-4 text-body text-secondary">{scenario.script[bowled].hint(end)}</p>
+              <div className="grid grid-cols-2 gap-3">
                 {scenario.options.map((option, i) => (
-                  <button key={option.id} type="button" aria-keyshortcuts={String(i + 1)} onClick={() => pick(option.id)} className={`min-h-16 rounded-xl border border-strong bg-subtle px-3 py-2 text-left active:bg-muted ${focusRing}`}>
-                    <span className="flex justify-between text-body-bold text-primary">
-                      {option.name}
-                      <span aria-hidden="true" className="text-caption text-secondary">{i + 1}</span>
-                    </span>
-                    <span className="block text-caption text-secondary">{option.runs} runs · {option.wicket}% {batting ? "out" : "wicket"}</span>
+                  <button key={option.id} type="button" aria-keyshortcuts={String(i + 1)} onClick={() => pick(option.id)} className={`rounded-xl border border-strong bg-page p-4 text-left active:bg-muted ${focusRing}`}>
+                    <span className="block text-body-md-medium text-heading">{option.name}</span>
+                    <span className="mt-2 block text-caption text-secondary">{option.runs} runs expected</span>
+                    <span className="mt-0.5 block text-caption text-secondary">{option.wicket}% {batting ? "out" : "wicket"}</span>
                   </button>
                 ))}
               </div>
-              <div className="mt-3"><ConfidenceBadge>{scenario.sample}</ConfidenceBadge></div>
+              <div className="mt-4"><ConfidenceBadge>{scenario.sample}</ConfidenceBadge></div>
             </section>
+
+            <section className={whiteCard}>
+              <h2 className="text-h2 text-heading">Conditions</h2>
+              <dl className="mt-2 divide-y divide-(--color-border-divider)">
+                {[[batting ? "Bowler" : "Batter", scenario.opponent], ["Ball", scenario.conditions]].map(([name, value]) => (
+                  <div key={name} className="flex justify-between gap-4 py-3 text-body">
+                    <dt className="text-secondary">{name}</dt>
+                    <dd className="text-right font-medium text-primary">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex items-center justify-between gap-4 border-t border-divider pt-2 text-body text-secondary">
+                Bowling from
+                <button
+                  type="button"
+                  aria-label={`Bowling from ${ground.shortEnds[end]}. Change end`}
+                  onClick={() => actions.update({ end: end === "kumble" ? "dravid" : "kumble" })}
+                  className={`-mr-2 min-h-11 rounded-lg px-2 text-body-medium text-link ${focusRing}`}
+                >
+                  {ground.shortEnds[end]} ⇄
+                </button>
+              </div>
+            </section>
+
             <section className={whiteCard}>
               <SectionHeader title={batting ? "Where Mehta lands it" : "Where Rao scores"} />
               {batting ? <PitchMap title="R Mehta at the death" data={mehtaAtDeath} /> : <ScoringZones title="Where A Rao scores" data={raoZones} />}

@@ -243,9 +243,9 @@ export function getMehtaPlan(end: End) {
 }
 
 export const clips = [
-  { title: "Yorker from over the wicket", tag: "Yorker", length: "0:18" },
-  { title: "Short ball into the hip", tag: "Short", length: "0:12" },
-  { title: "Slow bouncer at the death", tag: "Slower", length: "0:15" },
+  { title: "The yorker at your toes", detail: "Yorker · Over the wicket", length: "0:18", image: "/clips/yorker.svg" },
+  { title: "Short ball into the hip", detail: "Short · Your scoring ball", length: "0:12", image: "/clips/short.svg" },
+  { title: "Slow bouncer at the death", detail: "Slower · Change of pace", length: "0:15", image: "/clips/slow.svg" },
 ];
 
 /* Match day card */
