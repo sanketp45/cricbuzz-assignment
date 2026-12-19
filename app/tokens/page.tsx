@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { whiteCard } from "@/components/raju/styles";
 
 export const metadata: Metadata = { title: "Design tokens" };
 
@@ -35,7 +36,7 @@ const groups = [
   { id: "threat", title: "Threat" },
   { id: "heat", title: "Heat map ramp" },
   { id: "field", title: "Ground map" },
-  { id: "broadcast", title: "Broadcast mode (Face the over only)" },
+  { id: "broadcast", title: "Broadcast mode (dark, shown in the lab)" },
 ];
 
 // Written out in full so Tailwind can detect the class names.
@@ -67,15 +68,18 @@ function typeSpec(className: string) {
 
 export default function TokensPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
+    <main className="min-h-dvh bg-section">
+      <div className="mx-auto max-w-4xl space-y-3 p-3 md:py-8">
+      <header className={whiteCard}>
       <h1 className="text-h1 text-heading">Design tokens</h1>
       <p className="mt-1 text-body text-secondary">
         {colors.length} semantic colors and {typeClasses.length} type styles, read
         from app/globals.css.
       </p>
+      </header>
 
       {groups.map((group) => (
-        <section key={group.id} className="mt-8">
+        <section key={group.id} className={whiteCard}>
           <h2 className="text-h2 text-heading">{group.title}</h2>
           <ul className="mt-3 grid gap-x-8 md:grid-cols-2">
             {colors
@@ -112,7 +116,7 @@ export default function TokensPage() {
         </section>
       ))}
 
-      <section className="mt-8">
+      <section className={whiteCard}>
         <h2 className="text-h2 text-heading">Type styles</h2>
         <ul className="mt-3">
           {typeClasses.map((className) => (
@@ -127,6 +131,7 @@ export default function TokensPage() {
           ))}
         </ul>
       </section>
+      </div>
     </main>
   );
 }

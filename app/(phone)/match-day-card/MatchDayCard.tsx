@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CueList } from "@/components/raju/CueList";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { SideToggle } from "@/components/raju/SideToggle";
-import { primaryButton, secondaryButton } from "@/components/raju/styles";
+import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { Toast } from "@/components/raju/Toast";
 import { useShareCues } from "@/components/raju/useShareCues";
 import { useProto } from "@/lib/proto-store";
@@ -16,11 +16,11 @@ export function MatchDayCard() {
   const { side, end } = useProto();
   const { share, message, setMessage } = useShareCues();
   return (
-    <Screen>
+    <Screen grey>
       <ScreenHeader title="Match day card" />
-      <main className="space-y-4 px-4 py-4">
-        <SideToggle />
-        <article key={side} className="rounded-2xl border border-strong bg-page p-4 motion-safe:animate-rise">
+      <main className="space-y-3 p-3 pb-6">
+        <article className={whiteCard}>
+          <div className="mb-4"><SideToggle /></div>
           <p className="text-caption text-secondary">{match.home} vs {match.away} · {match.start}</p>
           <h2 className="text-h1 text-heading">{sideLabels[side]}</h2>
           {quiz && <p className="mt-1 text-body text-secondary">Say each cue out loud, then tap to check.</p>}
@@ -41,7 +41,7 @@ export function MatchDayCard() {
             <button type="button" onClick={() => window.print()} className={secondaryButton}>Print</button>
           </div>
         </div>
-        <p className="text-caption text-secondary">{printNote}</p>
+        <p className="text-caption text-muted">{printNote}</p>
       </main>
       {message && <Toast message={message} onDone={() => setMessage(null)} />}
     </Screen>

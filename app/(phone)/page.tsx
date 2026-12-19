@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/raju/Icons";
 import { IllustrativeLabel, SectionHeader } from "@/components/raju/Small";
-import { focusRing, primaryButton } from "@/components/raju/styles";
+import { focusRing, primaryButton, whiteCard } from "@/components/raju/styles";
 import { getReadiness, readinessRules } from "@/lib/raju-data";
 
 export const metadata: Metadata = { title: "Raju match prep prototype" };
@@ -25,7 +25,7 @@ const screens = [
   { href: "/ground", title: "Ground", detail: "Boundaries by end, average scores" },
   { href: "/practice", title: "Practice", detail: "Drills that raise readiness" },
   { href: "/matchups/mehta", title: "Matchup detail", detail: "Raju vs R Mehta" },
-  { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal, broadcast mode" },
+  { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal" },
   { href: "/match-day-card", title: "Match day card", detail: "5 cues a side, quiz and print" },
   { href: "/home?state=nets", title: "Home, nets", detail: "Placeholder with practice plan" },
   { href: "/home?state=night", title: "Home, night", detail: "Placeholder" },
@@ -35,15 +35,15 @@ const screens = [
 
 export default function IndexPage() {
   return (
-    <main className="flex-1 space-y-8 bg-page px-4 py-6">
-      <header>
+    <main className="flex-1 space-y-3 bg-section p-3">
+      <header className={whiteCard}>
         <div className="mb-3 flex"><IllustrativeLabel /></div>
         <h1 className="text-h1 text-heading">Raju match prep</h1>
         <p className="mt-1 text-body text-secondary">
           A prototype built around the moments before a match. Phones are handed in at the stadium, so the team bus is the last look.
         </p>
       </header>
-      <section>
+      <section className={whiteCard}>
         <SectionHeader title="Demo flow" />
         <ol className="mb-4 space-y-2">
           {flow.map((step, i) => (
@@ -52,7 +52,7 @@ export default function IndexPage() {
         </ol>
         <Link href="/home?state=hotel" className={primaryButton}>Start the demo</Link>
       </section>
-      <section>
+      <section className={whiteCard}>
         <SectionHeader title="All screens" />
         <ul className="divide-y divide-(--color-border-divider) border-y border-divider">
           {screens.map((screen) => (

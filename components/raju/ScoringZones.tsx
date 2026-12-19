@@ -22,7 +22,7 @@ export function ScoringZones({ title, data }: { title: string; data: typeof raoZ
           const [x, y] = point(94, turn);
           return (
             <g key={zone.name}>
-              <path d={`M${CENTER} ${CENTER}L${from}A84 84 0 0 1 ${to}Z`} fill={heatColor(zone.share, max)} stroke="var(--color-bg-subtle)" strokeWidth="2" />
+              <path d={`M${CENTER} ${CENTER}L${from}A84 84 0 0 1 ${to}Z`} fill={heatColor(zone.share, max)} stroke="var(--color-bg-page)" strokeWidth="2" />
               <text x={x} y={turn > 0.25 && turn < 0.75 ? Number(y) + 6 : Number(y) - 10} textAnchor={turn < 0.5 ? "start" : "end"} className="fill-(--color-text-primary) text-caption">
                 <tspan x={x}>{zone.name}</tspan>
                 <tspan x={x} dy="14" fontWeight="600">{zone.share}%</tspan>

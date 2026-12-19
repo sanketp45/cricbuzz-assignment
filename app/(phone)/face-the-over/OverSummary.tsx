@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/raju/Icons";
 import { ConfidenceBadge } from "@/components/raju/Small";
-import { card, primaryButton, secondaryButton } from "@/components/raju/styles";
+import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { useProto } from "@/lib/proto-store";
 import { getSummary, scenarios, type OverResult, type ScenarioKey } from "@/lib/raju-data";
 
@@ -13,7 +13,7 @@ export function OverSummary({ scenarioKey, result, onReset }: { scenarioKey: Sce
   const batting = scenarioKey.startsWith("bat");
   return (
     <section aria-label="Over summary" className="space-y-3 motion-safe:animate-rise">
-      <div className={card}>
+      <div className={whiteCard}>
         <h2 className="text-h1 text-heading">{verdict}</h2>
         <p className="mt-1 text-body text-primary">
           {result.runs} {result.runs === 1 ? "run" : "runs"} off {result.balls.length} balls{result.wickets ? `, ${result.wickets} wicket` : ""}

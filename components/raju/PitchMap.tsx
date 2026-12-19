@@ -7,7 +7,8 @@ export function PitchMap({ title, data }: { title: string; data: PitchData }) {
   const max = Math.max(...data.cells.flat().map((cell) => cell.balls));
   const hasOuts = data.cells.flat().some((cell) => cell.outs > 0);
   return (
-    <figure>
+    // Clips the hidden table headings, which would otherwise widen the page.
+    <figure className="relative overflow-hidden">
       <table className="w-full table-fixed border-separate border-spacing-0.5">
         <caption className="sr-only">{title}. Balls by length and line.</caption>
         <thead>

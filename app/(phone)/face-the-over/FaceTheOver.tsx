@@ -7,7 +7,7 @@ import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { ScoringZones } from "@/components/raju/ScoringZones";
 import { Screen, ScreenHeader, scrollToTop } from "@/components/raju/Screen";
 import { BallTracker, ConfidenceBadge, SectionHeader, SegmentedToggle } from "@/components/raju/Small";
-import { card, focusRing, primaryButton, secondaryButton } from "@/components/raju/styles";
+import { focusRing, primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { useProto, type ProtoState } from "@/lib/proto-store";
 import {
   getStatus, ground, likelyDeliveries, mehtaAtDeath, OVER_BALLS, playOver, raoZones, scenarios, type ScenarioKey,
@@ -66,9 +66,10 @@ export function FaceTheOver() {
   }, [phase, key, actions]);
 
   return (
-    <Screen broadcast>
+    <Screen grey>
       <ScreenHeader title="Face the over" />
-      <main className="flex-1 space-y-4 px-4 py-3">
+      <main className="flex-1 space-y-3 p-3 pb-6">
+        <section aria-label="Scenario" className={`space-y-4 ${whiteCard}`}>
         <div className="grid grid-cols-[1fr_2fr] gap-2">
           <SegmentedToggle label="Bat or bowl" options={modes} value={mode} onChange={(value) => change({ mode: value })} />
           <SegmentedToggle
@@ -79,7 +80,7 @@ export function FaceTheOver() {
           />
         </div>
 
-        <section aria-label="Scenario">
+        <div>
           <p className="text-display-score text-heading">{innings === "chase" && !result.finished ? status : scenario.title}</p>
           <p className="text-body text-primary">{scenario.situation}</p>
           <div className="flex items-center justify-between gap-2">
@@ -93,7 +94,7 @@ export function FaceTheOver() {
               {ground.shortEnds[end]} ⇄
             </button>
           </div>
-        </section>
+        </div>
 
         <div className="flex items-center justify-between gap-2">
           <BallTracker balls={result.balls} finished={result.finished} />
@@ -101,6 +102,7 @@ export function FaceTheOver() {
             {result.finished ? "Over done" : innings === "chase" ? `${OVER_BALLS - bowled} left` : `${result.runs} off ${bowled}`}
           </span>
         </div>
+        </section>
 
         {phase === "feedback" && (
           <div aria-live="polite" className="space-y-3 motion-safe:animate-rise">
@@ -116,12 +118,12 @@ export function FaceTheOver() {
         {phase === "pick" && (
           <>
             {batting && (
-              <section className={card}>
+              <section className={whiteCard}>
                 <h2 className="mb-2 text-body-bold text-heading">Likely delivery</h2>
                 <ProbabilityBars label="Likely delivery" bars={likelyDeliveries} basis={mehtaAtDeath.basis} />
               </section>
             )}
-            <section>
+            <section className={whiteCard}>
               <p className="mb-3 text-body-medium text-primary">{scenario.script[bowled].hint(end)}</p>
               <h2 className="sr-only">{batting ? "Pick your intent" : "Pick your delivery"}</h2>
               <div className="grid grid-cols-2 gap-2">
@@ -137,7 +139,7 @@ export function FaceTheOver() {
               </div>
               <div className="mt-3"><ConfidenceBadge>{scenario.sample}</ConfidenceBadge></div>
             </section>
-            <section className={card}>
+            <section className={whiteCard}>
               <SectionHeader title={batting ? "Where Mehta lands it" : "Where Rao scores"} />
               {batting ? <PitchMap title="R Mehta at the death" data={mehtaAtDeath} /> : <ScoringZones title="Where A Rao scores" data={raoZones} />}
             </section>

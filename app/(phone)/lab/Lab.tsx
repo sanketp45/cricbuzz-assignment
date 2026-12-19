@@ -11,7 +11,7 @@ import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { ScoringZones } from "@/components/raju/ScoringZones";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { BallTracker, ConfidenceBadge, IllustrativeLabel, SectionHeader, SegmentedToggle, ThreatPill } from "@/components/raju/Small";
-import { secondaryButton } from "@/components/raju/styles";
+import { secondaryButton, whiteCard } from "@/components/raju/styles";
 import { variantOptions, variants } from "@/components/raju/variants";
 import { useProto } from "@/lib/proto-store";
 import {
@@ -41,7 +41,7 @@ function Versions<T extends string>({ name, options, active, columns = false, re
         onChange={setShown}
       />
       {/* Side by side: swipe across to compare. */}
-      <div tabIndex={columns ? 0 : undefined} aria-label={columns ? `${name} versions` : undefined} role={columns ? "group" : undefined} className={columns ? "-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2" : "mt-4"}>
+      <div tabIndex={columns ? 0 : undefined} aria-label={columns ? `${name} versions` : undefined} role={columns ? "group" : undefined} className={columns ? "relative -mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-2" : "mt-4"}>
         {list.map((value) => (
           <div key={value} className={list.length > 1 ? "w-76 shrink-0" : "w-full"}>
             <p className="mb-2 text-caption-semibold text-muted">{title(value)}{value === active && " · used in screens"}</p>
@@ -57,10 +57,11 @@ export function Lab() {
   const { end, yorkerDrillAdded, drillsDone, coachSignOff, actions } = useProto();
   const [boost, setBoost] = useState(false);
   const parts = getReadiness("hotel", { yorkerDrillAdded: boost, drillsDone: [], coachSignOff: false })!;
-  const section = "border-b border-divider px-4 py-6";
+  const section = whiteCard;
   return (
-    <Screen>
+    <Screen grey>
       <ScreenHeader title="Lab" backTo={{ href: "/", label: "Back to index" }} />
+      <div className="space-y-3 p-3">
       <section className={section}>
         <p className="mb-3 text-body text-secondary">
           Every shared part. Change the version used in screens in components/raju/variants.ts.
@@ -128,6 +129,7 @@ export function Lab() {
           <CueList cues={getCues("first", end)} />
         </div>
       </section>
+      </div>
     </Screen>
   );
 }
