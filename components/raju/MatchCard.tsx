@@ -22,7 +22,7 @@ export function MatchCard({ state }: { state: HomeState }) {
           <ul className="space-y-1.5">
             {match.teams.map((team) => (
               <li key={team.code} className="flex items-center gap-2.5 text-body-semibold text-primary">
-                <Image src={team.logo} alt="" width={64} height={64} className="h-8 w-9 object-contain" />
+                <Image src={team.logo} alt="" loading="eager" width={64} height={64} className="h-8 w-9 object-contain" />
                 {team.name}
               </li>
             ))}
