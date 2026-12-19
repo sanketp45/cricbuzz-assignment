@@ -16,7 +16,8 @@ npm run build
 - `app/_components/PhoneFrame.tsx`: the phone frame.
 - `components/raju/`: shared components. `variants.ts` picks the version used in screens. See them all at `/lab`.
 - `lib/raju-data.ts`: every number and cue. All made up.
-- `lib/faceTheOver.ts`: scenarios, the scripted over and Mehta's bowling zones.
+- `components/fto/`: parts of Face the over.
+- `lib/faceTheOver.ts`: its illustrative data. `lib/faceTheOverEngine.ts`: its logic, tested with `npm test`.
 - `lib/proto-store.tsx`: demo state, saved in localStorage under `raju-proto-v1`.
 
 ## Color tokens
@@ -63,7 +64,6 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `--color-threat-high`, `-medium`, `-low` | `bg-threat-*`, `border-threat-*` | Threat level: red, amber, grey |
 | `--color-heat-1` to `--color-heat-8` | `bg-heat-1` to `bg-heat-8` | Heat maps and pitch maps, fewest to most |
 | `--color-field-*` (4) | none | Ground map drawing |
-| `--color-broadcast-*` (7) | none | Dark values used by `data-theme="broadcast"`, which remaps the tokens above |
 
 ## Images
 

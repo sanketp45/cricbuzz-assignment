@@ -12,12 +12,12 @@ const SWIPE_CLOSE = 0.3;
  * Bottom sheet inside the phone frame. Render it only while open.
  * Closes on the scrim, Esc, the close button or a swipe down, then calls onClose.
  */
-export function Sheet({ title, badge, onClose, children }: {
+export function Sheet({ title, height = "auto", onClose, children }: {
   title: string;
-  badge?: React.ReactNode;
+  /** tall: always 70% of the screen. */
+  height?: "auto" | "tall";
   onClose: () => void;
-  /** A function gets the close action, so a button inside can slide the sheet away. */
-  children: React.ReactNode | ((close: () => void) => React.ReactNode);
+  children: React.ReactNode;
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const dragFrom = useRef<number | null>(null);
@@ -74,7 +74,7 @@ export function Sheet({ title, badge, onClose, children }: {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`relative flex max-h-[85%] w-full flex-col rounded-t-3xl bg-page text-primary outline-none motion-safe:animate-slide-up ${dragging ? "" : "motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-out"}`}
+        className={`relative flex ${height === "tall" ? "h-[70%]" : "max-h-[85%]"} w-full flex-col rounded-t-3xl bg-page text-primary outline-none motion-safe:animate-slide-up ${dragging ? "" : "motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-out"}`}
         style={closing ? { transform: "translateY(100%)" } : drag ? { transform: `translateY(${drag}px)` } : undefined}
       >
         <div
@@ -94,13 +94,12 @@ export function Sheet({ title, badge, onClose, children }: {
           <div aria-hidden="true" className="mx-auto mb-1 h-1 w-10 rounded-full bg-data-muted" />
           <div className="flex items-center gap-2">
             <h2 id={titleId} className="min-w-0 flex-1 text-h2 text-heading">{title}</h2>
-            {badge}
             <button type="button" aria-label="Close" onClick={close} className={`-mr-2 flex size-11 shrink-0 items-center justify-center rounded-full text-primary ${focusRing}`}>
               <Icon name="close" />
             </button>
           </div>
         </div>
-        <div className="min-h-0 overflow-x-clip overflow-y-auto overscroll-contain px-4 pb-6">{typeof children === "function" ? children(close) : children}</div>
+        <div className="min-h-0 overflow-x-clip overflow-y-auto overscroll-contain px-4 pb-6">{children}</div>
       </div>
     </div>
   );

@@ -9,18 +9,9 @@ const point = (radius: number, turn: number) => {
 };
 
 /** Wagon view: share of runs by zone, batter in the middle, bowler at the bottom. */
-export function ScoringZones({ title, data, mini = false }: { title: string; data: typeof raoZones; mini?: boolean }) {
+export function ScoringZones({ title, data }: { title: string; data: typeof raoZones }) {
   const { zones, basis } = data;
   const max = Math.max(...zones.map((zone) => zone.share));
-  if (mini) {
-    return (
-      <svg viewBox="42 42 176 176" aria-hidden="true" className="block w-24">
-        {zones.map((zone, i) => (
-          <path key={zone.name} d={`M${CENTER} ${CENTER}L${point(84, i / zones.length)}A84 84 0 0 1 ${point(84, (i + 1) / zones.length)}Z`} fill={heatColor(zone.share, max)} stroke="var(--color-bg-subtle)" strokeWidth="3" />
-        ))}
-      </svg>
-    );
-  }
   return (
     <figure>
       <svg role="img" aria-label={`${title}. ${zones.map((z) => `${z.name} ${z.share}%`).join(", ")}`} viewBox="-40 0 340 260" className="mx-auto block w-full">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Avatar } from "@/components/raju/Avatar";
+import { playHref } from "@/components/fto/ScenarioPicker";
 import { ClipRow } from "@/components/raju/ClipRow";
 import { Icon } from "@/components/raju/Icons";
 import { DismissalGrid } from "@/components/raju/DismissalGrid";
@@ -12,7 +13,7 @@ import { useProto } from "@/lib/proto-store";
 import { getMehtaPlan, getSwot, LEFT_ARM_NOTE, mehta, mehtaStats, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
 export function MehtaMatchup() {
-  const { end, yorkerDrillAdded, actions } = useProto();
+  const { end, drillAdded, actions } = useProto();
   return (
     <Screen grey>
       <ScreenHeader title="You vs R Mehta" />
@@ -72,14 +73,14 @@ export function MehtaMatchup() {
         </section>
 
         <div className="space-y-2">
-          <button type="button" aria-pressed={yorkerDrillAdded} onClick={actions.addYorkerDrill} className={secondaryButton}>
-            {yorkerDrillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
+          <button type="button" aria-pressed={drillAdded} onClick={actions.addDrill} className={secondaryButton}>
+            {drillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
           </button>
           <Link href="/ground" className={secondaryButton}>Ground plan</Link>
         </div>
       </main>
       <div className="sticky bottom-0 z-10 mt-auto border-t border-default bg-page p-4">
-        <Link href="/face-the-over" onClick={actions.startMehtaOver} className={primaryButton}>Face the over vs Mehta</Link>
+        <Link href={playHref("bat", "chase", end)} onClick={actions.newOver} className={primaryButton}>Face the over vs Mehta</Link>
       </div>
     </Screen>
   );

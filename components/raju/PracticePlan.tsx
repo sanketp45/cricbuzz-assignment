@@ -7,7 +7,7 @@ import { Icon } from "./Icons";
 import { focusRing, secondaryButton } from "./styles";
 import { Toast } from "./Toast";
 
-type Progress = Pick<ProtoState, "yorkerDrillAdded" | "drillsDone" | "coachSignOff">;
+type Progress = Pick<ProtoState, "drillAdded" | "drillsDone" | "coachSignOff">;
 
 /** Score for the match state Home was last on, or the hotel if that state has none. */
 function scoreFor(homeHref: string, progress: Progress) {
@@ -42,9 +42,9 @@ function CheckRow({ title, detail, points, checked, onToggle }: { title: string;
 }
 
 export function PracticePlan() {
-  const { yorkerDrillAdded, drillsDone, coachSignOff, homeHref, actions } = useProto();
+  const { drillAdded, drillsDone, coachSignOff, homeHref, actions } = useProto();
   const [nudge, setNudge] = useState<{ id: number; text: string } | null>(null);
-  const now: Progress = { yorkerDrillAdded, drillsDone, coachSignOff };
+  const now: Progress = { drillAdded, drillsDone, coachSignOff };
 
   /** Says what changed and the new score. Undoing something stays quiet. */
   function celebrate(text: string, change: Partial<Progress>) {
@@ -56,7 +56,7 @@ export function PracticePlan() {
   return (
     <>
       <ul className="divide-y divide-(--color-border-divider)">
-        {drills.filter((drill) => !drill.needsAdding || yorkerDrillAdded).map((drill) => {
+        {drills.filter((drill) => !drill.needsAdding || drillAdded).map((drill) => {
           const done = drillsDone.includes(drill.id);
           return (
             <CheckRow
@@ -85,13 +85,13 @@ export function PracticePlan() {
           }}
         />
       </ul>
-      {!yorkerDrillAdded && (
+      {!drillAdded && (
         <button
           type="button"
           onClick={() => {
             // Announced here, so Home does not announce it a second time.
-            actions.update({ yorkerDrillAdded: true, yorkerDrillSeen: true });
-            celebrate("Yorker drill added", { yorkerDrillAdded: true });
+            actions.update({ drillAdded: true, drillSeen: true });
+            celebrate("Yorker drill added", { drillAdded: true });
           }}
           className={`mt-3 ${secondaryButton}`}
         >

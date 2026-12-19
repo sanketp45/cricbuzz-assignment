@@ -8,7 +8,7 @@
   --amber-50:#FBF0DC; --amber-500:#DF9916; --amber-700:#8A5200; --blue-600:#1866DB;
   --gray-50:#F9FAFB; --gray-100:#F3F4F6; --gray-200:#E5E7EB; --gray-300:#D1D5DB; --gray-400:#9CA3AF;
   --gray-500:#6B7280; --gray-700:#374151; --gray-800:#1F2937; --gray-900:#111827;
-  --slate-700:#334155; --slate-750:#273449; --slate-800:#1E293B;
+  --slate-800:#1E293B;
   --sand-400:#E6BC72;
   --neutral-white:#FFFFFF; --neutral-50:#FAFAFA; --neutral-100:#ECEBEB; --neutral-150:#ECF0F1;
   --neutral-300:#CCCCCC; --neutral-400:#A2A2A2; --neutral-500:#737373; --neutral-700:#464646; --neutral-800:#424242;
@@ -27,7 +27,7 @@
   --color-text-link: var(--blue-600);            /* Tappable names and links */
   --color-text-brand: var(--green-500);          /* Active tab and green highlights */
   --color-text-brand-strong: var(--green-700);   /* Small green text, passes AA on white */
-  --color-text-on-light: var(--neutral-900);     /* Text on amber and light green fills, same in both themes */
+  --color-text-on-light: var(--neutral-900);     /* Text on amber and light green fills */
   --color-bg-page: var(--neutral-white);         /* Main screen background */
   --color-bg-subtle: var(--gray-50);             /* Card fill */
   --color-bg-muted: var(--gray-100);             /* Hover and pressed rows */
@@ -67,42 +67,6 @@
   --color-field-inner: var(--green-500);         /* Ground map: inner ring */
   --color-field-pitch: var(--sand-400);          /* Ground map: pitch */
   --color-field-line: var(--neutral-white);      /* Ground map: rope, ring and labels */
-  --color-broadcast-bg: var(--slate-800);        /* Broadcast: screen background */
-  --color-broadcast-card: var(--slate-750);      /* Broadcast: card fill */
-  --color-broadcast-border: var(--slate-700);    /* Broadcast: outlines, dividers, muted fills */
-  --color-broadcast-text: var(--neutral-white);  /* Broadcast: main text */
-  --color-broadcast-text-sub: var(--neutral-400); /* Broadcast: supporting text */
-  --color-broadcast-accent: var(--green-500);    /* Broadcast: highlights and graphics */
-  --color-broadcast-accent-strong: var(--green-700); /* Broadcast: buttons with white text */
-}
-
-/*
- * Broadcast mode (Face the over only): <Screen broadcast>. Semantic tokens are pointed at the
- * broadcast tokens inside this scope, so components need no dark variants.
- */
-[data-theme="broadcast"] {
-  --color-bg-page: var(--color-broadcast-bg);
-  --color-bg-subtle: var(--color-broadcast-card);
-  --color-bg-section: var(--color-broadcast-card);
-  --color-bg-muted: var(--color-broadcast-border);
-  --color-border-default: var(--color-broadcast-border);
-  --color-border-strong: var(--color-broadcast-border);
-  --color-border-divider: var(--color-broadcast-border);
-  --color-border-subtle: var(--color-broadcast-border);
-  --color-text-primary: var(--color-broadcast-text);
-  --color-text-strong: var(--color-broadcast-text);
-  --color-text-heading: var(--color-broadcast-text);
-  --color-text-body: var(--color-broadcast-text);
-  --color-text-muted: var(--color-broadcast-text);
-  --color-text-link: var(--color-broadcast-text);
-  --color-text-brand-strong: var(--color-broadcast-text);
-  --color-text-secondary: var(--color-broadcast-text-sub);
-  --color-text-tertiary: var(--color-broadcast-text-sub);
-  --color-text-disabled: var(--color-broadcast-text-sub);
-  --color-bg-data-muted: var(--color-broadcast-text-sub);
-  --color-text-brand: var(--color-broadcast-accent);
-  --color-bg-brand: var(--color-broadcast-accent);
-  --color-bg-brand-strong: var(--color-broadcast-accent-strong);
 }
 
 /*

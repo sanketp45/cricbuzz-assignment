@@ -15,16 +15,15 @@ export function scrollToTop() {
 }
 
 /** Page wrapper: starts at the top each visit and slides in. */
-export function Screen({ from = "right", broadcast = false, grey = false, children }: {
+export function Screen({ from = "right", grey = false, children }: {
   from?: "left" | "right";
-  broadcast?: boolean;
   /** Grey page, for screens built from white cards. */
   grey?: boolean;
   children: React.ReactNode;
 }) {
   useEffect(scrollToTop, []);
   return (
-    <div data-theme={broadcast ? "broadcast" : undefined} className={`flex flex-1 flex-col text-primary ${grey ? "bg-section" : "bg-page"}`}>
+    <div className={`flex flex-1 flex-col text-primary ${grey ? "bg-section" : "bg-page"}`}>
       <div className={`flex flex-1 flex-col ${from === "left" ? "motion-safe:animate-enter-left" : "motion-safe:animate-enter-right"}`}>
         {children}
       </div>
@@ -32,8 +31,9 @@ export function Screen({ from = "right", broadcast = false, grey = false, childr
   );
 }
 
-export function ScreenHeader({ title, backTo, previous = false }: {
+export function ScreenHeader({ title, caption, backTo, previous = false }: {
   title: string;
+  caption?: string;
   backTo?: { href: string; label: string };
   /** Go back to wherever the visitor came from, with Home as the fallback. */
   previous?: boolean;
@@ -54,7 +54,10 @@ export function ScreenHeader({ title, backTo, previous = false }: {
         className={`flex size-11 shrink-0 items-center justify-center rounded-full ${focusRing}`}>
         <Icon name="back" />
       </Link>
-      <h1 className="min-w-0 flex-1 truncate text-h2 text-heading">{title}</h1>
+      <div className="min-w-0 flex-1">
+        <h1 className={`truncate text-heading ${caption ? "text-body-bold" : "text-h2"}`}>{title}</h1>
+        {caption && <p className="text-caption text-secondary">{caption}</p>}
+      </div>
       <IllustrativeLabel />
     </header>
   );

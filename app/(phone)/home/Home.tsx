@@ -22,7 +22,7 @@ export function Home() {
   const showDev = params.get("demo") !== "0";
   const href = `/home?state=${state}${showDev ? "" : "&demo=0"}`;
 
-  const { ready, yorkerDrillAdded, yorkerDrillSeen, drillsDone, coachSignOff, homeHref, actions } = useProto();
+  const { ready, drillAdded, drillSeen, drillsDone, coachSignOff, homeHref, actions } = useProto();
   const [toast, setToast] = useState(false);
   const closeToast = useCallback(() => setToast(false), [setToast]);
 
@@ -31,13 +31,13 @@ export function Home() {
   }, [ready, homeHref, href, actions]);
 
   // A newly added drill is held back for a moment, so Raju sees the score rise.
-  const fresh = yorkerDrillAdded && !yorkerDrillSeen;
-  const readiness = getReadiness(state, { yorkerDrillAdded: yorkerDrillAdded && !fresh, drillsDone, coachSignOff });
+  const fresh = drillAdded && !drillSeen;
+  const readiness = getReadiness(state, { drillAdded: drillAdded && !fresh, drillsDone, coachSignOff });
   const reveal = ready && fresh && readiness !== null;
   useEffect(() => {
     if (!reveal) return;
     const timer = setTimeout(() => {
-      actions.update({ yorkerDrillSeen: true });
+      actions.update({ drillSeen: true });
       setToast(true);
     }, 600);
     return () => clearTimeout(timer);

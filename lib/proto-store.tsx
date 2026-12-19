@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
+import type { ScenarioKey } from "./faceTheOver";
 import {
   drills,
   homeStates,
@@ -11,22 +12,25 @@ import {
 const STORAGE_KEY = "raju-proto-v1";
 
 export interface ProtoState {
-  yorkerDrillAdded: boolean;
+  drillAdded: boolean;
   /** False until Home has shown the toast and played the readiness change. */
-  yorkerDrillSeen: boolean;
+  drillSeen: boolean;
+  /** Face the over scenarios played to the end. */
+  scenariosDone: ScenarioKey[];
   drillsDone: string[];
   coachSignOff: boolean;
   end: End;
   side: Side;
-  /** Goes up each time the demo over is opened from the matchup, to start it fresh. */
+  /** Goes up each time an over is started, so it begins from ball one. */
   overRun: number;
   /** Where "Home" goes back to, so the bus state survives a detour. */
   homeHref: string;
 }
 
 const initial: ProtoState = {
-  yorkerDrillAdded: false,
-  yorkerDrillSeen: false,
+  drillAdded: false,
+  drillSeen: false,
+  scenariosDone: [],
   drillsDone: [],
   coachSignOff: false,
   end: "kumble",
@@ -68,17 +72,20 @@ function subscribe(listener: () => void) {
 
 const actions = {
   update,
-  addYorkerDrill() {
-    if (!read().yorkerDrillAdded) update({ yorkerDrillAdded: true, yorkerDrillSeen: false });
+  addDrill() {
+    if (!read().drillAdded) update({ drillAdded: true, drillSeen: false });
+  },
+  finishScenario(key: ScenarioKey) {
+    const { scenariosDone } = read();
+    if (!scenariosDone.includes(key)) update({ scenariosDone: [...scenariosDone, key] });
   },
   toggleDrill(id: string) {
     const { drillsDone } = read();
     if (!drills.some((drill) => drill.id === id)) return;
     update({ drillsDone: drillsDone.includes(id) ? drillsDone.filter((d) => d !== id) : [...drillsDone, id] });
   },
-  /** Opens the main demo over from ball one. */
-  startMehtaOver() {
-    update({ end: "kumble", overRun: read().overRun + 1 });
+  newOver() {
+    update({ overRun: read().overRun + 1 });
   },
   resetDemo() {
     update({ ...initial, overRun: read().overRun + 1 });

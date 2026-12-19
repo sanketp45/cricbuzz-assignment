@@ -77,13 +77,13 @@ export const yorkerDrillToast = `${drills[0].name} added to ${drills[0].session}
 
 export function getReadiness(
   state: HomeState,
-  progress: { yorkerDrillAdded: boolean; drillsDone: string[]; coachSignOff: boolean },
+  progress: { drillAdded: boolean; drillsDone: string[]; coachSignOff: boolean },
 ): Readiness | null {
   const base = homeStates[state].readiness;
   if (!base) return null;
   const [study, rehearse, practice, recovery] = base;
   const extra =
-    (progress.yorkerDrillAdded ? readinessRules.yorkerDrill : 0) +
+    (progress.drillAdded ? readinessRules.yorkerDrill : 0) +
     progress.drillsDone.length * readinessRules.drillDone +
     (progress.coachSignOff ? readinessRules.coachSignOff : 0);
   return [study, rehearse, Math.min(practice + extra, 100 - study - rehearse - recovery), recovery];

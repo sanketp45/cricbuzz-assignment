@@ -1,4 +1,3 @@
-import { OVER_BALLS, type PlayedBall } from "@/lib/faceTheOver";
 import { ILLUSTRATIVE, threatLabels, type Threat } from "@/lib/raju-data";
 import { focusRing } from "./styles";
 
@@ -49,82 +48,32 @@ export function SectionHeader({ title, aside }: { title: string; aside?: React.R
   );
 }
 
-export function SegmentedToggle<T extends string>({ label, options, value, onChange }: {
+export function SegmentedToggle<T extends string>({ label, showLabel = false, options, value, onChange }: {
   label: string;
+  showLabel?: boolean;
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-xl bg-muted p-0.5">
-      {options.map((option) => {
-        const selected = option.value === value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => onChange(option.value)}
-            className={`min-h-11 min-w-0 flex-1 rounded-lg px-2 transition-colors ${focusRing} ${selected ? "bg-page text-body-semibold text-primary shadow-sm in-data-[theme=broadcast]:bg-brand-strong" : "text-body text-muted"}`}
-          >
-            {option.label}
-          </button>
-        );
-      })}
+    <div>
+      {showLabel && <p aria-hidden="true" className="mb-1 text-caption-semibold text-secondary">{label}</p>}
+      <div role="group" aria-label={label} className="flex rounded-xl bg-muted p-0.5">
+        {options.map((option) => {
+          const selected = option.value === value;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(option.value)}
+              className={`min-h-11 min-w-0 flex-1 rounded-lg px-2 transition-colors ${focusRing} ${selected ? "bg-page text-body-semibold text-primary shadow-sm" : "text-body text-muted"}`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
-  );
-}
-
-/** Full width tabs with an underline, for switching the whole page. */
-export function UnderlineTabs<T extends string>({ label, options, value, onChange }: {
-  label: string;
-  options: readonly { value: T; label: string }[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <div role="group" aria-label={label} className="flex bg-page shadow-xs">
-      {options.map((option) => {
-        const selected = option.value === value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => onChange(option.value)}
-            className={`h-12 flex-1 border-b-3 transition-colors ${focusRing} ${selected ? "border-(--color-bg-brand-strong) text-body-bold text-brand-strong" : "border-transparent text-body-medium text-secondary"}`}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-export function BallTracker({ balls, finished = false }: { balls: PlayedBall[]; finished?: boolean }) {
-  return (
-    <ol aria-label="Balls in this over" className="flex justify-between">
-      {Array.from({ length: OVER_BALLS }, (_, i) => {
-        const ball = balls[i];
-        const current = i === balls.length && !finished;
-        const text = ball ? (ball.outcome.out ? "W" : String(ball.outcome.runs)) : "";
-        const look = ball?.outcome.out
-          ? "bg-status-live text-inverse"
-          : ball
-            ? "bg-muted text-primary"
-            : current
-              ? "border-3 border-(--color-bg-brand)"
-              : "border border-strong";
-        return (
-          <li key={i} className={`flex size-11 items-center justify-center rounded-full text-body-bold ${look}`}>
-            <span aria-hidden="true">{text}</span>
-            <span className="sr-only">
-              Ball {i + 1}: {ball ? (ball.outcome.out ? "wicket" : `${ball.outcome.runs} runs`) : current ? "next" : "to come"}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
   );
 }

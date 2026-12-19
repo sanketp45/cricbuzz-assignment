@@ -3,24 +3,20 @@
 import { useState } from "react";
 import { CueList } from "@/components/raju/CueList";
 import { DismissalGrid } from "@/components/raju/DismissalGrid";
-import { FeedbackCard } from "@/components/raju/FeedbackCard";
 import { GroundMap } from "@/components/raju/GroundMap";
 import { MatchCard } from "@/components/raju/MatchCard";
-import { PitchMap } from "@/components/raju/PitchMap";
 import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { ScoringZones } from "@/components/raju/ScoringZones";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
-import { BallTracker, ConfidenceBadge, IllustrativeLabel, SectionHeader, SegmentedToggle, ThreatPill } from "@/components/raju/Small";
+import { ConfidenceBadge, IllustrativeLabel, SectionHeader, SegmentedToggle, ThreatPill } from "@/components/raju/Small";
 import { secondaryButton, whiteCard } from "@/components/raju/styles";
 import { variantOptions, variants } from "@/components/raju/variants";
 import { useProto } from "@/lib/proto-store";
-import { getMehtaZones, likelyDeliveries, playOver, raoZones, scenarios } from "@/lib/faceTheOver";
+import { DELIVERIES, raoZones, scenarios } from "@/lib/faceTheOver";
 import { getCues, getReadiness, LEFT_ARM_SAMPLE, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
-const allZones = getMehtaZones({ delivery: "all", over: null, dew: false });
-const demoScenario = scenarios["bat-chase"];
-const demoResult = playOver("bat-chase", ["digOut", "digOut", "boundary"]);
+const likely = scenarios["bat-chase"].balls[0].probs.map((value, i) => ({ ...DELIVERIES[i], label: DELIVERIES[i].name, value, display: `${value}%` }));
 
 /** Shows every version, or one at a time, and marks the one screens use. */
 function Versions<T extends string>({ name, options, active, columns = false, render }: {
@@ -55,9 +51,9 @@ function Versions<T extends string>({ name, options, active, columns = false, re
 }
 
 export function Lab() {
-  const { end, yorkerDrillAdded, drillsDone, coachSignOff, actions } = useProto();
+  const { end, drillAdded, drillsDone, coachSignOff, actions } = useProto();
   const [boost, setBoost] = useState(false);
-  const parts = getReadiness("hotel", { yorkerDrillAdded: boost, drillsDone: [], coachSignOff: false })!;
+  const parts = getReadiness("hotel", { drillAdded: boost, drillsDone: [], coachSignOff: false })!;
   const section = whiteCard;
   return (
     <Screen grey>
@@ -69,7 +65,7 @@ export function Lab() {
         </p>
         <button type="button" onClick={actions.resetDemo} className={secondaryButton}>Reset demo</button>
         <p role="status" className="mt-2 text-caption text-secondary">
-          Saved: drill {yorkerDrillAdded ? "added" : "not added"}, {drillsDone.length} drills done, coach {coachSignOff ? "signed off" : "not signed off"}.
+          Saved: drill {drillAdded ? "added" : "not added"}, {drillsDone.length} drills done, coach {coachSignOff ? "signed off" : "not signed off"}.
         </p>
       </section>
       <section className={section}>
@@ -90,34 +86,12 @@ export function Lab() {
       <section className={section}>
         <SectionHeader title="ProbabilityBars" />
         <Versions columns name="ProbabilityBars" options={variantOptions.probabilityBars} active={variants.probabilityBars} render={(variant) => (
-          <div className="space-y-3">
-            {[undefined, "broadcast"].map((theme) => (
-              <div key={theme ?? "light"} data-theme={theme} className="rounded-2xl border border-default bg-subtle p-4">
-                <ProbabilityBars label="Likely deliveries" bars={likelyDeliveries} basis={allZones.subtitle} variant={variant} />
-              </div>
-            ))}
-          </div>
-        )} />
-      </section>
-      <section className={section}>
-        <SectionHeader title="FeedbackCard" aside="Earlier versions, with chart" />
-        <Versions columns name="FeedbackCard" options={variantOptions.feedbackCard} active={variants.feedbackCard} render={(variant) => (
-          <div className="space-y-3">
-            <FeedbackCard scenario={demoScenario} result={demoResult} variant={variant} />
-            <div data-theme="broadcast"><FeedbackCard scenario={demoScenario} result={demoResult} variant={variant} /></div>
-          </div>
+          <ProbabilityBars label="Likely deliveries" bars={likely} basis={LEFT_ARM_SAMPLE} variant={variant} />
         )} />
       </section>
       <section className={section}>
         <SectionHeader title="DismissalGrid" aside="Matchup page" />
         <DismissalGrid title="You vs left arm pace" data={rajuVsLeftArm} />
-      </section>
-      <section className={section}>
-        <SectionHeader title="PitchMap" aside="Mini and large" />
-        <div data-theme="broadcast" className="space-y-4 rounded-xl bg-subtle p-4">
-          <PitchMap size="mini" cells={allZones.cells} />
-          <PitchMap size="large" cells={allZones.cells} />
-        </div>
       </section>
       <section className={section}>
         <SectionHeader title="GroundMap" />
@@ -133,7 +107,6 @@ export function Lab() {
           <div className="flex flex-wrap gap-2"><ThreatPill threat="high" /><ThreatPill threat="medium" /><ThreatPill threat="low" /></div>
           <ConfidenceBadge>{LEFT_ARM_SAMPLE}</ConfidenceBadge>
           <div><IllustrativeLabel /></div>
-          <BallTracker balls={demoResult.balls} />
           <CueList cues={getCues("first", end)} />
         </div>
       </section>

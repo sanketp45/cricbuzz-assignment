@@ -7,13 +7,13 @@ import { getReadiness, readinessRules } from "@/lib/raju-data";
 
 export const metadata: Metadata = { title: "Match prep prototype" };
 
-const score = getReadiness("hotel", { yorkerDrillAdded: false, drillsDone: [], coachSignOff: false })!.reduce((a, b) => a + b, 0);
+const score = getReadiness("hotel", { drillAdded: false, drillsDone: [], coachSignOff: false })!.reduce((a, b) => a + b, 0);
 
 const flow = [
   `Home, two days out. Readiness is ${score}.`,
   "Tap R Mehta in Top threats.",
   "Tap Face the over vs Mehta.",
-  "Pick an intent and tap Next ball, 6 times.",
+  "Pick an intent, then Next ball, until the over ends.",
   "Tap Add yorker drill.",
   `Back to Home. Readiness rises to ${score + readinessRules.yorkerDrill}.`,
 ];
@@ -25,7 +25,7 @@ const screens = [
   { href: "/ground", title: "Ground", detail: "Boundaries by end, average scores" },
   { href: "/practice", title: "Practice", detail: "Drills that raise readiness" },
   { href: "/matchups/mehta", title: "Matchup detail", detail: "You vs R Mehta" },
-  { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal, broadcast mode" },
+  { href: "/face-the-over", title: "Face the over", detail: "Pick a scenario, then play 6 balls" },
   { href: "/clips", title: "Clips", detail: "Placeholder" },
   { href: "/match-day-card", title: "Match day card", detail: "5 cues a side, quiz and print" },
   { href: "/home?state=nets", title: "Home, nets", detail: "Placeholder with practice plan" },
