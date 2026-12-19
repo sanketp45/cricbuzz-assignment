@@ -93,6 +93,16 @@ export const getScore = (parts: Readiness) => parts.reduce((sum, points) => sum 
 
 /* Mumbai players */
 
+/** A sign in the bowler's action that gives the delivery away. Illustrative. */
+export interface WatchCue {
+  delivery: string;
+  /** The first part, up to the comma, is used where there is only one line. */
+  cue: string;
+  clipId?: string;
+  /** The one cue to show in lists. One per bowler. */
+  primary?: boolean;
+}
+
 export interface Player {
   id: string;
   name: string;
@@ -107,18 +117,31 @@ export interface Player {
   summary: string;
   plan: string;
   similar: string;
+  watchFor?: WatchCue[];
   href?: string;
 }
 
 export const players: Player[] = [
-  { id: "mehta", name: "R Mehta", role: "Left arm pace, death", threat: "high", matchup: "Faces", likelihood: 0.86, threatScore: 0.88, summary: "Left arm pace · death · yorker got you 6 times", plan: "Deep in the crease. Dig out the yorker and run.", similar: "No head to head yet, it is your debut season. Numbers use similar left arm pace bowlers.", href: "/matchups/mehta" },
+  { id: "mehta", name: "R Mehta", role: "Left arm pace, death", threat: "high", matchup: "Faces", likelihood: 0.86, threatScore: 0.88, summary: "Left arm pace · death · yorker got you 6 times", plan: "Deep in the crease. Dig out the yorker and run.", similar: "No head to head yet, it is your debut season. Numbers use similar left arm pace bowlers.", href: "/matchups/mehta", watchFor: [
+    { delivery: "Slower ball", cue: "split fingers, ball held deep", clipId: "slow", primary: true },
+    { delivery: "Yorker", cue: "longer last stride, low arm", clipId: "yorker" },
+    { delivery: "Bouncer", cue: "shoulder drops early", clipId: "short" },
+  ] },
   { id: "rao", name: "A Rao", role: "Finisher", threat: "high", matchup: "Bowls to", likelihood: 0.58, threatScore: 0.78, summary: "Finisher · wide yorker at the death", plan: "Wide yorker at the death. Keep it away from his leg side.", similar: "No head to head yet. Uses similar right hand finishers." },
-  { id: "joshi", name: "K Joshi", role: "Leg spin", threat: "medium", matchup: "Faces", likelihood: 0.66, threatScore: 0.5, summary: "Leg spin · play with the spin, no early sweep", plan: "Play the googly with the spin. No sweep early.", similar: "No head to head yet. Uses similar leg spinners." },
-  { id: "nair", name: "V Nair", role: "Right arm pace, powerplay", threat: "medium", matchup: "Faces", likelihood: 0.32, threatScore: 0.43, summary: "Right arm pace · powerplay · leave wide early", plan: "Leave the ball that swings away. Score straight.", similar: "No head to head yet. Uses similar new ball bowlers." },
+  { id: "joshi", name: "K Joshi", role: "Leg spin", threat: "medium", matchup: "Faces", likelihood: 0.66, threatScore: 0.5, summary: "Leg spin · play with the spin, no early sweep", plan: "Play the googly with the spin. No sweep early.", similar: "No head to head yet. Uses similar leg spinners.", watchFor: [
+    { delivery: "Googly", cue: "wrist faces you at release", primary: true },
+    { delivery: "Flipper", cue: "flatter arm, quicker pace" },
+  ] },
+  { id: "nair", name: "V Nair", role: "Right arm pace, powerplay", threat: "medium", matchup: "Faces", likelihood: 0.32, threatScore: 0.43, summary: "Right arm pace · powerplay · leave wide early", plan: "Leave the ball that swings away. Score straight.", similar: "No head to head yet. Uses similar new ball bowlers.", watchFor: [
+    { delivery: "Inswinger", cue: "wide of the crease, angles in", primary: true },
+    { delivery: "Bouncer", cue: "shorter run up" },
+  ] },
   { id: "patil", name: "S Patil", role: "Opener", threat: "medium", matchup: "Bowls to", likelihood: 0.15, threatScore: 0.62, summary: "Opener · hard length, cramp him for room", plan: "Hit a hard length and cramp him for room.", similar: "No head to head yet. Uses similar attacking openers." },
   { id: "khan", name: "D Khan", role: "Off spin", threat: "low", matchup: "Faces", likelihood: 0.46, threatScore: 0.17, summary: "Off spin · use the feet, take the single", plan: "Use the feet and take the single down the ground.", similar: "No head to head yet. Uses similar off spinners." },
   { id: "iyer", name: "P Iyer", role: "Medium pace", threat: "low", matchup: "Faces", likelihood: 0.8, threatScore: 0.22, summary: "Medium pace · wait for the slower ball", plan: "Wait for the slower ball and hit through the line.", similar: "No head to head yet. Uses similar medium pacers." },
 ];
+
+export const getPrimaryCue = (player: Player) => player.watchFor?.find((cue) => cue.primary);
 
 export const threatLabels: Record<Threat, string> = { high: "High threat", medium: "Medium threat", low: "Low threat" };
 export const getPhoto = (id: string) => `/players/${id}.svg`;
@@ -235,10 +258,10 @@ export function getMehtaPlan(end: End) {
 }
 
 export const clips = [
-  { title: "The yorker at your toes", detail: "Yorker · Over the wicket", length: "0:18", image: "/clips/yorker.svg" },
-  { title: "Short ball into the hip", detail: "Short · Your scoring ball", length: "0:12", image: "/clips/short.svg" },
-  { title: "Slow bouncer at the death", detail: "Slower · Change of pace", length: "0:15", image: "/clips/slow.svg" },
-  { title: "Wide yorker past off stump", detail: "Wide yorker · Out of reach", length: "0:14", image: "/clips/yorker.svg" },
+  { id: "yorker", title: "The yorker at your toes", detail: "Yorker · Over the wicket", length: "0:18", image: "/clips/yorker.svg" },
+  { id: "short", title: "Short ball into the hip", detail: "Short · Your scoring ball", length: "0:12", image: "/clips/short.svg" },
+  { id: "slow", title: "Slow bouncer at the death", detail: "Slower · Change of pace", length: "0:15", image: "/clips/slow.svg" },
+  { id: "wide-yorker", title: "Wide yorker past off stump", detail: "Wide yorker · Out of reach", length: "0:14", image: "/clips/yorker.svg" },
 ];
 
 /* Match day card */
@@ -270,6 +293,14 @@ export function getCues(side: Side, end: End): Cue[] {
         { id: "dew", tag: "Bowl", text: "Dew, wet ball: wide yorker is safer to Rao." },
         { id: "dry", tag: "Bowl", text: "Towel the ball before every delivery." },
       ];
+}
+
+/** Bowler cues added from a matchup. They follow the five cues on the card, in print and when shared. */
+export function getWatchCues(added: string[]): { player: Player; cues: Cue[] }[] {
+  return players.filter((player) => added.includes(player.id) && player.watchFor).map((player) => ({
+    player,
+    cues: player.watchFor!.map(({ delivery, cue }) => ({ id: `watch-${player.id}-${delivery}`, tag: "Bat", text: `${delivery}: ${cue}.` })),
+  }));
 }
 
 export const routine = [

@@ -30,7 +30,7 @@ export function HotelHome({ readiness }: { readiness: Readiness }) {
           <h2 className="text-h2 text-heading">Top threats</h2>
           <Link href="/matchups" className={`-mr-2 flex min-h-11 items-center rounded-lg px-2 text-body-medium text-link ${focusRing}`}>View all</Link>
         </div>
-        <PlayerList players={topMatchups} onSelect={setPlayer} />
+        <PlayerList watchFor players={topMatchups} onSelect={setPlayer} />
       </section>
 
       {player && <PlayerSheet player={player} onClose={() => setPlayer(null)} />}

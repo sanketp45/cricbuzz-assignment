@@ -11,10 +11,11 @@ import { ScoringZones } from "@/components/raju/ScoringZones";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { ConfidenceBadge, IllustrativeLabel, SectionHeader, SegmentedToggle, ThreatPill } from "@/components/raju/Small";
 import { secondaryButton, whiteCard } from "@/components/raju/styles";
+import { WatchFor } from "@/components/raju/WatchFor";
 import { variantOptions, variants } from "@/components/raju/variants";
 import { useProto } from "@/lib/proto-store";
 import { DELIVERIES, raoZones, scenarios } from "@/lib/faceTheOver";
-import { getCues, getReadiness, LEFT_ARM_SAMPLE, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
+import { getCues, getPlayer, getReadiness, LEFT_ARM_SAMPLE, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
 const likely = scenarios["bat-chase"].balls[0].probs.map((value, i) => ({ ...DELIVERIES[i], label: DELIVERIES[i].name, value, display: `${value}%` }));
 
@@ -93,6 +94,7 @@ export function Lab() {
         <SectionHeader title="DismissalGrid" aside="Matchup page" />
         <DismissalGrid title="You vs left arm pace" data={rajuVsLeftArm} />
       </section>
+      <WatchFor player={getPlayer("joshi")} cues={getPlayer("joshi").watchFor ?? []} />
       <section className={section}>
         <SectionHeader title="GroundMap" />
         <GroundMap end={end} onEndChange={(next) => actions.update({ end: next })} />

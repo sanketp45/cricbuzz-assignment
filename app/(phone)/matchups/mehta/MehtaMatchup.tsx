@@ -9,6 +9,7 @@ import { DismissalGrid } from "@/components/raju/DismissalGrid";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { SectionHeader, ThreatPill } from "@/components/raju/Small";
 import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
+import { WatchFor } from "@/components/raju/WatchFor";
 import { useProto } from "@/lib/proto-store";
 import { getMehtaPlan, getSwot, LEFT_ARM_NOTE, mehta, mehtaStats, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
@@ -54,6 +55,8 @@ export function MehtaMatchup() {
             ))}
           </dl>
         </section>
+
+        <WatchFor player={mehta} cues={mehta.watchFor ?? []} />
 
         <section className={whiteCard}>
           <SectionHeader title="3 step plan" />

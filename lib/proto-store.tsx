@@ -18,6 +18,8 @@ export interface ProtoState {
   /** Face the over scenarios played to the end. */
   scenariosDone: ScenarioKey[];
   drillsDone: string[];
+  /** Bowlers whose watch for cues are on the match day card. */
+  watchForAdded: string[];
   coachSignOff: boolean;
   end: End;
   side: Side;
@@ -32,6 +34,7 @@ const initial: ProtoState = {
   drillSeen: false,
   scenariosDone: [],
   drillsDone: [],
+  watchForAdded: [],
   coachSignOff: false,
   end: "kumble",
   side: "first",
@@ -74,6 +77,10 @@ const actions = {
   update,
   addDrill() {
     if (!read().drillAdded) update({ drillAdded: true, drillSeen: false });
+  },
+  addWatchFor(playerId: string) {
+    const { watchForAdded } = read();
+    if (!watchForAdded.includes(playerId)) update({ watchForAdded: [...watchForAdded, playerId] });
   },
   finishScenario(key: ScenarioKey) {
     const { scenariosDone } = read();

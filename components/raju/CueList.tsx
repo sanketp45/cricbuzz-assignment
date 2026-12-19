@@ -5,7 +5,7 @@ import type { Cue } from "@/lib/raju-data";
 import { focusRing } from "./styles";
 
 /** Remount with a key to hide every cue again. */
-export function CueList({ cues, quiz = false, large = false }: { cues: Cue[]; quiz?: boolean; large?: boolean }) {
+export function CueList({ cues, start = 1, quiz = false, large = false }: { cues: Cue[]; /** Number of the first cue. */ start?: number; quiz?: boolean; large?: boolean }) {
   const [revealed, setRevealed] = useState<string[]>([]);
   return (
     <ol className="divide-y divide-(--color-border-divider)">
@@ -13,7 +13,7 @@ export function CueList({ cues, quiz = false, large = false }: { cues: Cue[]; qu
         const hidden = quiz && !revealed.includes(cue.id);
         const row = (
           <>
-            <span className={`w-5 shrink-0 ${large ? "text-h2" : "text-body-bold"} text-heading`}>{i + 1}</span>
+            <span className={`w-5 shrink-0 ${large ? "text-h2" : "text-body-bold"} text-heading`}>{start + i}</span>
             <span aria-hidden={hidden} className={`min-w-0 flex-1 text-left ${large ? "text-body-lg" : "text-body"} text-primary transition-[filter] ${hidden ? "blur-sm select-none" : ""}`}>
               {cue.text}
             </span>
@@ -25,7 +25,7 @@ export function CueList({ cues, quiz = false, large = false }: { cues: Cue[]; qu
             {quiz ? (
               <button
                 type="button"
-                aria-label={hidden ? `Reveal cue ${i + 1}, ${cue.tag}` : undefined}
+                aria-label={hidden ? `Reveal cue ${start + i}, ${cue.tag}` : undefined}
                 onClick={() => setRevealed((ids) => (ids.includes(cue.id) ? ids : [...ids, cue.id]))}
                 className={`flex min-h-12 w-full items-start gap-2 rounded-lg py-3 ${focusRing}`}
               >
