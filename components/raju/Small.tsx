@@ -1,4 +1,5 @@
-import { ILLUSTRATIVE, OVER_BALLS, threatLabels, type PlayedBall, type Threat } from "@/lib/raju-data";
+import { OVER_BALLS, type PlayedBall } from "@/lib/faceTheOver";
+import { ILLUSTRATIVE, threatLabels, type Threat } from "@/lib/raju-data";
 import { focusRing } from "./styles";
 
 export function IllustrativeLabel() {
@@ -64,7 +65,7 @@ export function SegmentedToggle<T extends string>({ label, options, value, onCha
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
-            className={`min-h-11 min-w-0 flex-1 rounded-lg px-2 transition-colors ${focusRing} ${selected ? "bg-page text-body-semibold text-primary shadow-sm" : "text-body text-muted"}`}
+            className={`min-h-11 min-w-0 flex-1 rounded-lg px-2 transition-colors ${focusRing} ${selected ? "bg-page text-body-semibold text-primary shadow-sm in-data-[theme=broadcast]:bg-brand-strong" : "text-body text-muted"}`}
           >
             {option.label}
           </button>
@@ -113,7 +114,7 @@ export function BallTracker({ balls, finished = false }: { balls: PlayedBall[]; 
           : ball
             ? "bg-muted text-primary"
             : current
-              ? "border-2 border-(--color-text-primary)"
+              ? "border-3 border-(--color-bg-brand)"
               : "border border-strong";
         return (
           <li key={i} className={`flex size-11 items-center justify-center rounded-full text-body-bold ${look}`}>

@@ -5,9 +5,6 @@ import {
   drills,
   homeStates,
   type End,
-  type Innings,
-  type Mode,
-  type ScenarioKey,
   type Side,
 } from "./raju-data";
 
@@ -21,10 +18,8 @@ export interface ProtoState {
   coachSignOff: boolean;
   end: End;
   side: Side;
-  mode: Mode;
-  innings: Innings;
-  /** Choices made so far in each scenario. The over is replayed from these. */
-  overs: Partial<Record<ScenarioKey, string[]>>;
+  /** Goes up each time the demo over is opened from the matchup, to start it fresh. */
+  overRun: number;
   /** Where "Home" goes back to, so the bus state survives a detour. */
   homeHref: string;
 }
@@ -36,9 +31,7 @@ const initial: ProtoState = {
   coachSignOff: false,
   end: "kumble",
   side: "first",
-  mode: "bat",
-  innings: "chase",
-  overs: {},
+  overRun: 0,
   homeHref: "/home?state=hotel",
 };
 
@@ -83,19 +76,12 @@ const actions = {
     if (!drills.some((drill) => drill.id === id)) return;
     update({ drillsDone: drillsDone.includes(id) ? drillsDone.filter((d) => d !== id) : [...drillsDone, id] });
   },
-  pick(key: ScenarioKey, option: string) {
-    const { overs } = read();
-    update({ overs: { ...overs, [key]: [...(overs[key] ?? []), option] } });
-  },
-  resetOver(key: ScenarioKey) {
-    update({ overs: { ...read().overs, [key]: [] } });
-  },
   /** Opens the main demo over from ball one. */
   startMehtaOver() {
-    update({ mode: "bat", innings: "chase", end: "kumble", overs: { ...read().overs, "bat-chase": [] } });
+    update({ end: "kumble", overRun: read().overRun + 1 });
   },
   resetDemo() {
-    update(initial);
+    update({ ...initial, overRun: read().overRun + 1 });
   },
 };
 

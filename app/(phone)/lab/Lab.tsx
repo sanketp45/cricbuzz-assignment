@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CueList } from "@/components/raju/CueList";
+import { DismissalGrid } from "@/components/raju/DismissalGrid";
 import { FeedbackCard } from "@/components/raju/FeedbackCard";
 import { GroundMap } from "@/components/raju/GroundMap";
 import { MatchCard } from "@/components/raju/MatchCard";
@@ -14,10 +15,10 @@ import { BallTracker, ConfidenceBadge, IllustrativeLabel, SectionHeader, Segment
 import { secondaryButton, whiteCard } from "@/components/raju/styles";
 import { variantOptions, variants } from "@/components/raju/variants";
 import { useProto } from "@/lib/proto-store";
-import {
-  getCues, getReadiness, LEFT_ARM_SAMPLE, likelyDeliveries, mehtaAtDeath, playOver, rajuVsLeftArm, raoZones, readinessRules, scenarios,
-} from "@/lib/raju-data";
+import { getMehtaZones, likelyDeliveries, playOver, raoZones, scenarios } from "@/lib/faceTheOver";
+import { getCues, getReadiness, LEFT_ARM_SAMPLE, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
+const allZones = getMehtaZones({ delivery: "all", over: null, dew: false });
 const demoScenario = scenarios["bat-chase"];
 const demoResult = playOver("bat-chase", ["digOut", "digOut", "boundary"]);
 
@@ -92,14 +93,14 @@ export function Lab() {
           <div className="space-y-3">
             {[undefined, "broadcast"].map((theme) => (
               <div key={theme ?? "light"} data-theme={theme} className="rounded-2xl border border-default bg-subtle p-4">
-                <ProbabilityBars label="Likely deliveries" bars={likelyDeliveries} basis={mehtaAtDeath.basis} variant={variant} />
+                <ProbabilityBars label="Likely deliveries" bars={likelyDeliveries} basis={allZones.subtitle} variant={variant} />
               </div>
             ))}
           </div>
         )} />
       </section>
       <section className={section}>
-        <SectionHeader title="FeedbackCard" />
+        <SectionHeader title="FeedbackCard" aside="Earlier versions, with chart" />
         <Versions columns name="FeedbackCard" options={variantOptions.feedbackCard} active={variants.feedbackCard} render={(variant) => (
           <div className="space-y-3">
             <FeedbackCard scenario={demoScenario} result={demoResult} variant={variant} />
@@ -108,8 +109,15 @@ export function Lab() {
         )} />
       </section>
       <section className={section}>
-        <SectionHeader title="PitchMap" />
-        <PitchMap title="You vs left arm pace" data={rajuVsLeftArm} />
+        <SectionHeader title="DismissalGrid" aside="Matchup page" />
+        <DismissalGrid title="You vs left arm pace" data={rajuVsLeftArm} />
+      </section>
+      <section className={section}>
+        <SectionHeader title="PitchMap" aside="Mini and large" />
+        <div data-theme="broadcast" className="space-y-4 rounded-xl bg-subtle p-4">
+          <PitchMap size="mini" cells={allZones.cells} />
+          <PitchMap size="large" cells={allZones.cells} />
+        </div>
       </section>
       <section className={section}>
         <SectionHeader title="GroundMap" />

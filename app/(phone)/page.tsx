@@ -13,7 +13,7 @@ const flow = [
   `Home, two days out. Readiness is ${score}.`,
   "Tap R Mehta in Top threats.",
   "Tap Face the over vs Mehta.",
-  "Play 6 balls and read the feedback.",
+  "Pick an intent and tap Next ball, 6 times.",
   "Tap Add yorker drill.",
   `Back to Home. Readiness rises to ${score + readinessRules.yorkerDrill}.`,
 ];
@@ -25,7 +25,8 @@ const screens = [
   { href: "/ground", title: "Ground", detail: "Boundaries by end, average scores" },
   { href: "/practice", title: "Practice", detail: "Drills that raise readiness" },
   { href: "/matchups/mehta", title: "Matchup detail", detail: "You vs R Mehta" },
-  { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal" },
+  { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal, broadcast mode" },
+  { href: "/clips", title: "Clips", detail: "Placeholder" },
   { href: "/match-day-card", title: "Match day card", detail: "5 cues a side, quiz and print" },
   { href: "/home?state=nets", title: "Home, nets", detail: "Placeholder with practice plan" },
   { href: "/home?state=night", title: "Home, night", detail: "Placeholder" },

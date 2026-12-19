@@ -36,7 +36,7 @@ const groups = [
   { id: "threat", title: "Threat" },
   { id: "heat", title: "Heat map ramp" },
   { id: "field", title: "Ground map" },
-  { id: "broadcast", title: "Broadcast mode (dark, shown in the lab)" },
+  { id: "broadcast", title: "Broadcast mode (Face the over only)" },
 ];
 
 // Written out in full so Tailwind can detect the class names.

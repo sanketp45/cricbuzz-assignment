@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Avatar } from "@/components/raju/Avatar";
 import { ClipRow } from "@/components/raju/ClipRow";
 import { Icon } from "@/components/raju/Icons";
-import { PitchMap } from "@/components/raju/PitchMap";
+import { DismissalGrid } from "@/components/raju/DismissalGrid";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { SectionHeader, ThreatPill } from "@/components/raju/Small";
 import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
@@ -39,7 +39,7 @@ export function MehtaMatchup() {
 
         <section className={whiteCard}>
           <SectionHeader title="Where he can get you out" />
-          <PitchMap title="You vs left arm pace" data={rajuVsLeftArm} showBasis={false} />
+          <DismissalGrid title="You vs left arm pace" data={rajuVsLeftArm} showBasis={false} />
         </section>
 
         <section className={whiteCard}>

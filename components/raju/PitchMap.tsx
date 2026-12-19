@@ -1,79 +1,80 @@
-import type { PitchData } from "@/lib/raju-data";
-import { ConfidenceBadge } from "./Small";
-import { heatColor, HeatLegend } from "./heat";
+import { ZONE_LENGTHS, ZONE_LINES } from "@/lib/faceTheOver";
+import { heatColor } from "./heat";
+import { focusRing } from "./styles";
 
-const head = "pb-2 text-center text-caption-semibold text-secondary";
+export interface Zone { row: number; col: number }
 
-/**
- * Length by line grid for a right hand batter, seen from the bowler's end.
- * With dismissals in the data it colors only the cells that got you out.
- * Without them it shades every cell by how often the ball lands there.
- */
-export function PitchMap({ title, data, showBasis = true }: { title: string; data: PitchData; showBasis?: boolean }) {
-  const cells = data.cells.flat();
-  const max = Math.max(...cells.map((cell) => cell.balls));
-  const showOuts = cells.some((cell) => cell.outs > 0);
+interface Props {
+  /** Percent of balls per zone. Rows are lengths, columns are lines, batter at the top. */
+  cells: number[][];
+  /** mini: 96x132 picture with heat dots. large: full width grid with numbers to tap. */
+  size: "mini" | "large";
+  selected?: Zone | null;
+  onSelect?: (zone: Zone) => void;
+}
+
+function Stumps({ className }: { className: string }) {
   return (
-    // Clips the hidden table headings, which would otherwise widen the page.
-    <figure className="relative overflow-hidden">
-      <table className="w-full table-fixed border-collapse">
-        <caption className="sr-only">{title}. Balls by length and line, right hand batter.</caption>
-        <colgroup><col className="w-17" /></colgroup>
-        <thead>
-          {/* Columns run wide off to leg. The three stump lines sit under the stumps. */}
-          <tr aria-hidden="true">
-            <td />
-            <td colSpan={2} className={head}>OFF</td>
-            <td colSpan={3} className="pb-2">
-              <svg viewBox="0 0 20 22" className="mx-auto h-5 fill-none stroke-(--color-text-secondary) stroke-2">
-                <path d="M3 22V2H17V22M10 2V22" />
-              </svg>
-            </td>
-            <td className={head}>LEG</td>
-          </tr>
-          <tr aria-hidden="true">
-            <td />
-            <td colSpan={data.lines.length} className="bg-muted py-1.5 text-center text-caption-semibold text-primary">RHB</td>
-          </tr>
-          <tr className="sr-only">
-            <th scope="col">Length</th>
-            {data.lines.map((line) => <th key={line} scope="col">{line}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {data.cells.map((row, r) => (
-            <tr key={data.lengths[r]}>
-              <th scope="row" className="border-b border-default text-left text-body font-normal text-secondary">{data.lengths[r]}</th>
-              {row.map((cell, c) => {
-                const text = `${cell.balls} balls${cell.outs ? `, ${cell.outs} out` : ""}`;
-                const tone = !showOuts || !cell.outs ? "" : cell.outs > 1 ? "bg-status-live text-inverse" : "bg-status-warning text-on-light";
-                return (
-                  <td
-                    key={data.lines[c]}
-                    title={`${data.lengths[r]}, ${data.lines[c]}: ${text}`}
-                    className={`h-10 border border-default p-0 text-center text-body-bold ${tone}`}
-                    style={showOuts ? undefined : { backgroundColor: heatColor(cell.balls, max) }}
-                  >
-                    <span className="sr-only">{text}</span>
-                    {showOuts && cell.outs > 0 && <span aria-hidden="true">{cell.outs}</span>}
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <figcaption className="mt-4 space-y-2">
-        {showOuts ? (
-          <div className="flex gap-4 text-caption text-secondary">
-            <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-sm bg-status-live" />Out 2 or more times</span>
-            <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-sm bg-status-warning" />Out once</span>
-          </div>
-        ) : (
-          <HeatLegend low="Fewer balls" high="More" />
-        )}
-        {showBasis && <ConfidenceBadge>{data.basis}</ConfidenceBadge>}
-      </figcaption>
-    </figure>
+    <svg viewBox="0 0 20 22" aria-hidden="true" className={`fill-none stroke-(--color-text-secondary) stroke-2 ${className}`}>
+      <path d="M3 22V2H17V22M10 2V22" />
+    </svg>
+  );
+}
+
+export function PitchMap({ cells, size, selected, onSelect }: Props) {
+  const max = Math.max(...cells.flat());
+
+  if (size === "mini") {
+    return (
+      <div aria-hidden="true" className="relative h-33 w-24 rounded-lg bg-muted px-1 pt-4 pb-1">
+        {/* The third of four columns is the stumps line. */}
+        <Stumps className="absolute top-1 left-[62%] h-3 -translate-x-1/2" />
+        <div className="grid h-full grid-cols-4 grid-rows-4">
+          {cells.flatMap((row, r) =>
+            row.map((share, c) => (
+              <span key={`${r}-${c}`} className="flex items-center justify-center">
+                {share > 0 && (
+                  <span className="rounded-full" style={{ width: 6 + (share / max) * 14, height: 6 + (share / max) * 14, backgroundColor: heatColor(share, max) }} />
+                )}
+              </span>
+            )),
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div role="group" aria-label="Pitch map, length by line, right hand batter" className="grid grid-cols-[3.25rem_repeat(4,1fr)] gap-1">
+      <span />
+      {ZONE_LINES.map((line) => (
+        <span key={line} aria-hidden="true" className="flex flex-col items-center justify-end gap-1 pb-1 text-caption text-secondary">
+          {line === "Stumps" && <Stumps className="h-4" />}
+          {line}
+        </span>
+      ))}
+      {cells.map((row, r) => [
+        <span key={ZONE_LENGTHS[r]} aria-hidden="true" className="flex items-center text-caption text-secondary">{ZONE_LENGTHS[r]}</span>,
+        ...row.map((share, c) => {
+          const active = selected?.row === r && selected.col === c;
+          const fill = heatColor(share, max);
+          // Dark numbers up to the middle of the ramp, white on the deep greens.
+          const dark = share > 0 && Math.ceil((share / max) * 8) <= 5;
+          return (
+            <button
+              key={`${r}-${c}`}
+              type="button"
+              aria-pressed={active}
+              aria-label={`${ZONE_LENGTHS[r]}, ${ZONE_LINES[c]}: ${share}%`}
+              onClick={() => onSelect?.({ row: r, col: c })}
+              className={`relative h-12 rounded-md bg-muted text-h1 ${dark ? "text-on-light" : "text-inverse"} ${focusRing} ${active ? "z-1 shadow-[0_0_0_2px_var(--color-bg-page),0_0_0_5px_var(--color-bg-brand)]" : ""}`}
+              style={{ backgroundColor: fill }}
+            >
+              {share}%
+            </button>
+          );
+        }),
+      ])}
+    </div>
   );
 }

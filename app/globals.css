@@ -43,6 +43,7 @@
   --color-bg-warning-subtle: var(--amber-50);    /* Medium threat badge */
   --color-bg-info: var(--blue-600);              /* Format badge, for example T20 */
   --color-bg-strip: var(--neutral-100);          /* Action strip at the bottom of a match card */
+  --color-bg-scrim: rgba(17,24,39,0.6);          /* Dims the screen behind a sheet */
   --color-bg-data-muted: var(--gray-300);        /* Chart bars that are not the highlight */
   --color-border-default: var(--gray-200);       /* Card outlines and tab underline */
   --color-border-strong: var(--gray-300);        /* Inputs and heavier outlines */
@@ -72,16 +73,17 @@
   --color-broadcast-text: var(--neutral-white);  /* Broadcast: main text */
   --color-broadcast-text-sub: var(--neutral-400); /* Broadcast: supporting text */
   --color-broadcast-accent: var(--green-500);    /* Broadcast: highlights and graphics */
+  --color-broadcast-accent-strong: var(--green-700); /* Broadcast: buttons with white text */
 }
 
 /*
- * Broadcast mode: <Screen broadcast grey>. No screen uses it now, /lab shows it. Semantic tokens are pointed at the
+ * Broadcast mode (Face the over only): <Screen broadcast>. Semantic tokens are pointed at the
  * broadcast tokens inside this scope, so components need no dark variants.
  */
 [data-theme="broadcast"] {
-  --color-bg-page: var(--color-broadcast-card);
+  --color-bg-page: var(--color-broadcast-bg);
   --color-bg-subtle: var(--color-broadcast-card);
-  --color-bg-section: var(--color-broadcast-bg);
+  --color-bg-section: var(--color-broadcast-card);
   --color-bg-muted: var(--color-broadcast-border);
   --color-border-default: var(--color-broadcast-border);
   --color-border-strong: var(--color-broadcast-border);
@@ -100,6 +102,7 @@
   --color-bg-data-muted: var(--color-broadcast-text-sub);
   --color-text-brand: var(--color-broadcast-accent);
   --color-bg-brand: var(--color-broadcast-accent);
+  --color-bg-brand-strong: var(--color-broadcast-accent-strong);
 }
 
 /*
@@ -172,10 +175,12 @@
   --animate-enter-right: enter-right 240ms ease-out;
   --animate-enter-left: enter-left 240ms ease-out;
   --animate-pop: pop 240ms ease-out;
+  --animate-slide-up: slide-up 250ms ease-out;
   --animate-rise: rise 200ms ease-out;
   @keyframes enter-right { from { opacity: 0; transform: translateX(32px); } }
   @keyframes enter-left { from { opacity: 0; transform: translateX(-32px); } }
   @keyframes pop { from { transform: scale(0.5); } 60% { transform: scale(1.2); } }
+  @keyframes slide-up { from { transform: translateY(100%); } }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 }
 

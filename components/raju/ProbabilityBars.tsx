@@ -1,4 +1,4 @@
-import type { Bar } from "@/lib/raju-data";
+import type { Bar } from "@/lib/faceTheOver";
 import { variants, type BarsVariant } from "./variants";
 import { ConfidenceBadge } from "./Small";
 

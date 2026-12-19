@@ -1,4 +1,4 @@
-import type { OverResult, Scenario } from "@/lib/raju-data";
+import type { OverResult, Scenario } from "@/lib/faceTheOver";
 import { ConfidenceBadge } from "./Small";
 import { whiteCard } from "./styles";
 import { variants, type FeedbackVariant } from "./variants";
