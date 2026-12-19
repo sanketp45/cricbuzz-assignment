@@ -626,7 +626,7 @@ export function getSummary(key: ScenarioKey, result: OverResult) {
     const yorkers = balls.filter((ball) => ball.kind === "yorker");
     const wasted = yorkers.filter((ball) => ball.outcome.out || ball.outcome.runs === 0).length;
     weakness = wasted
-      ? `The yorker. ${wasted} of ${yorkers.length} yorkers brought no run${result.wickets ? ", and one got you out" : ""}.`
+      ? `The yorker. ${result.wickets ? "It got you out, and " : ""}${wasted} of ${yorkers.length} brought no run.`
       : `You handled all ${yorkers.length} yorkers. It is still how you get out most, ${yorkerOuts} times vs left arm pace.`;
   } else {
     const worst = balls.reduce((a, b) => (b.outcome.runs > a.outcome.runs ? b : a));
