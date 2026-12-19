@@ -14,8 +14,9 @@ npm run build
 - `app/(phone)/`: screens. Routes added here get the phone frame automatically (full width on mobile, 375x812 on desktop).
 - `app/tokens/`: the `/tokens` page, showing every color and type style. It reads `globals.css`, so it always matches the code.
 - `app/_components/PhoneFrame.tsx`: the phone frame.
-- `components/`: shared components (empty).
-- `data/`: sample data (empty).
+- `components/raju/`: shared components. `variants.ts` picks the version used in screens. See them all at `/lab`.
+- `lib/raju-data.ts`: every number and cue. All made up.
+- `lib/proto-store.tsx`: demo state, saved in localStorage under `raju-proto-v1`.
 
 ## Color tokens
 
@@ -50,6 +51,12 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `--color-status-live` | `text-status-live`, `bg-status-live`, `border-status-live` | LIVE badge, wickets, alerts |
 | `--color-status-warning` | `text-status-warning`, `bg-status-warning`, `border-status-warning` | Reviews, rain delay, caution |
 | `--color-status-success` | `text-status-success`, `bg-status-success`, `border-status-success` | Win, completed, positive states |
+| `--color-text-brand-strong` | `text-brand-strong` | Small green text, passes AA on white |
+| `--color-text-on-light` | `text-on-light` | Text on amber and light green fills, same in both themes |
+| `--color-bg-data-muted` | `bg-data-muted` | Chart bars that are not the highlight |
+| `--color-threat-high`, `-medium`, `-low` | `bg-threat-*`, `border-threat-*` | Threat level: red, amber, grey |
+| `--color-heat-1` to `--color-heat-8` | `bg-heat-1` to `bg-heat-8` | Heat maps and pitch maps, fewest to most |
+| `--color-broadcast-*` (6) | none | Dark values used by `data-theme="broadcast"`, which remaps the tokens above |
 
 `text-body` is a type style, so the body text color uses `text-body-color`.
 
