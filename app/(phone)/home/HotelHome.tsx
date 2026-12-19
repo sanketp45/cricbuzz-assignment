@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { GroundSheet } from "@/components/raju/GroundSheet";
 import { Icon } from "@/components/raju/Icons";
 import { PlayerList } from "@/components/raju/PlayerList";
 import { PlayerSheet } from "@/components/raju/PlayerSheet";
@@ -12,14 +11,13 @@ import { homeStates, topMatchups, type Player, type Readiness } from "@/lib/raju
 
 export function HotelHome({ readiness }: { readiness: Readiness }) {
   const [player, setPlayer] = useState<Player | null>(null);
-  const [groundOpen, setGroundOpen] = useState(false);
   const tile = `flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-page text-body-medium text-primary shadow-xs ${focusRing}`;
 
   return (
     <>
       <div className="grid grid-cols-3 gap-2">
         <Link href="/matchups" className={tile}><Icon name="people" className="size-4" />Matchups</Link>
-        <button type="button" onClick={() => setGroundOpen(true)} className={tile}><Icon name="ground" className="size-4" />Ground</button>
+        <Link href="/ground" className={tile}><Icon name="ground" className="size-4" />Ground</Link>
         <Link href="/practice" className={tile}><Icon name="calendar" className="size-4" />Practice</Link>
       </div>
 
@@ -35,7 +33,6 @@ export function HotelHome({ readiness }: { readiness: Readiness }) {
         <PlayerList players={topMatchups} onSelect={setPlayer} />
       </section>
 
-      {groundOpen && <GroundSheet onClose={() => setGroundOpen(false)} />}
       {player && <PlayerSheet player={player} onClose={() => setPlayer(null)} />}
     </>
   );

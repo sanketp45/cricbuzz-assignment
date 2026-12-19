@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useProto } from "@/lib/proto-store";
 import { Icon } from "./Icons";
@@ -31,12 +32,26 @@ export function Screen({ from = "right", broadcast = false, grey = false, childr
   );
 }
 
-export function ScreenHeader({ title, backTo }: { title: string; backTo?: { href: string; label: string } }) {
+export function ScreenHeader({ title, backTo, previous = false }: {
+  title: string;
+  backTo?: { href: string; label: string };
+  /** Go back to wherever the visitor came from, with Home as the fallback. */
+  previous?: boolean;
+}) {
   const { homeHref } = useProto();
+  const router = useRouter();
   const back = backTo ?? { href: homeHref, label: "Back to Home" };
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-1 border-b border-default bg-page pr-4 pl-1">
-      <Link href={back.href} aria-label={back.label} className={`flex size-11 shrink-0 items-center justify-center rounded-full ${focusRing}`}>
+      <Link
+        href={back.href}
+        aria-label={previous ? "Back" : back.label}
+        onClick={(event) => {
+          if (!previous || window.history.length < 2) return;
+          event.preventDefault();
+          router.back();
+        }}
+        className={`flex size-11 shrink-0 items-center justify-center rounded-full ${focusRing}`}>
         <Icon name="back" />
       </Link>
       <h1 className="min-w-0 flex-1 truncate text-h2 text-heading">{title}</h1>

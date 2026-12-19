@@ -138,6 +138,29 @@ export const ground = {
   outfield: "Outfield fast",
 };
 
+/** First innings average, also used as par in Face the over. */
+const PAR = 180;
+const phases = [
+  { id: "powerplay", label: "Powerplay", value: 52 },
+  { id: "middle", label: "Middle", value: 72 },
+  { id: "death", label: "Death", value: 56 },
+];
+export const venueStats = {
+  basis: "Based on the last 25 T20s here",
+  averages: [
+    { label: "1st innings", value: PAR },
+    { label: "2nd innings", value: 168 },
+  ],
+  records: [
+    { label: "Won by the chasing side", value: "14 of 25" },
+    { label: "Highest total", value: "226/4" },
+    { label: "Highest chase", value: "214/6" },
+    { label: "Lowest defended", value: "157/8" },
+    { label: "Sixes per match", value: "17" },
+  ],
+  phases: phases.map((phase) => ({ ...phase, display: String(phase.value) })),
+};
+
 /** Leg and off for a right hand batter, given the end the bowler runs in from. */
 export function getGroundView(end: End) {
   const westIsLeg = end === "kumble";
@@ -429,7 +452,7 @@ export const scenarios: Record<ScenarioKey, Scenario> = {
   "bat-first": {
     key: "bat-first",
     title: `Push for ${FIRST_TARGET}+`,
-    situation: `BLR ${FIRST_START}/5 after 19 overs, par 180`,
+    situation: `BLR ${FIRST_START}/5 after 19 overs, par ${PAR}`,
     opponent: "R Mehta, left arm pace",
     conditions: "Dry ball, high risk OK",
     sample: LEFT_ARM_SAMPLE,

@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Avatar } from "@/components/raju/Avatar";
-import { GroundSheet } from "@/components/raju/GroundSheet";
 import { Icon } from "@/components/raju/Icons";
 import { PitchMap } from "@/components/raju/PitchMap";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
@@ -14,7 +12,6 @@ import { clips, getMehtaPlan, getSwot, LEFT_ARM_SAMPLE, mehta, mehtaStats, rajuV
 
 export function MehtaMatchup() {
   const { end, yorkerDrillAdded, actions } = useProto();
-  const [groundOpen, setGroundOpen] = useState(false);
   return (
     <Screen>
       <ScreenHeader title="Raju vs R Mehta" />
@@ -87,13 +84,12 @@ export function MehtaMatchup() {
           <button type="button" aria-pressed={yorkerDrillAdded} onClick={actions.addYorkerDrill} className={secondaryButton}>
             {yorkerDrillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
           </button>
-          <button type="button" onClick={() => setGroundOpen(true)} className={secondaryButton}>Ground plan</button>
+          <Link href="/ground" className={secondaryButton}>Ground plan</Link>
         </div>
       </main>
       <div className="sticky bottom-0 z-10 mt-auto border-t border-default bg-page p-4">
         <Link href="/face-the-over" onClick={actions.startMehtaOver} className={primaryButton}>Face the over vs Mehta</Link>
       </div>
-      {groundOpen && <GroundSheet onClose={() => setGroundOpen(false)} />}
     </Screen>
   );
 }

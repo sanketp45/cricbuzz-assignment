@@ -22,6 +22,7 @@ const screens = [
   { href: "/home?state=hotel", title: "Home, hotel", detail: "Two days out, deep study" },
   { href: "/home?state=bus", title: "Home, bus", detail: "Last look before phone hand in" },
   { href: "/matchups", title: "Matchups", detail: "Threat chart and every player" },
+  { href: "/ground", title: "Ground", detail: "Boundaries by end, average scores" },
   { href: "/practice", title: "Practice", detail: "Drills that raise readiness" },
   { href: "/matchups/mehta", title: "Matchup detail", detail: "Raju vs R Mehta" },
   { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal, broadcast mode" },

@@ -13,6 +13,7 @@ const menu = [
   { href: "/match-day-card", label: "Match day card" },
   { href: "/matchups", label: "Matchups" },
   { href: "/face-the-over", label: "Face the over" },
+  { href: "/ground", label: "Ground" },
   { href: "/practice", label: "Practice" },
   { href: "/", label: "All screens" },
 ];
