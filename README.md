@@ -87,6 +87,7 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `text-body-semibold` | 14/20 | 600 |
 | `text-body-bold` | 14/20 | 700 |
 | `text-body-bold-relaxed` | 14/24 | 700 |
+| `text-body-md` | 16/24 | 400 |
 | `text-body-md-medium` | 16/24 | 500 |
 | `text-note` | 14/18 | 400 |
 | `text-caption` | 12/16 | 400 |

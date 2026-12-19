@@ -8,7 +8,7 @@ export function heatColor(value: number, max: number) {
 
 export function HeatLegend({ low, high }: { low: string; high: string }) {
   return (
-    <span className="flex items-center gap-1.5 text-caption text-secondary">
+    <span className="flex items-center gap-1.5 text-body text-secondary">
       {low}
       <span aria-hidden="true" className="flex">
         {Array.from({ length: STEPS }, (_, i) => (

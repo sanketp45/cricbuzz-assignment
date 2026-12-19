@@ -47,7 +47,8 @@ function Arcs({ values, d, width = 14 }: { values: number[]; d: string; width?: 
 
 export function ReadinessRing({ parts, note, variant = variants.readinessRing }: { parts: Readiness; note?: string; variant?: ReadinessVariant }) {
   const values = useAnimated(parts);
-  const score = Math.round(values.reduce((a, b) => a + b, 0));
+  // Adds up the rounded parts, so the points shown always match the score, even mid animation.
+  const score = values.reduce((a, b) => a + Math.round(b), 0);
   const total = parts.reduce((a, b) => a + b, 0);
   const label = `Readiness ${total} out of 100`;
 
@@ -82,7 +83,6 @@ export function ReadinessRing({ parts, note, variant = variants.readinessRing }:
             <p className="text-caption tracking-widest text-secondary uppercase">Readiness score</p>
             <p data-testid="readiness" className="text-display-score text-heading">{score}</p>
             <p className="text-body-semibold text-primary">{getReadinessStage(total)}</p>
-            {score < 100 && <p className="text-body text-secondary">{100 - score} left to match ready</p>}
           </div>
         </div>
         <dl className="mt-5 space-y-3">

@@ -3,11 +3,7 @@ import { players, threatLabels, type Threat } from "@/lib/raju-data";
 import { ConfidenceBadge } from "./Small";
 import { focusRing } from "./styles";
 
-const dot: Record<Threat, { fill: string; outline: string }> = {
-  high: { fill: "bg-threat-high", outline: "border-threat-high" },
-  medium: { fill: "bg-threat-medium", outline: "border-threat-medium" },
-  low: { fill: "bg-threat-low", outline: "border-threat-low" },
-};
+const dot: Record<Threat, string> = { high: "bg-threat-high", medium: "bg-threat-medium", low: "bg-threat-low" };
 
 /** Each dot opens the player's page. */
 export function ThreatScatter() {
@@ -17,11 +13,10 @@ export function ThreatScatter() {
         <span aria-hidden="true" className="rotate-180 text-center text-caption text-secondary [writing-mode:vertical-rl]">Threat to you</span>
         <ul aria-label="Players by how likely you face them and threat" className="relative h-64 flex-1 border-b border-l border-strong">
           {players.map((player) => {
-            const colors = dot[player.threat];
             const content = (
               <>
-                <span aria-hidden="true" className={`size-4 rounded-full ${player.matchup === "Faces" ? colors.fill : `border-4 bg-page ${colors.outline}`}`} />
-                <span className="text-caption-semibold whitespace-nowrap text-primary">{player.name}</span>
+                <span aria-hidden="true" className={`size-4 rounded-full ${dot[player.threat]}`} />
+                <span className="text-caption-semibold whitespace-nowrap text-primary">{player.name} <span className="font-normal text-secondary">({player.matchup === "Faces" ? "Bowler" : "Batter"})</span></span>
                 <span className="sr-only">, {player.role}, {player.threat} threat</span>
               </>
             );
@@ -39,15 +34,11 @@ export function ThreatScatter() {
         <ul aria-label="Threat colors" className="flex gap-4 text-caption text-secondary">
           {(["high", "medium", "low"] as const).map((threat) => (
             <li key={threat} className="flex items-center gap-1.5">
-              <span aria-hidden="true" className={`size-3 rounded-full ${dot[threat].fill}`} />
+              <span aria-hidden="true" className={`size-3 rounded-full ${dot[threat]}`} />
               {threatLabels[threat]}
             </li>
           ))}
         </ul>
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-secondary">
-          <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full bg-(--color-text-secondary)" />You bat vs them</span>
-          <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full border-3 border-(--color-text-secondary)" />You bowl to them</span>
-        </p>
         <ConfidenceBadge>Based on similar player types, analyst view</ConfidenceBadge>
       </figcaption>
     </figure>

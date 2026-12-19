@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { raoShare } from "./faceTheOver.ts";
 import { countShots, getSpikes, getZoneRuns, matchups, raoShots, type ShotFilter } from "./matchups.ts";
-import { clips, getReadinessNote, getReadinessStage, players } from "./raju-data.ts";
+import { clips, drills, getReadiness, getReadinessNote, getReadinessStage, getScore, homeStates, players, readinessRules } from "./raju-data.ts";
 
 test("every player has a matchup and real clips", () => {
   assert.deepEqual(Object.keys(matchups).sort(), players.map((p) => p.id).sort());
@@ -55,4 +55,22 @@ test("readiness text follows the stage and the progress", () => {
   assert.match(getReadinessNote("nets", { ...start, drillsDone: ["spin", "wide"], coachSignOff: true }), /recover/);
   assert.match(getReadinessNote("night", { ...start, scenariosDone: all }), /All 4 overs/);
   assert.deepEqual([48, 61, 89, 100].map(getReadinessStage), ["Getting started", "On track", "Nearly there", "Match ready"]);
+});
+
+test("readiness parts add up to the score, and every tick adds its points", () => {
+  for (const state of ["hotel", "nets", "night"] as const) {
+    const base = getScore(homeStates[state].readiness!);
+    for (const drillAdded of [false, true]) {
+      const open = drills.filter((drill) => !drill.needsAdding || drillAdded).map((drill) => drill.id);
+      for (let mask = 0; mask < 2 ** open.length; mask++) {
+        for (const coachSignOff of [false, true]) {
+          const drillsDone = open.filter((_, i) => mask & (1 << i));
+          const parts = getReadiness(state, { drillAdded, drillsDone, coachSignOff })!;
+          const expected = base + (drillAdded ? readinessRules.yorkerDrill : 0) + drillsDone.length * readinessRules.drillDone + (coachSignOff ? readinessRules.coachSignOff : 0);
+          assert.equal(parts[0] + parts[1] + parts[2] + parts[3], expected);
+          assert.ok(expected <= 100 && parts.every(Number.isInteger));
+        }
+      }
+    }
+  }
 });
