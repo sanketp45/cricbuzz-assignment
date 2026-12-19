@@ -16,8 +16,8 @@ export function ThreatScatter({ onSelect }: { onSelect: (player: Player) => void
   return (
     <figure>
       <div className="flex gap-1">
-        <span aria-hidden="true" className="rotate-180 text-center text-caption text-secondary [writing-mode:vertical-rl]">Threat to Raju</span>
-        <ul aria-label="Players by how likely Raju faces them and threat" className="relative h-64 flex-1 border-b border-l border-strong">
+        <span aria-hidden="true" className="rotate-180 text-center text-caption text-secondary [writing-mode:vertical-rl]">Threat to you</span>
+        <ul aria-label="Players by how likely you face them and threat" className="relative h-64 flex-1 border-b border-l border-strong">
           {players.map((player) => {
             const colors = dot[player.threat];
             const content = (
@@ -40,7 +40,7 @@ export function ThreatScatter({ onSelect }: { onSelect: (player: Player) => void
           })}
         </ul>
       </div>
-      <p aria-hidden="true" className="mt-1 pl-5 text-center text-caption text-secondary">How likely he faces them</p>
+      <p aria-hidden="true" className="mt-1 pl-5 text-center text-caption text-secondary">How likely you face them</p>
       <figcaption className="mt-3 space-y-2">
         <ul aria-label="Threat colors" className="flex gap-4 text-caption text-secondary">
           {(["high", "medium", "low"] as const).map((threat) => (
@@ -51,8 +51,8 @@ export function ThreatScatter({ onSelect }: { onSelect: (player: Player) => void
           ))}
         </ul>
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-secondary">
-          <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full bg-(--color-text-secondary)" />Raju bats vs them</span>
-          <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full border-3 border-(--color-text-secondary)" />Raju bowls to them</span>
+          <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full bg-(--color-text-secondary)" />You bat vs them</span>
+          <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-full border-3 border-(--color-text-secondary)" />You bowl to them</span>
         </p>
         <ConfidenceBadge>Based on similar player types, analyst view</ConfidenceBadge>
       </figcaption>

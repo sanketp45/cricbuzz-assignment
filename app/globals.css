@@ -66,7 +66,6 @@
   --color-field-inner: var(--green-500);         /* Ground map: inner ring */
   --color-field-pitch: var(--sand-400);          /* Ground map: pitch */
   --color-field-line: var(--neutral-white);      /* Ground map: rope, ring and labels */
-  --color-field-batter: var(--red-600);          /* Ground map: batter */
   --color-broadcast-bg: var(--slate-800);        /* Broadcast: screen background */
   --color-broadcast-card: var(--slate-750);      /* Broadcast: card fill */
   --color-broadcast-border: var(--slate-700);    /* Broadcast: outlines, dividers, muted fills */

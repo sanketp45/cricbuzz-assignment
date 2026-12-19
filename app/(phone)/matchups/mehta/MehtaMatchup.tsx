@@ -5,17 +5,18 @@ import { Avatar } from "@/components/raju/Avatar";
 import { Icon } from "@/components/raju/Icons";
 import { PitchMap } from "@/components/raju/PitchMap";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
-import { ConfidenceBadge, SectionHeader, ThreatPill } from "@/components/raju/Small";
+import { SectionHeader, ThreatPill } from "@/components/raju/Small";
 import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { useProto } from "@/lib/proto-store";
-import { clips, getMehtaPlan, getSwot, LEFT_ARM_SAMPLE, mehta, mehtaStats, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
+import { clips, getMehtaPlan, getSwot, LEFT_ARM_NOTE, mehta, mehtaStats, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
 export function MehtaMatchup() {
   const { end, yorkerDrillAdded, actions } = useProto();
   return (
     <Screen grey>
-      <ScreenHeader title="Raju vs R Mehta" />
+      <ScreenHeader title="You vs R Mehta" />
       <main className="space-y-3 p-3">
+        <p className="text-right text-caption text-muted">{LEFT_ARM_NOTE}</p>
         <section className={whiteCard}>
           <div className="flex items-center gap-3">
             <Avatar id={mehta.id} className="size-12" />
@@ -30,13 +31,12 @@ export function MehtaMatchup() {
               </div>
             ))}
           </dl>
-          <ConfidenceBadge>{LEFT_ARM_SAMPLE}</ConfidenceBadge>
-          <p className="mt-2 text-caption text-secondary">{mehta.similar}</p>
+          <p className="text-caption text-secondary">{mehta.similar}</p>
         </section>
 
         <section className={whiteCard}>
-          <SectionHeader title="Where he gets you out" />
-          <PitchMap title="Raju vs left arm pace" data={rajuVsLeftArm} />
+          <SectionHeader title="Where he can get you out" />
+          <PitchMap title="You vs left arm pace" data={rajuVsLeftArm} showBasis={false} />
         </section>
 
         <section className={whiteCard}>
@@ -49,7 +49,6 @@ export function MehtaMatchup() {
               </div>
             ))}
           </dl>
-          <div className="mt-3"><ConfidenceBadge>{LEFT_ARM_SAMPLE}</ConfidenceBadge></div>
         </section>
 
         <section className={whiteCard}>

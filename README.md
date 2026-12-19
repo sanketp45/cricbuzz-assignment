@@ -60,7 +60,7 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `--color-bg-strip` | `bg-strip` | Action strip on the match card |
 | `--color-threat-high`, `-medium`, `-low` | `bg-threat-*`, `border-threat-*` | Threat level: red, amber, grey |
 | `--color-heat-1` to `--color-heat-8` | `bg-heat-1` to `bg-heat-8` | Heat maps and pitch maps, fewest to most |
-| `--color-field-*` (5) | none | Ground map drawing |
+| `--color-field-*` (4) | none | Ground map drawing |
 | `--color-broadcast-*` (6) | none | Dark values used by `data-theme="broadcast"`, which remaps the tokens above |
 
 ## Images

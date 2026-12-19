@@ -27,8 +27,6 @@ export const match = {
   ],
 };
 
-export const raju = { name: "Raju", photo: "/players/raju.svg" };
-
 export const season = {
   runs: 68,
   strikeRate: 142,
@@ -65,7 +63,7 @@ export const homeStates: Record<HomeState, HomeStateData> = {
   nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to toss", moment: "Practice plan", readiness: [18, 14, 14, 15], note: "Nets today. Tick off each drill as you finish it." },
   night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 10m", label: "to toss", moment: "Wind down", readiness: [22, 18, 18, 20], note: "Read your 5 cues once, then sleep. Nothing new tonight." },
   bus: { name: "Bus", clock: "Sat", headline: "0h 38m", label: "to phone hand in", moment: "Last look, about 10 min", readiness: null },
-  after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "Raju 27 (16), 1/32", moment: "Match done", readiness: null },
+  after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "You 27 (16), 1/32", moment: "Match done", readiness: null },
 };
 
 export const readinessRules = { yorkerDrill: 6, drillDone: 3, coachSignOff: 2 };
@@ -113,7 +111,7 @@ export interface Player {
 }
 
 export const players: Player[] = [
-  { id: "mehta", name: "R Mehta", role: "Left arm pace, death", threat: "high", matchup: "Faces", likelihood: 0.86, threatScore: 0.88, summary: "Left arm pace · death · yorker got you 6 times", plan: "Deep in the crease. Dig out the yorker and run.", similar: "No head to head yet, it is Raju's debut season. Numbers use similar left arm pace bowlers, domestic cricket included.", href: "/matchups/mehta" },
+  { id: "mehta", name: "R Mehta", role: "Left arm pace, death", threat: "high", matchup: "Faces", likelihood: 0.86, threatScore: 0.88, summary: "Left arm pace · death · yorker got you 6 times", plan: "Deep in the crease. Dig out the yorker and run.", similar: "No head to head yet, it is your debut season. Numbers use similar left arm pace bowlers.", href: "/matchups/mehta" },
   { id: "rao", name: "A Rao", role: "Finisher", threat: "high", matchup: "Bowls to", likelihood: 0.58, threatScore: 0.78, summary: "Finisher · wide yorker at the death", plan: "Wide yorker at the death. Keep it away from his leg side.", similar: "No head to head yet. Uses similar right hand finishers." },
   { id: "joshi", name: "K Joshi", role: "Leg spin", threat: "medium", matchup: "Faces", likelihood: 0.66, threatScore: 0.5, summary: "Leg spin · play with the spin, no early sweep", plan: "Play the googly with the spin. No sweep early.", similar: "No head to head yet. Uses similar leg spinners." },
   { id: "nair", name: "V Nair", role: "Right arm pace, powerplay", threat: "medium", matchup: "Faces", likelihood: 0.32, threatScore: 0.43, summary: "Right arm pace · powerplay · leave wide early", plan: "Leave the ball that swings away. Score straight.", similar: "No head to head yet. Uses similar new ball bowlers." },
@@ -181,6 +179,7 @@ export function getGroundView(end: End) {
 /* Raju vs R Mehta */
 
 export const LEFT_ARM_SAMPLE = "Based on 142 balls vs left arm pace";
+export const LEFT_ARM_NOTE = `${LEFT_ARM_SAMPLE} (domestic included)`;
 
 export const mehtaStats = [
   { label: "Strike rate", value: "118" },
@@ -287,7 +286,7 @@ export const routine = [
 ];
 export const captain = {
   name: "Captain: F Shah",
-  note: "Back your plan, Raju. Take it deep and we will be in the game.",
+  note: "Back your plan. Take it deep and we will be in the game.",
 };
 export const printNote = "Prints for the dressing room. Phones are handed in on arrival.";
 export const handInWarning =

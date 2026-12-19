@@ -109,7 +109,7 @@ export function Lab() {
       </section>
       <section className={section}>
         <SectionHeader title="PitchMap" />
-        <PitchMap title="Raju vs left arm pace" data={rajuVsLeftArm} />
+        <PitchMap title="You vs left arm pace" data={rajuVsLeftArm} />
       </section>
       <section className={section}>
         <SectionHeader title="GroundMap" />

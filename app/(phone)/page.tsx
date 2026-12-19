@@ -5,7 +5,7 @@ import { IllustrativeLabel, SectionHeader } from "@/components/raju/Small";
 import { focusRing, primaryButton, whiteCard } from "@/components/raju/styles";
 import { getReadiness, readinessRules } from "@/lib/raju-data";
 
-export const metadata: Metadata = { title: "Raju match prep prototype" };
+export const metadata: Metadata = { title: "Match prep prototype" };
 
 const score = getReadiness("hotel", { yorkerDrillAdded: false, drillsDone: [], coachSignOff: false })!.reduce((a, b) => a + b, 0);
 
@@ -24,7 +24,7 @@ const screens = [
   { href: "/matchups", title: "Matchups", detail: "Threat chart and every player" },
   { href: "/ground", title: "Ground", detail: "Boundaries by end, average scores" },
   { href: "/practice", title: "Practice", detail: "Drills that raise readiness" },
-  { href: "/matchups/mehta", title: "Matchup detail", detail: "Raju vs R Mehta" },
+  { href: "/matchups/mehta", title: "Matchup detail", detail: "You vs R Mehta" },
   { href: "/face-the-over", title: "Face the over", detail: "6 ball rehearsal" },
   { href: "/match-day-card", title: "Match day card", detail: "5 cues a side, quiz and print" },
   { href: "/home?state=nets", title: "Home, nets", detail: "Placeholder with practice plan" },
@@ -38,7 +38,7 @@ export default function IndexPage() {
     <main className="flex-1 space-y-3 bg-section p-3">
       <header className={whiteCard}>
         <div className="mb-3 flex"><IllustrativeLabel /></div>
-        <h1 className="text-h1 text-heading">Raju match prep</h1>
+        <h1 className="text-h1 text-heading">Match prep</h1>
         <p className="mt-1 text-body text-secondary">
           A prototype built around the moments before a match. Phones are handed in at the stadium, so the team bus is the last look.
         </p>

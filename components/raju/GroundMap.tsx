@@ -13,11 +13,9 @@ const HALF_PITCH = 34;
 const endOptions = (["kumble", "dravid"] as const).map((value) => ({ value, label: ground.shortEnds[value] }));
 const sideName = { leg: "Leg side", off: "Off side" };
 
-/** Top down ground. The red dot is the batter, facing the chosen end. */
+/** Top down ground. The end decides which side is leg and which is off. */
 export function GroundMap({ end, onEndChange }: { end: End; onEndChange: (end: End) => void }) {
   const view = getGroundView(end);
-  const batterY = end === "kumble" ? C + HALF_PITCH : C - HALF_PITCH;
-  const bowlerY = end === "kumble" ? C - HALF_PITCH : C + HALF_PITCH;
   const labelY = C - 6;
   return (
     <div>
@@ -37,14 +35,6 @@ export function GroundMap({ end, onEndChange }: { end: End; onEndChange: (end: E
           <circle key={y} cx={STRIP_X} cy={y} r="27" fill="none" stroke="var(--color-field-line)" strokeDasharray="4 4" />
         ))}
         <rect x={STRIP_X - 10} y={C - HALF_PITCH} width="20" height={HALF_PITCH * 2} fill="var(--color-field-pitch)" />
-        <circle cx={STRIP_X} cy={batterY} r="7" fill="var(--color-field-batter)" stroke="var(--color-field-line)" strokeWidth="2" />
-        <circle cx={STRIP_X} cy={bowlerY} r="7" fill="var(--color-text-heading)" stroke="var(--color-field-line)" strokeWidth="2" />
-        {[{ name: "Raju", y: batterY, width: 32 }, { name: "Bowler", y: bowlerY, width: 42 }].map((tag) => (
-          <g key={tag.name}>
-            <rect x={STRIP_X + 9} y={tag.y - 9} width={tag.width} height="18" rx="9" fill="var(--color-field-line)" />
-            <text x={STRIP_X + 9 + tag.width / 2} y={tag.y + 4} textAnchor="middle" className="fill-(--color-text-on-light) text-caption-semibold">{tag.name}</text>
-          </g>
-        ))}
         <g textAnchor="middle" className="fill-(--color-field-line) text-caption-semibold">
           <text x={67} y={labelY}>{sideName[view.west]}</text>
           <text x={67} y={labelY + 20} className="text-h2">{boundaries.west}m</text>

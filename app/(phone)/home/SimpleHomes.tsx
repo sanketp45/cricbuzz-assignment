@@ -34,7 +34,7 @@ export function AfterHome() {
     <section className={whiteCard}>
       <h2 className="text-h2 text-heading">Review while it is fresh</h2>
       <p className="mt-1 mb-4 text-body text-secondary">Look back at the matchup you prepared for.</p>
-      <Link href="/matchups/mehta" className={secondaryButton}>Raju vs R Mehta</Link>
+      <Link href="/matchups/mehta" className={secondaryButton}>You vs R Mehta</Link>
     </section>
   );
 }
