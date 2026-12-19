@@ -22,7 +22,7 @@ export function Ground() {
 
         <section className={whiteCard}>
           <h2 className="text-h2 text-heading">Average scores</h2>
-          <dl className="mt-3 grid grid-cols-2 gap-2">
+          <dl className="mt-4 grid grid-cols-2 gap-2">
             {venueStats.averages.map((stat) => (
               <div key={stat.label} className="rounded-xl border border-default bg-subtle p-3">
                 <dt className="text-caption text-secondary">{stat.label}</dt>
@@ -38,12 +38,12 @@ export function Ground() {
               </div>
             ))}
           </dl>
-          <div className="mt-3"><ConfidenceBadge>{venueStats.basis}</ConfidenceBadge></div>
+          <div className="mt-4"><ConfidenceBadge>{venueStats.basis}</ConfidenceBadge></div>
         </section>
 
         <section className={whiteCard}>
           <h2 className="text-h2 text-heading">Where the runs come</h2>
-          <p className="mb-3 text-body text-secondary">Average first innings, by phase</p>
+          <p className="mb-4 text-body text-secondary">Average first innings, by phase</p>
           <ProbabilityBars label="Average runs by phase" bars={venueStats.phases} basis={venueStats.basis} />
         </section>
       </main>

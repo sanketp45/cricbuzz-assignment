@@ -172,9 +172,11 @@
 
   --animate-enter-right: enter-right 240ms ease-out;
   --animate-enter-left: enter-left 240ms ease-out;
+  --animate-pop: pop 240ms ease-out;
   --animate-rise: rise 200ms ease-out;
   @keyframes enter-right { from { opacity: 0; transform: translateX(32px); } }
   @keyframes enter-left { from { opacity: 0; transform: translateX(-32px); } }
+  @keyframes pop { from { transform: scale(0.5); } 60% { transform: scale(1.2); } }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 }
 
@@ -247,6 +249,18 @@
   font-size: 14px;
   line-height: 24px;
   font-weight: 700;
+}
+
+@utility text-body-md-medium {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+@utility text-note {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
 }
 
 @utility text-caption {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AppHeader } from "@/components/raju/AppHeader";
 import { BottomNav } from "@/components/raju/BottomNav";
-import { PracticePlan } from "@/components/raju/PracticePlan";
+import { PracticePlan, ReadinessNow } from "@/components/raju/PracticePlan";
 import { Screen } from "@/components/raju/Screen";
 import { IllustrativeLabel, SectionHeader } from "@/components/raju/Small";
 import { whiteCard } from "@/components/raju/styles";
@@ -14,7 +14,7 @@ export default function PracticePage() {
       <AppHeader title="Practice" />
       <main className="space-y-3 p-3">
         <section className={whiteCard}>
-          <SectionHeader title="Practice plan" aside="Adds to readiness" />
+          <SectionHeader title="Practice plan" aside={<ReadinessNow />} />
           <PracticePlan />
         </section>
         <IllustrativeLabel />

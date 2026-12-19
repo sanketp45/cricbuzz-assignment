@@ -12,7 +12,7 @@ export function ProbabilityBars({ label, bars, basis, variant = variants.probabi
   const thick = variant === "thick";
   return (
     <div>
-      <ul aria-label={label} className={thick ? "space-y-1.5" : "space-y-3"}>
+      <ul aria-label={label} className={thick ? "space-y-3" : "space-y-4"}>
         {bars.map((bar) => {
           const top = bar.value === max;
           const name = <span className={`text-primary ${top ? "text-body-semibold" : "text-body"}`}>{bar.label}</span>;
@@ -32,7 +32,7 @@ export function ProbabilityBars({ label, bars, basis, variant = variants.probabi
           );
         })}
       </ul>
-      <div className="mt-3"><ConfidenceBadge>{basis}</ConfidenceBadge></div>
+      <div className="mt-4"><ConfidenceBadge>{basis}</ConfidenceBadge></div>
     </div>
   );
 }

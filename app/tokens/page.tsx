@@ -51,6 +51,8 @@ const typeClasses = [
   "text-body-semibold",
   "text-body-bold",
   "text-body-bold-relaxed",
+  "text-body-md-medium",
+  "text-note",
   "text-caption",
   "text-caption-semibold",
   "text-caption-bold",

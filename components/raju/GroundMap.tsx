@@ -17,10 +17,12 @@ const sideName = { leg: "Leg side", off: "Off side" };
 export function GroundMap({ end, onEndChange }: { end: End; onEndChange: (end: End) => void }) {
   const view = getGroundView(end);
   const batterY = end === "kumble" ? C + HALF_PITCH : C - HALF_PITCH;
+  const bowlerY = end === "kumble" ? C - HALF_PITCH : C + HALF_PITCH;
   const labelY = C - 6;
   return (
     <div>
-      <p className="mb-1.5 text-body-semibold text-heading">End</p>
+      <p className="text-body-semibold text-heading">End</p>
+      <p className="mb-2 text-body text-secondary">Where the bowler runs in from.</p>
       <SegmentedToggle label="End" options={endOptions} value={end} onChange={onEndChange} />
       <svg
         role="img"
@@ -36,6 +38,13 @@ export function GroundMap({ end, onEndChange }: { end: End; onEndChange: (end: E
         ))}
         <rect x={STRIP_X - 10} y={C - HALF_PITCH} width="20" height={HALF_PITCH * 2} fill="var(--color-field-pitch)" />
         <circle cx={STRIP_X} cy={batterY} r="7" fill="var(--color-field-batter)" stroke="var(--color-field-line)" strokeWidth="2" />
+        <circle cx={STRIP_X} cy={bowlerY} r="7" fill="var(--color-text-heading)" stroke="var(--color-field-line)" strokeWidth="2" />
+        {[{ name: "Raju", y: batterY, width: 32 }, { name: "Bowler", y: bowlerY, width: 42 }].map((tag) => (
+          <g key={tag.name}>
+            <rect x={STRIP_X + 9} y={tag.y - 9} width={tag.width} height="18" rx="9" fill="var(--color-field-line)" />
+            <text x={STRIP_X + 9 + tag.width / 2} y={tag.y + 4} textAnchor="middle" className="fill-(--color-text-on-light) text-caption-semibold">{tag.name}</text>
+          </g>
+        ))}
         <g textAnchor="middle" className="fill-(--color-field-line) text-caption-semibold">
           <text x={67} y={labelY}>{sideName[view.west]}</text>
           <text x={67} y={labelY + 20} className="text-h2">{boundaries.west}m</text>
@@ -50,12 +59,12 @@ export function GroundMap({ end, onEndChange }: { end: End; onEndChange: (end: E
       <p className="mt-3 text-body-semibold text-primary">
         Short side is {view.short}, {view.shortMetres}m
       </p>
-      <p className="mt-2 flex items-center gap-2 text-body text-primary">
-        <Icon name="wind" className="size-4" />
+      <p className="mt-2 flex items-center gap-2 text-body-md-medium text-primary">
+        <Icon name="wind" className="size-5" />
         {ground.wind} · {ground.outfield}
       </p>
-      <p className="mt-2 text-caption text-secondary">
-        Strip {strip.number}, {strip.metresWest}m west of centre. {ground.status}. The red dot is Raju, right hand bat, facing {view.endName}.
+      <p className="mt-2 text-note text-secondary">
+        Strip {strip.number}, {strip.metresWest}m west of centre. {ground.status}. Sides are for a right hand bat.
       </p>
     </div>
   );

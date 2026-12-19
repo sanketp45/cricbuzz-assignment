@@ -91,6 +91,8 @@ export function getReadiness(
   return [study, rehearse, Math.min(practice + extra, 100 - study - rehearse - recovery), recovery];
 }
 
+export const getScore = (parts: Readiness) => parts.reduce((sum, points) => sum + points, 0);
+
 /* Mumbai players */
 
 export interface Player {
