@@ -3,6 +3,7 @@
  * made up players and made up numbers. The logic is in faceTheOverEngine.ts.
  */
 import { ground, LEFT_ARM_SAMPLE, PAR, type End } from "./raju-data.ts";
+import { raoShots } from "./matchups.ts";
 
 export type Mode = "bat" | "bowl";
 export type Innings = "first" | "chase";
@@ -86,22 +87,7 @@ const batBook: Playbook = {
 
 /* Bowl vs A Rao */
 
-/** Where A Rao scores at the death, clockwise from fine leg, bowler at the bottom. */
-export const raoZones = {
-  basis: "Based on 96 death balls faced by A Rao",
-  zones: [
-    { name: "Fine leg", share: 6 },
-    { name: "Square leg", share: 9 },
-    { name: "Midwicket", share: 24 },
-    { name: "Long on", share: 21 },
-    { name: "Long off", share: 15 },
-    { name: "Cover", share: 11 },
-    { name: "Point", share: 8 },
-    { name: "Third", share: 6 },
-  ],
-};
-
-/** The eight zones above, grouped: 33, 36, 19 and 12 percent of his runs. */
+/** The eight zones of raoShots, grouped: 33, 36, 19 and 12 percent of his runs. */
 const raoAims = [
   { id: "leg", name: "leg side" },
   { id: "straight", name: "straight" },
@@ -181,7 +167,7 @@ export const scenarios: Record<ScenarioKey, Scenario> = {
     goal: "Keep under 10",
     opponent: "A Rao, finisher",
     conditions: "Dry ball, slower balls grip",
-    sample: raoZones.basis,
+    sample: raoShots.basis,
     score: { before: "", team: "MUM", runs: 168, wickets: 6 },
     limit: 10,
     pace: 10,
@@ -200,7 +186,7 @@ export const scenarios: Record<ScenarioKey, Scenario> = {
     goal: "Defend 12 off 6",
     opponent: "A Rao, finisher",
     conditions: "Dew on, wide yorker safer",
-    sample: raoZones.basis,
+    sample: raoShots.basis,
     score: "MUM batting, A Rao on strike",
     target: 12,
     balls: over(dewBook, [

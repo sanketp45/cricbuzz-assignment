@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { players, threatLabels, type Player, type Threat } from "@/lib/raju-data";
+import { players, threatLabels, type Threat } from "@/lib/raju-data";
 import { ConfidenceBadge } from "./Small";
 import { focusRing } from "./styles";
 
@@ -11,8 +9,8 @@ const dot: Record<Threat, { fill: string; outline: string }> = {
   low: { fill: "bg-threat-low", outline: "border-threat-low" },
 };
 
-/** Players with their own page open it. The rest call onSelect. */
-export function ThreatScatter({ onSelect }: { onSelect: (player: Player) => void }) {
+/** Each dot opens the player's page. */
+export function ThreatScatter() {
   return (
     <figure>
       <div className="flex gap-1">
@@ -30,11 +28,7 @@ export function ThreatScatter({ onSelect }: { onSelect: (player: Player) => void
             const className = `flex h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-lg px-1 ${focusRing}`;
             return (
               <li key={player.id} className="absolute -translate-x-1/2 translate-y-1/2" style={{ left: `${player.likelihood * 100}%`, bottom: `${player.threatScore * 100}%` }}>
-                {player.href ? (
-                  <Link href={player.href} className={className}>{content}</Link>
-                ) : (
-                  <button type="button" onClick={() => onSelect(player)} className={className}>{content}</button>
-                )}
+                <Link href={`/matchups/${player.id}`} className={className}>{content}</Link>
               </li>
             );
           })}

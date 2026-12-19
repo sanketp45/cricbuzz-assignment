@@ -1,16 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Icon } from "@/components/raju/Icons";
 import { PlayerList } from "@/components/raju/PlayerList";
-import { PlayerSheet } from "@/components/raju/PlayerSheet";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { focusRing, whiteCard } from "@/components/raju/styles";
-import { homeStates, topMatchups, type Player, type Readiness } from "@/lib/raju-data";
+import { homeStates, topMatchups, type Readiness } from "@/lib/raju-data";
 
 export function HotelHome({ readiness }: { readiness: Readiness }) {
-  const [player, setPlayer] = useState<Player | null>(null);
   const tile = `flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-page text-body-medium text-primary shadow-xs ${focusRing}`;
 
   return (
@@ -30,10 +27,9 @@ export function HotelHome({ readiness }: { readiness: Readiness }) {
           <h2 className="text-h2 text-heading">Top threats</h2>
           <Link href="/matchups" className={`-mr-2 flex min-h-11 items-center rounded-lg px-2 text-body-medium text-link ${focusRing}`}>View all</Link>
         </div>
-        <PlayerList watchFor players={topMatchups} onSelect={setPlayer} />
+        <PlayerList players={topMatchups} />
       </section>
 
-      {player && <PlayerSheet player={player} onClose={() => setPlayer(null)} />}
     </>
   );
 }

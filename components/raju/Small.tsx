@@ -77,3 +77,42 @@ export function SegmentedToggle<T extends string>({ label, showLabel = false, op
     </div>
   );
 }
+
+interface PickerProps<T extends string> {
+  label: string;
+  options: readonly { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}
+
+/** Cricbuzz match page tabs: bold with a 4px line under the open one. */
+export function UnderlineTabs<T extends string>({ label, options, value, onChange }: PickerProps<T>) {
+  return (
+    <div role="group" aria-label={label} className="flex">
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <button key={option.value} type="button" aria-pressed={selected} onClick={() => onChange(option.value)} className={`h-12 border-b-4 px-3 whitespace-nowrap ${focusRing} ${selected ? "border-(--color-bg-brand) text-body-bold text-brand-strong" : "border-transparent text-body-medium text-primary"}`}>
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Cricbuzz innings chips: a pale green pill for the open one. The tap area is taller than the pill. */
+export function FilterChips<T extends string>({ label, options, value, onChange }: PickerProps<T>) {
+  return (
+    <div role="group" aria-label={label} className="flex gap-2">
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <button key={option.value} type="button" aria-pressed={selected} onClick={() => onChange(option.value)} className={`flex h-11 min-w-11 items-center justify-center rounded-full ${focusRing}`}>
+            <span className={`rounded-full px-3 py-1 text-body ${selected ? "bg-brand-subtle font-medium text-primary" : "bg-section text-muted"}`}>{option.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

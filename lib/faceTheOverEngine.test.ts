@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { raoZones, SCENARIO_KEYS, scenarios, zoneShares, type ScenarioKey } from "./faceTheOver.ts";
+import { SCENARIO_KEYS, scenarios, zoneShares, type ScenarioKey } from "./faceTheOver.ts";
 import { bestCall, expected, goalLine, reduceOver, resolve, risk, scoreLine, startOver, summarise } from "./faceTheOverEngine.ts";
 
 const chase = scenarios["bat-chase"];
@@ -117,5 +117,4 @@ test("data adds up", () => {
     for (const ball of scenarios[key].balls) assert.equal(total(ball.probs), 100);
   }
   assert.equal(total(zoneShares.flat()), 100);
-  assert.equal(total(raoZones.zones.map((zone) => zone.share)), 100);
 });

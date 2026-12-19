@@ -17,6 +17,7 @@ npm run build
 - `components/raju/`: shared components. `variants.ts` picks the version used in screens. See them all at `/lab`.
 - `lib/raju-data.ts`: every number and cue. All made up.
 - `components/fto/`: parts of Face the over.
+- `lib/matchups.ts`: the data behind each player page at `/matchups/[player]`.
 - `lib/faceTheOver.ts`: its illustrative data. `lib/faceTheOverEngine.ts`: its logic, tested with `npm test`.
 - `lib/proto-store.tsx`: demo state, saved in localStorage under `raju-proto-v1`.
 
@@ -64,10 +65,11 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `--color-threat-high`, `-medium`, `-low` | `bg-threat-*`, `border-threat-*` | Threat level: red, amber, grey |
 | `--color-heat-1` to `--color-heat-8` | `bg-heat-1` to `bg-heat-8` | Heat maps and pitch maps, fewest to most |
 | `--color-field-*` (4) | none | Ground map drawing |
+| `--color-runs-*` (3) | none | Spike graph lines: 1s and 2s, fours, sixes |
 
 ## Images
 
-`public/teams/` holds the real club logos (trademarks of their owners, from Wikipedia). `public/players/` holds illustrated avatars of the made up players, and `public/clips/` illustrated clip banners.
+`public/teams/` holds the real club logos (trademarks of their owners, from Wikipedia). `public/players/` holds illustrated avatars of the made up players, and `public/clips/` match photos from cricbuzz.com. The photos belong to their owners, so get permission or replace them before a public launch.
 
 `text-body` is a type style, so the body text color uses `text-body-color`.
 
@@ -88,6 +90,7 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `text-body-md-medium` | 16/24 | 500 |
 | `text-note` | 14/18 | 400 |
 | `text-caption` | 12/16 | 400 |
+| `text-caption-medium` | 12/16 | 500 |
 | `text-caption-semibold` | 12/16 | 600 |
 | `text-caption-bold` | 12/16 | 700 |
 

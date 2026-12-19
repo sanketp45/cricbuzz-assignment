@@ -7,14 +7,15 @@ import { GroundMap } from "@/components/raju/GroundMap";
 import { MatchCard } from "@/components/raju/MatchCard";
 import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
-import { ScoringZones } from "@/components/raju/ScoringZones";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { ConfidenceBadge, IllustrativeLabel, SectionHeader, SegmentedToggle, ThreatPill } from "@/components/raju/Small";
 import { secondaryButton, whiteCard } from "@/components/raju/styles";
+import { ShotMap } from "@/components/raju/ShotMap";
 import { WatchFor } from "@/components/raju/WatchFor";
 import { variantOptions, variants } from "@/components/raju/variants";
+import { raoShots } from "@/lib/matchups";
 import { useProto } from "@/lib/proto-store";
-import { DELIVERIES, raoZones, scenarios } from "@/lib/faceTheOver";
+import { DELIVERIES, scenarios } from "@/lib/faceTheOver";
 import { getCues, getPlayer, getReadiness, LEFT_ARM_SAMPLE, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
 
 const likely = scenarios["bat-chase"].balls[0].probs.map((value, i) => ({ ...DELIVERIES[i], label: DELIVERIES[i].name, value, display: `${value}%` }));
@@ -94,14 +95,14 @@ export function Lab() {
         <SectionHeader title="DismissalGrid" aside="Matchup page" />
         <DismissalGrid title="You vs left arm pace" data={rajuVsLeftArm} />
       </section>
-      <WatchFor player={getPlayer("joshi")} cues={getPlayer("joshi").watchFor ?? []} />
+      <WatchFor player={getPlayer("khan")} />
       <section className={section}>
         <SectionHeader title="GroundMap" />
         <GroundMap end={end} onEndChange={(next) => actions.update({ end: next })} />
       </section>
       <section className={section}>
-        <SectionHeader title="ScoringZones" aside="Bowl mode" />
-        <ScoringZones title="Where A Rao scores" data={raoZones} />
+        <SectionHeader title="ShotMap" aside="Batters" />
+        <ShotMap name="A Rao" data={raoShots} />
       </section>
       <section className={section}>
         <SectionHeader title="Small parts" aside="SectionHeader" />

@@ -15,7 +15,7 @@ const primitives = new Map(
 
 const colors = [
   ...css.matchAll(
-    /(--color-(text|bg|border|status|threat|heat|field)-[\w-]+):\s*(.+?);\s*\/\*\s*(.+?)\s*\*\//g,
+    /(--color-(text|bg|border|status|threat|heat|field|runs)-[\w-]+):\s*(.+?);\s*\/\*\s*(.+?)\s*\*\//g,
   ),
 ].map(([, name, group, raw, usage]) => {
   const primitive = raw.match(/^var\((.+)\)$/)?.[1];
@@ -36,6 +36,7 @@ const groups = [
   { id: "threat", title: "Threat" },
   { id: "heat", title: "Heat map ramp" },
   { id: "field", title: "Ground map" },
+  { id: "runs", title: "Runs (spike graph)" },
 ];
 
 // Written out in full so Tailwind can detect the class names.
@@ -53,6 +54,7 @@ const typeClasses = [
   "text-body-md-medium",
   "text-note",
   "text-caption",
+  "text-caption-medium",
   "text-caption-semibold",
   "text-caption-bold",
 ];

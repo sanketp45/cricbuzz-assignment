@@ -1,36 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { Avatar } from "@/components/raju/Avatar";
 import { playHref } from "@/components/fto/ScenarioPicker";
+import { Avatar } from "@/components/raju/Avatar";
 import { ClipRow } from "@/components/raju/ClipRow";
-import { Icon } from "@/components/raju/Icons";
 import { DismissalGrid } from "@/components/raju/DismissalGrid";
+import { Icon } from "@/components/raju/Icons";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
+import { ShotMap } from "@/components/raju/ShotMap";
 import { SectionHeader, ThreatPill } from "@/components/raju/Small";
 import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { WatchFor } from "@/components/raju/WatchFor";
+import { matchups } from "@/lib/matchups";
 import { useProto } from "@/lib/proto-store";
-import { getMehtaPlan, getSwot, LEFT_ARM_NOTE, mehta, mehtaStats, rajuVsLeftArm, readinessRules } from "@/lib/raju-data";
+import { getPlayer, PHOTO_CREDIT, readinessRules } from "@/lib/raju-data";
 
-export function MehtaMatchup() {
+/** Players with a Face the over scenario. */
+const practice: Record<string, { mode: "bat" | "bowl"; label: string }> = {
+  mehta: { mode: "bat", label: "Face the over vs Mehta" },
+  rao: { mode: "bowl", label: "Bowl the over to Rao" },
+};
+
+export function PlayerMatchup({ id }: { id: string }) {
   const { end, drillAdded, actions } = useProto();
+  const player = getPlayer(id);
+  const matchup = matchups[id];
+  const over = practice[id];
   return (
     <Screen grey>
-      <ScreenHeader title="You vs R Mehta" />
+      <ScreenHeader title={`You vs ${player.name}`} previous />
       <main className="space-y-3 p-3">
-        <p className="text-right text-caption text-muted">{LEFT_ARM_NOTE}</p>
+        <p className="text-right text-caption text-muted">{matchup.note}</p>
         <section className={whiteCard}>
           <div className="flex items-center gap-3">
-            <Avatar id={mehta.id} className="size-12" />
+            <Avatar id={id} className="size-12" />
             <div className="min-w-0 flex-1">
-              <h2 className="text-h2 text-heading">{mehta.name}</h2>
-              <p className="text-body text-secondary">{mehta.role}</p>
+              <h2 className="text-h2 text-heading">{player.name}</h2>
+              <p className="text-body text-secondary">{player.role}</p>
             </div>
-            <ThreatPill threat={mehta.threat} />
+            <ThreatPill threat={player.threat} />
           </div>
           <dl className="mt-4 grid grid-cols-3 divide-x divide-(--color-border-default) border-t border-default pt-4">
-            {mehtaStats.map((stat) => (
+            {matchup.stats.map((stat) => (
               <div key={stat.label} className="px-3 first:pl-0">
                 <dt className="text-caption text-secondary">{stat.label}</dt>
                 <dd className="text-h1 text-heading">{stat.value}</dd>
@@ -39,15 +50,22 @@ export function MehtaMatchup() {
           </dl>
         </section>
 
-        <section className={whiteCard}>
-          <SectionHeader title="Where he can get you out" />
-          <DismissalGrid title="You vs left arm pace" data={rajuVsLeftArm} showBasis={false} />
-        </section>
+        {matchup.kind === "bowler" ? (
+          <section className={whiteCard}>
+            <SectionHeader title="Where he can get you out" />
+            <DismissalGrid title={`You vs bowlers like ${player.name}`} data={matchup.grid} showBasis={false} />
+          </section>
+        ) : (
+          <section aria-label="Where he scores" className={whiteCard}>
+            <h2 className="text-h2 text-heading">Where he scores</h2>
+            <ShotMap name={player.name} data={matchup.shots} />
+          </section>
+        )}
 
         <section className={whiteCard}>
           <SectionHeader title="SWOT" />
           <dl className="grid grid-cols-2 gap-2">
-            {getSwot(end).map((item) => (
+            {matchup.swot(end).map((item) => (
               <div key={item.key} className={`rounded-xl p-3 ${item.key === "W" ? "border-2 border-status-live bg-page" : "border border-default bg-subtle"}`}>
                 <dt className={`text-caption-semibold ${item.key === "W" ? "text-status-live" : "text-secondary"}`}>{item.title}</dt>
                 <dd className="mt-1 text-body-semibold text-primary">{item.text}</dd>
@@ -56,12 +74,12 @@ export function MehtaMatchup() {
           </dl>
         </section>
 
-        <WatchFor player={mehta} cues={mehta.watchFor ?? []} />
+        <WatchFor player={player} />
 
         <section className={whiteCard}>
           <SectionHeader title="3 step plan" />
           <ol className="divide-y divide-(--color-border-divider)">
-            {getMehtaPlan(end).map((step, i) => (
+            {matchup.plan(end).map((step, i) => (
               <li key={step} className="flex gap-3 py-3 first:pt-0">
                 <span className="w-4 text-body-bold text-heading">{i + 1}</span>
                 <span className="flex-1 text-body text-body-color">{step}</span>
@@ -71,20 +89,24 @@ export function MehtaMatchup() {
         </section>
 
         <section className={whiteCard}>
-          <SectionHeader title="Clips" aside="Placeholders" />
-          <ClipRow />
+          <SectionHeader title="Clips" aside={PHOTO_CREDIT} />
+          <ClipRow ids={matchup.clipIds} />
         </section>
 
         <div className="space-y-2">
-          <button type="button" aria-pressed={drillAdded} onClick={actions.addDrill} className={secondaryButton}>
-            {drillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
-          </button>
+          {id === "mehta" && (
+            <button type="button" aria-pressed={drillAdded} onClick={actions.addDrill} className={secondaryButton}>
+              {drillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
+            </button>
+          )}
           <Link href="/ground" className={secondaryButton}>Ground plan</Link>
         </div>
       </main>
-      <div className="sticky bottom-0 z-10 mt-auto border-t border-default bg-page p-4">
-        <Link href={playHref("bat", "chase", end)} onClick={actions.newOver} className={primaryButton}>Face the over vs Mehta</Link>
-      </div>
+      {over && (
+        <div className="sticky bottom-0 z-10 mt-auto border-t border-default bg-page p-4">
+          <Link href={playHref(over.mode, "chase", end)} onClick={actions.newOver} className={primaryButton}>{over.label}</Link>
+        </div>
+      )}
     </Screen>
   );
 }

@@ -11,9 +11,8 @@ import { focusRing, primaryButton, secondaryButton, whiteCard } from "./styles";
 /** One line for lists: the first sign, then what it means. */
 export function WatchForLine({ cue }: { cue: WatchCue }) {
   return (
-    <span className="flex items-center gap-1 text-caption text-primary">
-      <span className="shrink-0 rounded-md bg-warning-subtle px-1 py-0.5 text-caption-semibold text-warning">Watch for<span className="sr-only">:</span></span>
-      <span className="min-w-0 truncate">{cue.cue.split(",")[0]} = {cue.delivery.toLowerCase()}</span>
+    <span className="block truncate text-caption text-secondary">
+      <span className="text-caption-medium text-primary">Watch for:</span> {cue.cue.split(",")[0]} = {cue.delivery.toLowerCase()}
     </span>
   );
 }
@@ -27,8 +26,8 @@ function Thumbnail({ clipId }: { clipId?: string }) {
   );
 }
 
-/** What gives each delivery away, with a quiz and a way onto the match day card. */
-export function WatchFor({ player, cues }: { player: Player; cues: WatchCue[] }) {
+/** What gives each delivery or shot away, with a quiz and a way onto the match day card. */
+export function WatchFor({ player }: { player: Player }) {
   const { watchForAdded, actions } = useProto();
   const [quiz, setQuiz] = useState(false);
   const [revealed, setRevealed] = useState<string[]>([]);
@@ -38,7 +37,7 @@ export function WatchFor({ player, cues }: { player: Player; cues: WatchCue[] })
     <section aria-label="Watch for" className={whiteCard}>
       <SectionHeader title="Watch for" aside={<IllustrativeLabel />} />
       <ul className="mb-3 divide-y divide-(--color-border-divider)">
-        {cues.map(({ delivery, cue, clipId }) => {
+        {player.watchFor.map(({ delivery, cue, clipId }) => {
           const hidden = quiz && !revealed.includes(delivery);
           const content = (
             <>
