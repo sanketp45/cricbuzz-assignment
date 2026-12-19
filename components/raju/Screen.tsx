@@ -1,0 +1,44 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect } from "react";
+import { useProto } from "@/lib/proto-store";
+import { Icon } from "./Icons";
+import { IllustrativeLabel } from "./Small";
+import { focusRing } from "./styles";
+
+/** The frame scrolls on desktop, the window scrolls on a phone. */
+export function scrollToTop() {
+  document.querySelector("[data-phone-scroll]")?.scrollTo(0, 0);
+  if (matchMedia("(max-width: 767px)").matches) window.scrollTo(0, 0);
+}
+
+/** Page wrapper: starts at the top each visit and slides in. */
+export function Screen({ from = "right", broadcast = false, children }: {
+  from?: "left" | "right";
+  broadcast?: boolean;
+  children: React.ReactNode;
+}) {
+  useEffect(scrollToTop, []);
+  return (
+    <div data-theme={broadcast ? "broadcast" : undefined} className="flex flex-1 flex-col bg-page text-primary">
+      <div className={`flex flex-1 flex-col ${from === "left" ? "motion-safe:animate-enter-left" : "motion-safe:animate-enter-right"}`}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function ScreenHeader({ title, backTo }: { title: string; backTo?: { href: string; label: string } }) {
+  const { homeHref } = useProto();
+  const back = backTo ?? { href: homeHref, label: "Back to Home" };
+  return (
+    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-1 border-b border-default bg-page pr-4 pl-1">
+      <Link href={back.href} aria-label={back.label} className={`flex size-11 shrink-0 items-center justify-center rounded-full ${focusRing}`}>
+        <Icon name="back" />
+      </Link>
+      <h1 className="min-w-0 flex-1 truncate text-h2 text-heading">{title}</h1>
+      <IllustrativeLabel />
+    </header>
+  );
+}
