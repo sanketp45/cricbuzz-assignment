@@ -5,11 +5,10 @@ import { playHref } from "@/components/fto/ScenarioPicker";
 import { Avatar } from "@/components/raju/Avatar";
 import { ClipRow } from "@/components/raju/ClipRow";
 import { DismissalGrid } from "@/components/raju/DismissalGrid";
-import { Icon } from "@/components/raju/Icons";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { ShotMap } from "@/components/raju/ShotMap";
 import { SectionHeader, SourceNote, ThreatPill } from "@/components/raju/Small";
-import { focusRing, primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
+import { primaryButton, secondaryButton, whiteCard, secondaryButtonSmall } from "@/components/raju/styles";
 import { WatchFor } from "@/components/raju/WatchFor";
 import { matchups } from "@/lib/matchups";
 import { useProto } from "@/lib/proto-store";
@@ -51,10 +50,7 @@ export function PlayerMatchup({ id }: { id: string }) {
             ))}
           </dl>
           {over && (
-            <Link href={playHref(over.mode, "chase", end)} onClick={actions.newOver} className={`mt-4 -mb-2 flex min-h-11 items-center justify-between rounded-lg border-t border-divider text-body-medium text-link ${focusRing}`}>
-              {over.label}
-              <Icon name="chevron" className="size-4" />
-            </Link>
+            <Link href={playHref(over.mode, "chase", end)} onClick={actions.newOver} className={`mt-4 ${secondaryButtonSmall}`}>{over.label}</Link>
           )}
         </section>
 

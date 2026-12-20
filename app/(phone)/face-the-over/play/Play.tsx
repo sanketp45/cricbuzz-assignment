@@ -84,7 +84,17 @@ function Over({ run, scenarioKey, end }: { run: string; scenarioKey: ScenarioKey
           <OverSummary scenario={scenario} calls={state.calls} onAgain={() => move("again")} />
         ) : (
           <>
-            <OverTracker scenario={scenario} calls={shown} over={state.over && landed} />
+            {/* Stays in view while the pitch scrolls under it: the score, and the cue or the result. */}
+            <div className="sticky top-0 z-10 -mx-3 -mt-3 space-y-2 bg-section px-3 pt-3 pb-1">
+              <OverTracker scenario={scenario} calls={shown} over={state.over && landed} />
+              {call && landed ? (
+                <ResultStrip ball={ball} call={call} />
+              ) : (
+                <p className="flex min-h-20 items-center rounded-xl border-l-4 border-status-warning bg-page px-4 py-3 text-body-medium text-primary shadow-xs">
+                  {ball.cue} {endCue[book.mode][end]}
+                </p>
+              )}
+            </div>
 
             <section aria-label="Pitch" className="relative overflow-hidden rounded-xl bg-page shadow-xs">
               <PitchView
@@ -110,14 +120,6 @@ function Over({ run, scenarioKey, end }: { run: string; scenarioKey: ScenarioKey
                 )}
               </div>
             </section>
-
-            {call && landed ? (
-              <ResultStrip ball={ball} call={call} />
-            ) : (
-              <p className="flex min-h-20 items-center rounded-xl border-l-4 border-status-warning bg-page px-4 py-3 text-body-medium text-primary shadow-xs">
-                {ball.cue} {endCue[book.mode][end]}
-              </p>
-            )}
           </>
         )}
       </main>
@@ -158,7 +160,7 @@ function PlayHeader({ back, end }: { back: string; end: End }) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-1 border-b border-default bg-page pr-3 pl-1">
+    <header className="relative z-20 flex h-14 shrink-0 items-center gap-1 border-b border-default bg-page pr-3 pl-1">
       <Link href={back} onClick={goBack} aria-label="Close" className={`flex size-11 shrink-0 items-center justify-center rounded-full ${focusRing}`}>
         <Icon name="close" />
       </Link>
