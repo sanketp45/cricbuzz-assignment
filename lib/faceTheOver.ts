@@ -151,7 +151,7 @@ export const scenarios: Record<ScenarioKey, Scenario> = {
     opponent: "R Mehta, left arm pace",
     conditions: "Dry ball, high risk OK",
     sample: LEFT_ARM_SAMPLE,
-    score: { before: "", team: "BLR", runs: 158, wickets: 5 },
+    score: { before: "", team: "BLR", runs: 160, wickets: 5 },
     pace: 14,
     balls: over(batBook, [
       [[45, 25, 20, 10], WIDE, "Goes full first ball 7 in 10 times. Stay deep."],

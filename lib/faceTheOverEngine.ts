@@ -1,5 +1,6 @@
 /** Face the over: pure functions only. The same choices always give the same over. */
 import { BALLS, scenarios, type Ball, type Intent, type Scenario, type ScenarioKey } from "./faceTheOver.ts";
+import { PAR } from "./raju-data.ts";
 
 /** How many runs a certain wicket is worth when picking the best call. At 12, digging out wins when the yorker is the likely ball, which is what the cues say. */
 export const RISK_WEIGHT = 12;
@@ -99,6 +100,21 @@ export function scoreLine({ score, pace }: Scenario, calls: Call[]) {
   return pace ? `${now} · Projected ${Math.round(score.runs + runs + (left / BALLS) * pace)}` : now;
 }
 
+/** Did he reach the goal? A tied score is not a win. */
+export function isWon({ key, score, target, limit }: Scenario, calls: Call[]) {
+  const { runs, out } = tally(calls);
+  switch (key) {
+    case "bat-chase":
+      return runs >= target!;
+    case "bat-first":
+      return !out && typeof score !== "string" && score.runs + runs >= PAR;
+    case "bowl-first":
+      return runs < limit!;
+    case "bowl-chase":
+      return out ? runs < target! : runs < target! - 1;
+  }
+}
+
 export function summarise(scenario: Scenario, calls: Call[]) {
   const { runs, out } = tally(calls);
   const batting = scenario.key.startsWith("bat");
@@ -107,5 +123,5 @@ export function summarise(scenario: Scenario, calls: Call[]) {
   if (out) result = batting ? `Out on ball ${calls.length}` : `Rao out on ball ${calls.length}`;
   else if (scenario.target && runs >= scenario.target) result = batting ? "Chase complete" : `MUM win on ball ${calls.length}`;
   const wrong = calls.findIndex((call) => call.intent !== call.best);
-  return { result, runs, weakSpot: wrong === -1 ? null : { ball: wrong + 1, ...calls[wrong] } };
+  return { result, runs, won: isWon(scenario, calls), weakSpot: wrong === -1 ? null : { ball: wrong + 1, ...calls[wrong] } };
 }

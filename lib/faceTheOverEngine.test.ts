@@ -100,9 +100,9 @@ test("reaching the target ends the over early", () => {
 test("batting first shows par and a projected total", () => {
   const scenario = scenarios["bat-first"];
   assert.equal(goalLine(scenario, []), "Par 180");
-  assert.match(scoreLine(scenario, []), /Projected 172$/);
+  assert.match(scoreLine(scenario, []), /Projected 174$/);
   const state = play("bat-first", Array(6).fill("digOut"));
-  assert.match(scoreLine(scenario, state.calls), /BLR 168\/5 after 20 overs · Projected 168$/);
+  assert.match(scoreLine(scenario, state.calls), /BLR 170\/5 after 20 overs · Projected 170$/);
 });
 
 test("bowling options match the context file for his usual mix", () => {
@@ -132,4 +132,27 @@ test("no batting choice ends in a single, so Raju stays on strike", () => {
   for (const key of ["bat-chase", "bat-first"] as const) for (const ball of scenarios[key].balls) for (const intent of ball.book.intents) assert.ok(intent.runs.every((runs) => runs % 2 === 0), intent.id);
   // Twos alone keep him in, but do not win it: he still has to pick the moment for the big shot.
   assert.equal(goalLine(chase, play("bat-chase", Array(6).fill("twos")).calls), "Short by 6");
+});
+
+test("won: the best calls reach the goal in every scenario", () => {
+  for (const key of SCENARIO_KEYS) {
+    let state = startOver(key);
+    while (!state.over) {
+      state = reduceOver(state, { type: "pick", intent: bestCall(scenarios[key].balls[state.index]).id });
+      if (!state.over) state = reduceOver(state, { type: "next" });
+    }
+    assert.equal(summarise(scenarios[key], state.calls).won, true, key);
+  }
+});
+
+test("won: false when out, short, over the limit or level", () => {
+  const won = (key: ScenarioKey, ids: string[]) => summarise(scenarios[key], play(key, ids).calls).won;
+  const six = (id: string) => Array<string>(6).fill(id);
+  assert.equal(won("bat-chase", ["bigShot"]), false);
+  assert.equal(won("bat-chase", six("defend")), false);
+  assert.equal(won("bat-first", six("defend")), false);
+  assert.equal(won("bowl-first", six("yorker")), false);
+  const level = play("bowl-chase", [...six("yorker").slice(1), "bouncer"]);
+  assert.equal(goalLine(scenarios["bowl-chase"], level.calls), "Scores level");
+  assert.equal(summarise(scenarios["bowl-chase"], level.calls).won, false);
 });
