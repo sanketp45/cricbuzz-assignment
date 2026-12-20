@@ -8,11 +8,11 @@ type Item = Pick<QuizQuestion, "kind" | "question" | "options" | "answer">;
 
 const items: Record<string, Item> = {
   joshi: { kind: "Tactic", question: "Joshi bowls a googly early in your innings. What do you do?", options: ["Sweep it", "Play with the spin", "Charge and swing"], answer: 1 },
-  rao: { kind: "Tactic", question: "You are defending your total and Rao is on strike at the death. Which ball do you bowl?", options: ["Length on the stumps", "Bouncer", "Wide yorker"], answer: 2 },
-  slower: { kind: "Tactic", question: "The ball is dry in your first over. Which ball grips?", options: ["Slower ball", "Yorker", "Bouncer"], answer: 0 },
+  rao: { kind: "Tactic", question: "You are bowling first and Rao is on strike at the death. Which ball do you bowl?", options: ["Length on the stumps", "Bouncer", "Wide yorker"], answer: 2 },
+  slower: { kind: "Tactic", question: "You are bowling first with a dry ball. Which ball grips?", options: ["Slower ball", "Yorker", "Bouncer"], answer: 0 },
   rate: { kind: "Remember", question: "You are chasing. What do you check before every over?", options: ["Your own strike rate", "The required rate", "Who bowls the last over"], answer: 1 },
-  dew: { kind: "Tactic", question: "The ball is wet and Rao is on strike. Which ball is safer?", options: ["Slower ball", "Bouncer", "Wide yorker"], answer: 2 },
-  dry: { kind: "Remember", question: "Dew is down. What do you do before every delivery?", options: ["Towel the ball", "Shorten your run up", "Change your grip"], answer: 0 },
+  dew: { kind: "Tactic", question: "You are defending your total. The ball is wet and Rao is on strike. Which ball is safer?", options: ["Slower ball", "Bouncer", "Wide yorker"], answer: 2 },
+  dry: { kind: "Remember", question: "Dew is down while you defend. What do you do before every delivery?", options: ["Towel the ball", "Shorten your run up", "Change your grip"], answer: 0 },
 };
 
 /** The cues that are on the card for both innings. Each innings asks about them in its own match moment. */

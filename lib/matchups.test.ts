@@ -117,6 +117,12 @@ test("batting first and chasing never ask the same question", () => {
   assert.deepEqual(first.filter((question) => chase.includes(question)), []);
 });
 
+test("the wet ball comes when they bowl second, the dry one when they bowl first", () => {
+  const ids = (side: "first" | "chase") => getCues(side, "kumble").map((cue) => cue.id);
+  assert.deepEqual(ids("first").slice(3), ["dew", "dry"]);
+  assert.deepEqual(ids("chase").slice(3), ["rao", "slower"]);
+});
+
 test("bowlers show economy, batters show strike rate", () => {
   for (const m of Object.values(matchups)) assert.equal(m.stats[0].label, m.kind === "bowler" ? "Economy" : "His strike rate");
 });

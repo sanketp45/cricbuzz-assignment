@@ -319,6 +319,7 @@ export interface Cue { id: string; tag: Tag; text: string }
 
 export const sideLabels: Record<Side, string> = { first: "If we bat first", chase: "If we chase" };
 
+/** Dew comes in the evening, so the side that bowls second gets the wet ball. Batting first means bowling second. */
 export function getCues(side: Side, end: End): Cue[] {
   const view = getGroundView(end);
   const shortSide =
@@ -333,14 +334,14 @@ export function getCues(side: Side, end: End): Cue[] {
     ? [
         ...shared,
         { id: "joshi", tag: "Bat", text: "Vs Joshi googly: play with the spin, no sweep early." },
-        { id: "rao", tag: "Bowl", text: "Bowl wide yorker to Rao at the death." },
-        { id: "slower", tag: "Bowl", text: "Slower balls grip early on a dry ball." },
+        { id: "dew", tag: "Bowl", text: "Dew, wet ball: wide yorker is safer to Rao." },
+        { id: "dry", tag: "Bowl", text: "Towel the ball before every delivery." },
       ]
     : [
         ...shared,
         { id: "rate", tag: "Bat", text: "Check the required rate before every over. Run hard first." },
-        { id: "dew", tag: "Bowl", text: "Dew, wet ball: wide yorker is safer to Rao." },
-        { id: "dry", tag: "Bowl", text: "Towel the ball before every delivery." },
+        { id: "rao", tag: "Bowl", text: "Bowl wide yorker to Rao at the death." },
+        { id: "slower", tag: "Bowl", text: "Slower balls grip early on a dry ball." },
       ];
 }
 
