@@ -244,7 +244,7 @@ export const LEFT_ARM_SAMPLE = "Based on 142 balls vs left arm pace";
 export const LEFT_ARM_NOTE = `${LEFT_ARM_SAMPLE} (domestic included)`;
 
 export const mehtaStats = [
-  { label: "Strike rate", value: "118" },
+  { label: "Economy", value: "7.1" },
   { label: "Out every", value: "14 balls" },
   { label: "Dot ball", value: "38%" },
 ];

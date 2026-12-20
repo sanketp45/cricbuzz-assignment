@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { isHomeState, useProto } from "@/lib/proto-store";
 import { getScoreAt, inPlan, notInPlan, readinessRules, type Progress } from "@/lib/raju-data";
 import { Icon } from "./Icons";
 import { focusRing, secondaryButton } from "./styles";
-import { Toast } from "./Toast";
+import { Toast, useToast } from "./Toast";
 
 /** Score for the match state Home was last on. */
 function scoreFor(homeHref: string, progress: Progress) {
@@ -39,7 +38,7 @@ function CheckRow({ title, detail, points, checked, onToggle }: { title: string;
 
 export function PracticePlan() {
   const { drillsAdded, justAdded, drillsDone, coachSignOff, quizDone, homeHref, actions } = useProto();
-  const [nudge, setNudge] = useState<{ id: number; text: string } | null>(null);
+  const [nudge, setNudge] = useToast<{ id: number; text: string }>();
   const now: Progress = { drillsAdded, drillsDone, coachSignOff, quizDone };
 
   /** Says what changed and the new score. Undoing something stays quiet. */

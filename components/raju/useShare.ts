@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { isHomeState, useProto } from "@/lib/proto-store";
 import { getShareText, getShareTime, match } from "@/lib/raju-data";
+import { useToast } from "./Toast";
 
 /**
  * Sends both sides, so the analyst can print them before the toss is known.
@@ -10,7 +10,7 @@ import { getShareText, getShareTime, match } from "@/lib/raju-data";
  */
 export function useShareCues() {
   const { end, watchForAdded, shared, homeHref, actions } = useProto();
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useToast();
   const title = `${match.home} vs ${match.away} · ${match.start}`;
   const text = getShareText(end, watchForAdded);
   const state = new URLSearchParams(homeHref.split("?")[1]).get("state");

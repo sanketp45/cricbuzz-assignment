@@ -3,7 +3,7 @@ const base =
   "flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-center text-body-semibold transition-colors";
 
 export const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-(--color-text-link) focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-bg-page)";
+  "outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus-ring) focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-bg-page)";
 export const focusOnGreen =
   "outline-none focus-visible:ring-2 focus-visible:ring-(--color-text-inverse)";
 

@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "./Icons";
 
 const offsets = { nothing: "bottom-4", tabs: "bottom-20", actionBar: "bottom-24" };
+
+/** The message to show, if any. It is cleared when he leaves the page, because a kept page would show it again on return. */
+export function useToast<T = string>() {
+  const [toast, setToast] = useState<T | null>(null);
+  useEffect(() => () => setToast(null), []);
+  return [toast, setToast] as const;
+}
 
 /** Render it only while there is a message. Closes itself after 4 seconds. */
 export function Toast({ message, onDone, above = "tabs" }: { message: string; onDone: () => void; /** What sits at the bottom of the screen. */ above?: keyof typeof offsets }) {

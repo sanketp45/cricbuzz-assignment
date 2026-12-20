@@ -9,7 +9,7 @@ import { Message } from "@/components/raju/Message";
 import { scrollToTop } from "@/components/raju/Screen";
 import { FilterChips, SectionHeader, UnderlineTabs } from "@/components/raju/Small";
 import { focusRing, primaryButton, whiteCard } from "@/components/raju/styles";
-import { Toast } from "@/components/raju/Toast";
+import { Toast, useToast } from "@/components/raju/Toast";
 import { useProto } from "@/lib/proto-store";
 import { getCues, getPlayer, season } from "@/lib/raju-data";
 import { batting, bowling, cueRatings, feedback, getTotals } from "@/lib/review";
@@ -25,7 +25,7 @@ const details = {
 /** How you played, what the team said, and what you made of it. Saving the review leaves only how you played. */
 export function AfterHome() {
   const { end, cueFeedback, matchNote, reviewSaved, actions } = useProto();
-  const [toast, setToast] = useState(false);
+  const [toast, setToast] = useToast();
   const performance = useRef<HTMLElement>(null);
   const [view, setView] = useState<"bat" | "bowl">("bat");
   const { rows, stats, out } = details[view];
@@ -35,7 +35,7 @@ export function AfterHome() {
 
   function save() {
     actions.update({ reviewSaved: true });
-    setToast(true);
+    setToast("Saved for your next match.");
     // The review is about to go, so the page and keyboard focus move to what stays.
     scrollToTop();
     performance.current?.focus({ preventScroll: true });
@@ -106,7 +106,7 @@ export function AfterHome() {
           </section>
         </>
       )}
-      {toast && <Toast message="Saved for your next match." onDone={() => setToast(false)} />}
+      {toast && <Toast message={toast} onDone={() => setToast(null)} />}
     </>
   );
 }

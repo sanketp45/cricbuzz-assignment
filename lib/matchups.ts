@@ -70,8 +70,8 @@ function batterStats(data: ShotData): Stat[] {
 
 /* Bowlers: where they get you out */
 
-const stats = (sr: number, every: number, dots: number): Stat[] => [
-  { label: "Strike rate", value: String(sr) },
+const stats = (economy: string, every: number, dots: number): Stat[] => [
+  { label: "Economy", value: economy },
   { label: "Out every", value: `${every} balls` },
   { label: "Dot ball", value: `${dots}%` },
 ];
@@ -116,7 +116,7 @@ export const matchups: Record<string, Matchup> = {
   joshi: {
     kind: "bowler",
     note: "Based on 96 balls vs leg spin (domestic included)",
-    stats: stats(124, 16, 33),
+    stats: stats("7.4", 16, 33),
     grid: bowlerGrid(
       "Based on 96 balls vs leg spin",
       [[1, 2, 2, 2, 1, 0], [3, 6, 8, 6, 3, 1], [4, 9, 12, 9, 4, 1], [2, 5, 5, 3, 2, 1], [0, 1, 1, 1, 1, 0]],
@@ -133,7 +133,7 @@ export const matchups: Record<string, Matchup> = {
   nair: {
     kind: "bowler",
     note: "Based on 110 balls vs right arm pace (domestic included)",
-    stats: stats(131, 22, 44),
+    stats: stats("7.9", 22, 44),
     grid: bowlerGrid(
       "Based on 110 balls vs right arm pace",
       [[1, 2, 3, 3, 2, 1], [3, 7, 8, 6, 3, 1], [5, 11, 13, 8, 3, 1], [2, 6, 6, 4, 2, 1], [1, 2, 2, 2, 1, 0]],
@@ -146,7 +146,7 @@ export const matchups: Record<string, Matchup> = {
   khan: {
     kind: "bowler",
     note: "Based on 88 balls vs off spin (domestic included)",
-    stats: stats(139, 29, 27),
+    stats: stats("8.3", 29, 27),
     grid: bowlerGrid(
       "Based on 88 balls vs off spin",
       [[0, 1, 2, 2, 1, 0], [3, 6, 7, 5, 3, 1], [4, 9, 11, 8, 4, 1], [2, 4, 5, 3, 2, 1], [0, 1, 1, 1, 0, 0]],
@@ -159,7 +159,7 @@ export const matchups: Record<string, Matchup> = {
   iyer: {
     kind: "bowler",
     note: "Based on 104 balls vs medium pace (domestic included)",
-    stats: stats(144, 26, 30),
+    stats: stats("8.6", 26, 30),
     grid: bowlerGrid(
       "Based on 104 balls vs medium pace",
       [[1, 2, 3, 3, 1, 0], [3, 7, 8, 6, 3, 1], [4, 10, 11, 8, 3, 1], [2, 6, 6, 5, 2, 1], [0, 2, 2, 2, 1, 0]],

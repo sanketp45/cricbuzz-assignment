@@ -112,6 +112,15 @@ test("the quiz asks one fair question for each cue, then Mehta's slower ball", (
   }
 });
 
+test("batting first and chasing never ask the same question", () => {
+  const [first, chase] = (["first", "chase"] as const).map((side) => getQuiz(side, "kumble").map((item) => item.question));
+  assert.deepEqual(first.filter((question) => chase.includes(question)), []);
+});
+
+test("bowlers show economy, batters show strike rate", () => {
+  for (const m of Object.values(matchups)) assert.equal(m.stats[0].label, m.kind === "bowler" ? "Economy" : "His strike rate");
+});
+
 test("the analyst gets both sides and Watch for, never the routine or the message", () => {
   const text = getShareLines("kumble", ["mehta"]).join("\n");
   for (const side of ["first", "chase"] as const) for (const cue of getCues(side, "kumble")) assert.ok(text.includes(cue.text));

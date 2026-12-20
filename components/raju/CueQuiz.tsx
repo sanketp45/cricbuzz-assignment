@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useProto } from "@/lib/proto-store";
 import { getQuiz } from "@/lib/quiz";
-import type { End, Side } from "@/lib/raju-data";
+import { sideLabels, type End, type Side } from "@/lib/raju-data";
 import { Icon } from "./Icons";
 import { Sheet } from "./Sheet";
 import { focusRing, primaryButton, secondaryButton } from "./styles";
@@ -59,7 +59,7 @@ export function CueQuiz({ side, end, onClose }: { side: Side; end: End; onClose:
   return (
     <Sheet title="Cue quiz" height="tall" onClose={onClose}>
       <div className="flex items-center justify-between gap-2">
-        <p className="text-caption text-secondary">Question {index + 1} of {questions.length}</p>
+        <p className="text-caption text-secondary">{sideLabels[side]} · Question {index + 1} of {questions.length}</p>
         <span className="rounded-full border border-strong px-2 py-0.5 text-caption text-muted">{item.kind}</span>
       </div>
       <div aria-hidden="true" className="mt-2 flex gap-1">

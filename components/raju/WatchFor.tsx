@@ -2,25 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useProto } from "@/lib/proto-store";
 import { getClips, type Player } from "@/lib/raju-data";
 import { Icon } from "./Icons";
 import { SectionHeader } from "./Small";
 import { focusRing, whiteCard } from "./styles";
-import { Toast } from "./Toast";
 
-/** What gives each delivery or shot away. Each row opens its clip. Once added, the button goes and a toast says so. */
-export function WatchFor({ player }: { player: Player }) {
+/** What gives each delivery or shot away. Each row opens its clip. Once added, the link goes and the page says so in a toast. */
+export function WatchFor({ player, onAdded }: { player: Player; onAdded?: (message: string) => void }) {
   const { watchForAdded, actions } = useProto();
   const added = watchForAdded.includes(player.id);
-  const [toast, setToast] = useState(false);
   const section = useRef<HTMLElement>(null);
 
   function add() {
     actions.addWatchFor(player.id);
-    setToast(true);
-    // The button is about to go, so keyboard focus moves to the card.
+    onAdded?.(`${player.name} added to match card`);
+    // The link is about to go, so keyboard focus moves to the card.
     section.current?.focus({ preventScroll: true });
   }
 
@@ -54,7 +52,6 @@ export function WatchFor({ player }: { player: Player }) {
           Add to match card
         </button>
       )}
-      {toast && <Toast above="actionBar" message={`${player.name} added to match card`} onDone={() => setToast(false)} />}
     </section>
   );
 }

@@ -28,7 +28,7 @@ export function ZoneMarker({ zone, at, strength, selected, pressable, onPress }:
         onPress(zone.id, event.currentTarget);
       }}
     >
-      <ellipse cx={at.x} cy={at.y} rx="56" ry="32" fill="none" strokeWidth="3" className="stroke-transparent group-focus-visible:stroke-(--color-text-link)" />
+      <ellipse cx={at.x} cy={at.y} rx="56" ry="32" fill="none" strokeWidth="3" className="stroke-transparent group-focus-visible:stroke-(--color-focus-ring)" />
       {/* Hides the pitch lines behind the label. */}
       <ellipse cx={at.x} cy={at.y} rx="50" ry="26" fill="var(--color-field-pitch)" />
       <ellipse

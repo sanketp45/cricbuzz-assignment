@@ -1,14 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { AppHeader } from "@/components/raju/AppHeader";
 import { BottomNav } from "@/components/raju/BottomNav";
 import { MatchCard } from "@/components/raju/MatchCard";
 import { Screen } from "@/components/raju/Screen";
-import { Toast } from "@/components/raju/Toast";
+import { Toast, useToast } from "@/components/raju/Toast";
 import { isHomeState, useProto } from "@/lib/proto-store";
-import { getReadiness, getDrillToast, getReadinessNote } from "@/lib/raju-data";
+import { getReadiness, getReadinessNote, getScoreAt } from "@/lib/raju-data";
 import { AfterHome } from "./AfterHome";
 import { BusHome } from "./BusHome";
 import { HotelHome } from "./HotelHome";
@@ -21,7 +21,7 @@ export function Home() {
   const href = `/home?state=${state}`;
 
   const { ready, drillsAdded, justAdded, drillsDone, coachSignOff, quizDone, homeHref, actions } = useProto();
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useToast();
   const closeToast = useCallback(() => setToast(null), [setToast]);
 
   useEffect(() => {
@@ -32,15 +32,17 @@ export function Home() {
   const progress = { drillsAdded: drillsAdded.filter((id) => !justAdded.includes(id)), drillsDone, coachSignOff, quizDone };
   const readiness = getReadiness(state, progress);
   const note = getReadinessNote(state, progress);
+  // The player page already said what was added, so Home only says what it did to the score.
+  const [from, to] = [progress, { ...progress, drillsAdded }].map((done) => getScoreAt(state, done));
   const reveal = ready && justAdded.length > 0 && readiness !== null;
   useEffect(() => {
     if (!reveal) return;
     const timer = setTimeout(() => {
       actions.update({ justAdded: [] });
-      setToast(getDrillToast(justAdded));
+      if (to !== from) setToast(`Readiness ${from} to ${to}`);
     }, 600);
     return () => clearTimeout(timer);
-  }, [reveal, justAdded, actions]);
+  }, [reveal, from, to, actions, setToast]);
 
   return (
     <Screen grey from="left" key={state}>

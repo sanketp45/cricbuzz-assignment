@@ -38,7 +38,8 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `--color-text-muted` | `text-muted` | Labels on grey section strips |
 | `--color-text-disabled` | `text-disabled` | Timestamps and inactive items |
 | `--color-text-inverse` | `text-inverse` | Text on green or dark backgrounds |
-| `--color-text-link` | `text-link` | Tappable names and links |
+| `--color-text-link` | `text-link` | Links, in the brand green |
+| `--color-focus-ring` | none | Keyboard focus |
 | `--color-text-brand` | `text-brand` | Active tab and green highlights |
 | `--color-bg-page` | `bg-page` | Main screen background |
 | `--color-bg-subtle` | `bg-subtle` | Card fill |

@@ -24,7 +24,8 @@
   --color-text-muted: var(--neutral-700);        /* Labels on grey section strips */
   --color-text-disabled: var(--neutral-400);     /* Timestamps and inactive items */
   --color-text-inverse: var(--neutral-white);    /* Text on green or dark backgrounds */
-  --color-text-link: var(--blue-600);            /* Tappable names and links */
+  --color-text-link: var(--green-700);           /* Links, in the brand green */
+  --color-focus-ring: var(--blue-600);           /* Keyboard focus, so it stands out from green buttons */
   --color-text-brand: var(--green-500);          /* Active tab and green highlights */
   --color-text-brand-strong: var(--green-700);   /* Small green text, passes AA on white */
   --color-text-on-light: var(--neutral-900);     /* Text on amber and light green fills */
