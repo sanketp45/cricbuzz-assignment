@@ -27,6 +27,6 @@ export function getTotals(rows: MatchupResult[]) {
 }
 
 export const feedback = [
-  { name: "F Shah", role: "Captain", image: "/players/shah.svg", note: "You held your nerve against Mehta. That over won us the game." },
-  { name: "A Menon", role: "Coach", image: "/players/menon.svg", note: "Good plan to Rao. Next week, wait for the googly and play it late." },
+  { name: "F Shah", role: "Captain", image: "/players/shah.jpg", note: "You held your nerve against Mehta. That over won us the game." },
+  { name: "A Menon", role: "Coach", image: "/players/menon.jpg", note: "Good plan to Rao. Next week, wait for the googly and play it late." },
 ];

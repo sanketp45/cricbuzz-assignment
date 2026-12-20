@@ -183,7 +183,7 @@ export const players: Player[] = [
 ];
 
 export const threatLabels: Record<Threat, string> = { high: "High threat", medium: "Medium threat", low: "Low threat" };
-export const getPhoto = (id: string) => `/players/${id}.svg`;
+export const getPhoto = (id: string) => `/players/${id}.jpg`;
 export const getPlayer = (id: string) => players.find((player) => player.id === id)!;
 export const mehta = getPlayer("mehta");
 export const topMatchups = ["mehta", "joshi", "nair"].map(getPlayer);
@@ -373,7 +373,7 @@ export const routine = [
 export const captain = {
   name: "F Shah",
   role: "Captain",
-  image: "/players/shah.svg",
+  image: "/players/shah.jpg",
   note: "Back your plan. Take it deep and we will be in the game.",
 };
 /** 5:30 PM on arrival, counted from the bus clock. */

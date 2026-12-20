@@ -1,9 +1,11 @@
+import { Avatar } from "@/components/raju/Avatar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/raju/Icons";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { SectionHeader } from "@/components/raju/Small";
 import { focusRing, primaryButton, whiteCard } from "@/components/raju/styles";
+import { photoCredits } from "@/lib/photo-credits";
 import { getReadiness, readinessRules } from "@/lib/raju-data";
 
 export const metadata: Metadata = { title: "All screens" };
@@ -66,6 +68,22 @@ export default function IndexPage() {
                 </span>
                 <Icon name="chevron" className="size-4" />
               </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section id="photos" className={whiteCard}>
+        <SectionHeader title="Photo credits" />
+        <p className="text-body text-secondary">This is a concept, not an official Cricbuzz product. The names, stats and quotes are made up. The photos show real cricketers who are not part of it, and are only cropped.</p>
+        <ul className="my-3 space-y-2">
+          {photoCredits.map((photo) => (
+            <li key={photo.id} className="flex items-center gap-3 text-caption text-secondary">
+              <Avatar id={photo.id} className="size-8" />
+              <span className="min-w-0 flex-1">
+                <a href={photo.page} className={`rounded-sm text-link ${focusRing}`}>{photo.by}, Wikimedia Commons</a>
+                {" · "}
+                {photo.licenseHref ? <a href={photo.licenseHref} className={`rounded-sm text-link ${focusRing}`}>{photo.license}</a> : photo.license}
+              </span>
             </li>
           ))}
         </ul>

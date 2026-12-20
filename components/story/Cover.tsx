@@ -44,6 +44,7 @@ export function Cover() {
         </ol>
         {/* Starts clean, whatever an earlier visit left behind. */}
         <Link href={storyHref(0)} onClick={(event) => { actions.resetDemo(); open(event, 0); }} className={`mt-6 w-full lg:mt-10 lg:w-fit ${storyButton}`}>Start with study day</Link>
+        <p className="mt-6 text-caption">A concept with made up players and stats. <Link href="/screens#photos" className={`rounded-sm underline underline-offset-4 ${focusOnDark}`}>Photo credits</Link></p>
       </div>
     </main>
   );

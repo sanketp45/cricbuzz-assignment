@@ -71,7 +71,7 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 
 ## Images
 
-`public/teams/` holds the real club logos (trademarks of their owners, from Wikipedia). `public/players/` holds illustrated avatars of the made up players, and `public/clips/` match photos from cricbuzz.com. The photos belong to their owners, so get permission or replace them before a public launch.
+`public/teams/` holds the real club logos (trademarks of their owners, from Wikipedia). `public/players/` holds cropped photos of real cricketers from Wikimedia Commons, standing in for the made up players (credits in `lib/photo-credits.ts`, shown on All screens), and `public/clips/` match photos from cricbuzz.com. The match photos belong to their owners, so get permission or replace them before a public launch.
 
 `text-body` is a type style, so the body text color uses `text-body-color`.
 
