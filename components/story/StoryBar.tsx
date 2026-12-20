@@ -10,7 +10,7 @@ import { chapters, getChapterIndex, storyHref } from "@/lib/story";
 export function StoryBar() {
   const { homeHref } = useProto();
   const path = usePathname();
-  if (path.startsWith("/story")) return null;
+  if (path === "/" || path.startsWith("/story")) return null;
   const current = getChapterIndex(homeHref);
   const next = current + 1;
   const link = `flex min-h-11 items-center rounded-lg px-2 ${focusOnDark}`;

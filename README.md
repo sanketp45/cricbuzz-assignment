@@ -11,7 +11,7 @@ npm run build
 
 ## Structure
 
-- `app/page.tsx`: the start page, the journey in five steps. The shared link always opens here.
+- `app/(phone)/page.tsx`: the start page, a black phone with a Start button and the journey in five steps. The shared link always opens here.
 - `app/(phone)/`: screens. Routes added here get the phone frame automatically (full width on mobile, 375x812 on desktop).
 - `app/tokens/`: the `/tokens` page, showing every color and type style. It reads `globals.css`, so it always matches the code.
 - `app/_components/PhoneFrame.tsx`: the phone frame.

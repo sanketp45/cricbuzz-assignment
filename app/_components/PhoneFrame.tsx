@@ -11,10 +11,10 @@ import { StoryPanel } from "@/components/story/StoryPanel";
 export function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col print:hidden md:items-center md:justify-center md:bg-story md:p-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-10 lg:px-6">
-      <StoryPanel />
       {/* The path is only known in the browser on some pages. */}
+      <Suspense><StoryPanel /></Suspense>
       <Suspense fallback={<div className="h-11 bg-story-card lg:hidden" />}><StoryBar /></Suspense>
-      <div className="flex flex-1 flex-col md:h-[812px] md:w-[375px] md:flex-none md:overflow-hidden md:rounded-3xl md:bg-page md:shadow-xl md:ring-8 md:ring-(--color-bg-story-card) md:contain-layout lg:h-[min(812px,calc(100dvh-64px))] lg:col-start-2 lg:row-start-1 lg:min-h-[560px]">
+      <div className="flex flex-1 flex-col md:h-[812px] md:w-[375px] md:flex-none md:overflow-hidden md:rounded-3xl md:bg-story-card md:shadow-xl md:ring-8 md:ring-(--color-bg-story-card) md:contain-layout lg:h-[min(812px,calc(100dvh-64px))] lg:col-start-2 lg:row-start-1 lg:min-h-[560px]">
         <div
           data-phone-scroll
           className="flex flex-1 flex-col overflow-x-clip md:min-h-0 md:overflow-x-hidden md:overflow-y-auto"

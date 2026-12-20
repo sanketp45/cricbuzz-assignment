@@ -1,23 +1,37 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { focusOnDark, storyButton, storyButtonQuiet } from "@/components/raju/styles";
 import { useProto } from "@/lib/proto-store";
-import { chapterHref, chapters, getChapterIndex } from "@/lib/story";
+import { chapterHref, chapters, getChapterIndex, storyIdea, storyTitle } from "@/lib/story";
+import { ConceptNote } from "./ConceptNote";
+import { StepList } from "./StepList";
 
+const panel = "hidden w-full max-w-80 lg:h-[min(812px,calc(100dvh-64px))] lg:min-h-[560px] justify-self-end text-inverse lg:col-start-1 lg:row-start-1";
 const textButton = `flex min-h-11 shrink-0 items-center rounded-lg px-2 text-body-medium underline underline-offset-4 ${focusOnDark}`;
 
 /** Laptop only: a slim guide left of the phone. Hiding it leaves just the prototype, and the phone does not move. */
 export function StoryPanel() {
   const { homeHref, actions } = useProto();
   const [open, setOpen] = useState(true);
+  if (usePathname() === "/") {
+    return (
+      <aside aria-label="The story" className={`${panel} lg:flex lg:flex-col lg:justify-center`}>
+        <h1 className="text-display-score">{storyTitle}</h1>
+        <p className="mt-3 text-body-md">{storyIdea}</p>
+        <div className="my-5"><StepList href={chapterHref} onOpen={actions.enterChapter} /></div>
+        <ConceptNote />
+      </aside>
+    );
+  }
   const current = getChapterIndex(homeHref);
   const chapter = chapters[current];
   const last = current === chapters.length - 1;
   const next = last ? 0 : current + 1;
   return (
-    <aside aria-label="The story" className="hidden w-full max-w-80 lg:h-[min(812px,calc(100dvh-64px))] lg:min-h-[560px] justify-self-end text-inverse lg:col-start-1 lg:row-start-1 lg:block">
+    <aside aria-label="The story" className={`${panel} lg:block`}>
       <div className="flex items-center justify-between gap-2">
         {open && <h1 className="text-h1">Raju’s match prep</h1>}
         {/* Stays in the same place, so one spot both hides and shows. */}
