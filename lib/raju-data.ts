@@ -122,6 +122,10 @@ export const getReadinessStage = (score: number) =>
 
 export const getScore = (parts: Readiness) => parts.reduce((sum, points) => sum + points, 0);
 
+/** The score at any stage. The ring stops after the night before, so the bus and after the match keep that night's score. */
+export const getScoreAt = (state: HomeState, progress: Progress) =>
+  getScore(getReadiness(state, progress) ?? getReadiness("night", progress)!);
+
 /* Mumbai players */
 
 /** A sign that gives away the bowler's delivery, or the batter's shot. Illustrative. */

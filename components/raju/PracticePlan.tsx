@@ -2,16 +2,15 @@
 
 import { useState } from "react";
 import { isHomeState, useProto } from "@/lib/proto-store";
-import { getReadiness, getScore, homeStates, inPlan, notInPlan, readinessRules, type Progress } from "@/lib/raju-data";
+import { getScoreAt, inPlan, notInPlan, readinessRules, type Progress } from "@/lib/raju-data";
 import { Icon } from "./Icons";
 import { focusRing, secondaryButton } from "./styles";
 import { Toast } from "./Toast";
 
-/** Score for the match state Home was last on, or the hotel if that state has none. */
+/** Score for the match state Home was last on. */
 function scoreFor(homeHref: string, progress: Progress) {
   const state = new URLSearchParams(homeHref.split("?")[1]).get("state");
-  const scored = isHomeState(state) && homeStates[state].readiness ? state : "hotel";
-  return getScore(getReadiness(scored, progress)!);
+  return getScoreAt(isHomeState(state) ? state : "hotel", progress);
 }
 
 export function ReadinessNow() {
