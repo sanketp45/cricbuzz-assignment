@@ -2,21 +2,32 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 import { useProto } from "@/lib/proto-store";
 import { getClips, type Player } from "@/lib/raju-data";
 import { Icon } from "./Icons";
-import { IllustrativeLabel, SectionHeader } from "./Small";
+import { SectionHeader } from "./Small";
 import { focusRing, whiteCard } from "./styles";
+import { Toast } from "./Toast";
 
-/** What gives each delivery or shot away. Each row opens its clip. */
+/** What gives each delivery or shot away. Each row opens its clip. Once added, the button goes and a toast says so. */
 export function WatchFor({ player }: { player: Player }) {
   const { watchForAdded, actions } = useProto();
   const added = watchForAdded.includes(player.id);
+  const [toast, setToast] = useState(false);
+  const section = useRef<HTMLElement>(null);
+
+  function add() {
+    actions.addWatchFor(player.id);
+    setToast(true);
+    // The button is about to go, so keyboard focus moves to the card.
+    section.current?.focus({ preventScroll: true });
+  }
 
   return (
-    <section aria-label="Watch for" className={`${whiteCard} pb-1`}>
-      <SectionHeader title="Watch for" aside={<IllustrativeLabel />} />
-      <ul className="divide-y divide-(--color-border-divider) border-b border-divider">
+    <section ref={section} tabIndex={-1} aria-label="Watch for" className={`${whiteCard} pb-1 outline-none`}>
+      <SectionHeader title="Watch for" />
+      <ul className={`divide-y divide-(--color-border-divider) ${added ? "" : "border-b border-divider"}`}>
         {player.watchFor.map(({ delivery, cue, clipId }) => {
           const [clip] = getClips([clipId]);
           return (
@@ -38,10 +49,12 @@ export function WatchFor({ player }: { player: Player }) {
           );
         })}
       </ul>
-      <button type="button" aria-pressed={added} onClick={() => actions.addWatchFor(player.id)} className={`flex min-h-12 items-center gap-1.5 rounded-lg text-body-medium text-link ${focusRing}`}>
-        {added && <Icon name="check" className="size-4" />}
-        {added ? "Added to match card" : "Add to match card"}
-      </button>
+      {!added && (
+        <button type="button" onClick={add} className={`flex min-h-12 items-center rounded-lg text-body-medium text-link ${focusRing}`}>
+          Add to match card
+        </button>
+      )}
+      {toast && <Toast above="actionBar" message={`${player.name} added to match card`} onDone={() => setToast(false)} />}
     </section>
   );
 }

@@ -8,7 +8,7 @@ import { MatchCard } from "@/components/raju/MatchCard";
 import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { ReadinessRing } from "@/components/raju/ReadinessRing";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
-import { ConfidenceBadge, IllustrativeLabel, SectionHeader, ThreatPill, UnderlineTabs } from "@/components/raju/Small";
+import { SourceNote, SectionHeader, ThreatPill, UnderlineTabs } from "@/components/raju/Small";
 import { secondaryButton, whiteCard } from "@/components/raju/styles";
 import { ShotMap } from "@/components/raju/ShotMap";
 import { WatchFor } from "@/components/raju/WatchFor";
@@ -53,13 +53,13 @@ function Versions<T extends string>({ name, options, active, columns = false, re
 }
 
 export function Lab() {
-  const { end, drillAdded, drillsDone, coachSignOff, actions } = useProto();
+  const { end, drillsAdded, drillsDone, coachSignOff, actions } = useProto();
   const [boost, setBoost] = useState(false);
-  const parts = getReadiness("hotel", { drillAdded: boost, drillsDone: [], coachSignOff: false })!;
+  const parts = getReadiness("hotel", { drillsAdded: boost ? ["yorker"] : [], drillsDone: [], coachSignOff: false, quizDone: false })!;
   const section = whiteCard;
   return (
     <Screen grey>
-      <ScreenHeader title="Lab" backTo={{ href: "/", label: "Back to index" }} />
+      <ScreenHeader title="Lab" backTo={{ href: "/screens", label: "Back to all screens" }} />
       <div className="space-y-3 p-3">
       <section className={section}>
         <p className="mb-3 text-body text-secondary">
@@ -67,7 +67,7 @@ export function Lab() {
         </p>
         <button type="button" onClick={actions.resetDemo} className={secondaryButton}>Reset demo</button>
         <p role="status" className="mt-2 text-caption text-secondary">
-          Saved: drill {drillAdded ? "added" : "not added"}, {drillsDone.length} drills done, coach {coachSignOff ? "signed off" : "not signed off"}.
+          Saved: {drillsAdded.length} drills added, {drillsDone.length} drills done, coach {coachSignOff ? "signed off" : "not signed off"}.
         </p>
       </section>
       <section className={section}>
@@ -82,7 +82,7 @@ export function Lab() {
         <SectionHeader title="ReadinessRing" />
         <Versions columns name="ReadinessRing" options={variantOptions.readinessRing} active={variants.readinessRing} render={(variant) => <ReadinessRing parts={parts} variant={variant} />} />
         <button type="button" onClick={() => setBoost(!boost)} className={`mt-4 ${secondaryButton}`}>
-          {boost ? "Remove" : "Add"} yorker drill, {boost ? "minus" : "plus"} {readinessRules.yorkerDrill}
+          {boost ? "Remove" : "Add"} yorker drill, {boost ? "minus" : "plus"} {readinessRules.studyToDrill}
         </button>
       </section>
       <section className={section}>
@@ -108,8 +108,7 @@ export function Lab() {
         <SectionHeader title="Small parts" aside="SectionHeader" />
         <div className="space-y-4">
           <div className="flex flex-wrap gap-2"><ThreatPill threat="high" /><ThreatPill threat="medium" /><ThreatPill threat="low" /></div>
-          <ConfidenceBadge>{LEFT_ARM_SAMPLE}</ConfidenceBadge>
-          <div><IllustrativeLabel /></div>
+          <SourceNote>{LEFT_ARM_SAMPLE}</SourceNote>
           <CueList cues={getCues("first", end)} />
         </div>
       </section>

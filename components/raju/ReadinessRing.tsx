@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getReadinessStage, readinessDetails, readinessParts, type Readiness } from "@/lib/raju-data";
+import { getReadinessStage, PART_MAX, readinessDetails, readinessParts, type Readiness } from "@/lib/raju-data";
 import { variants, type ReadinessVariant } from "./variants";
 
 /** Moves to new values over 600ms. Jumps straight there with reduced motion. */
@@ -81,7 +81,7 @@ export function ReadinessRing({ parts, note, variant = variants.readinessRing }:
           </svg>
           <div>
             <p className="text-caption tracking-widest text-secondary uppercase">Readiness score</p>
-            <p data-testid="readiness" className="text-display-score text-heading">{score}</p>
+            <p className="text-display-score text-heading"><span data-testid="readiness">{score}</span><span className="text-body text-secondary">/100</span></p>
             <p className="text-body-semibold text-primary">{getReadinessStage(total)}</p>
           </div>
         </div>
@@ -93,7 +93,7 @@ export function ReadinessRing({ parts, note, variant = variants.readinessRing }:
                 {part} <span className="text-secondary">{readinessDetails[i]}</span>
               </dt>
               <span aria-hidden="true" className="flex-1 border-b-2 border-dotted border-strong" />
-              <dd className="text-body-semibold text-primary">{Math.round(values[i])}</dd>
+              <dd className="text-body-semibold text-primary">{Math.round(values[i])}<span className="text-body text-secondary">/{PART_MAX}</span></dd>
             </div>
           ))}
         </dl>

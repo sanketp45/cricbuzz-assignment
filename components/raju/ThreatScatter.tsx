@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { players, threatLabels, type Threat } from "@/lib/raju-data";
-import { ConfidenceBadge } from "./Small";
+import { SourceNote } from "./Small";
 import { focusRing } from "./styles";
 
 const dot: Record<Threat, string> = { high: "bg-threat-high", medium: "bg-threat-medium", low: "bg-threat-low" };
@@ -39,7 +39,7 @@ export function ThreatScatter() {
             </li>
           ))}
         </ul>
-        <ConfidenceBadge>Based on similar player types, analyst view</ConfidenceBadge>
+        <SourceNote>Based on similar player types, analyst view</SourceNote>
       </figcaption>
     </figure>
   );

@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { isHomeState, useProto, type ProtoState } from "@/lib/proto-store";
-import { drills, getReadiness, getScore, homeStates, readinessRules } from "@/lib/raju-data";
+import { isHomeState, useProto } from "@/lib/proto-store";
+import { getReadiness, getScore, homeStates, inPlan, notInPlan, readinessRules, type Progress } from "@/lib/raju-data";
 import { Icon } from "./Icons";
 import { focusRing, secondaryButton } from "./styles";
 import { Toast } from "./Toast";
-
-type Progress = Pick<ProtoState, "drillAdded" | "drillsDone" | "coachSignOff">;
 
 /** Score for the match state Home was last on, or the hotel if that state has none. */
 function scoreFor(homeHref: string, progress: Progress) {
@@ -41,28 +39,28 @@ function CheckRow({ title, detail, points, checked, onToggle }: { title: string;
 }
 
 export function PracticePlan() {
-  const { drillAdded, drillsDone, coachSignOff, homeHref, actions } = useProto();
+  const { drillsAdded, justAdded, drillsDone, coachSignOff, quizDone, homeHref, actions } = useProto();
   const [nudge, setNudge] = useState<{ id: number; text: string } | null>(null);
-  const now: Progress = { drillAdded, drillsDone, coachSignOff };
+  const now: Progress = { drillsAdded, drillsDone, coachSignOff, quizDone };
 
   /** Says what changed and the new score. Undoing something stays quiet. */
   function celebrate(text: string, change: Partial<Progress>) {
     const from = scoreFor(homeHref, now);
     const to = scoreFor(homeHref, { ...now, ...change });
-    setNudge((last) => ({ id: (last?.id ?? 0) + 1, text: `${text}. Readiness ${from} to ${to}` }));
+    setNudge((last) => ({ id: (last?.id ?? 0) + 1, text: from === to ? text : `${text}. Readiness ${from} to ${to}` }));
   }
 
   return (
     <>
       <ul className="divide-y divide-(--color-border-divider)">
-        {drills.filter((drill) => !drill.needsAdding || drillAdded).map((drill) => {
+        {inPlan(drillsAdded).map((drill) => {
           const done = drillsDone.includes(drill.id);
           return (
             <CheckRow
               key={drill.id}
               title={drill.name}
               detail={`${drill.session} · ${drill.detail}`}
-              points={readinessRules.drillDone}
+              points={drill.points}
               checked={done}
               onToggle={() => {
                 actions.toggleDrill(drill.id);
@@ -84,19 +82,21 @@ export function PracticePlan() {
           }}
         />
       </ul>
-      {!drillAdded && (
+      {notInPlan(drillsAdded).map((drill) => (
         <button
+          key={drill.id}
           type="button"
           onClick={() => {
             // Announced here, so Home does not announce it a second time.
-            actions.update({ drillAdded: true, drillSeen: true });
-            celebrate("Yorker drill added", { drillAdded: true });
+            const added = [...drillsAdded, drill.id];
+            actions.update({ drillsAdded: added, justAdded: justAdded.filter((id) => id !== drill.id) });
+            celebrate(`${drill.name} added`, { drillsAdded: added });
           }}
           className={`mt-3 ${secondaryButton}`}
         >
-          Add yorker drill, +{readinessRules.yorkerDrill}
+          Add {drill.short}
         </button>
-      )}
+      ))}
       {nudge && <Toast key={nudge.id} message={nudge.text} onDone={() => setNudge(null)} />}
     </>
   );

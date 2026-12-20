@@ -2,7 +2,7 @@ import { whiteCard } from "@/components/raju/styles";
 import { BALLS, type Scenario } from "@/lib/faceTheOver";
 import { goalLine, scoreLine, type Call } from "@/lib/faceTheOverEngine";
 
-/** Goal, live score and one dot per ball. */
+/** Goal, live score and one dot per ball. A number is always runs, so the ball being played only gets an outline. */
 export function OverTracker({ scenario, calls, over }: { scenario: Scenario; calls: Call[]; over: boolean }) {
   return (
     <section aria-label="Over so far" className={whiteCard}>
@@ -17,11 +17,11 @@ export function OverTracker({ scenario, calls, over }: { scenario: Scenario; cal
             : call
               ? "bg-muted text-primary"
               : current
-                ? "bg-brand-strong text-inverse"
+                ? "border-2 border-(--color-bg-brand-strong)"
                 : "border border-strong text-secondary";
           return (
             <li key={i} aria-current={current ? "step" : undefined} className={`flex size-8 items-center justify-center rounded-full text-body-bold ${look}`}>
-              <span aria-hidden="true">{call ? (call.out ? "W" : call.runs) : current ? i + 1 : ""}</span>
+              <span aria-hidden="true">{call ? (call.out ? "W" : call.runs) : ""}</span>
               <span className="sr-only">Ball {i + 1}: {call ? (call.out ? "wicket" : `${call.runs} runs`) : current ? "now" : "to come"}</span>
             </li>
           );

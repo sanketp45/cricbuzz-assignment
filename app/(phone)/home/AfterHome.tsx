@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Avatar } from "@/components/raju/Avatar";
 import { CueList } from "@/components/raju/CueList";
 import { Icon } from "@/components/raju/Icons";
 import { Message } from "@/components/raju/Message";
+import { scrollToTop } from "@/components/raju/Screen";
 import { FilterChips, SectionHeader, UnderlineTabs } from "@/components/raju/Small";
 import { focusRing, primaryButton, whiteCard } from "@/components/raju/styles";
 import { Toast } from "@/components/raju/Toast";
-import { useShare } from "@/components/raju/useShare";
 import { useProto } from "@/lib/proto-store";
-import { getCues, getPlayer, match, season } from "@/lib/raju-data";
+import { getCues, getPlayer, season } from "@/lib/raju-data";
 import { batting, bowling, cueRatings, feedback, getTotals } from "@/lib/review";
 
 const bat = getTotals(batting);
@@ -22,28 +22,30 @@ const details = {
   bowl: { rows: bowling, stats: [["Figures", `${bowl.outs}/${bowl.runs}`], ["Economy", bowl.economy], ["Season", season.economy]], out: "you got the wicket" },
 };
 
-/** What happened, what the team said, and what you made of it. */
+/** How you played, what the team said, and what you made of it. Saving the review leaves only how you played. */
 export function AfterHome() {
-  const { end, cueFeedback, matchNote, actions } = useProto();
-  const { share, message, setMessage } = useShare("Feedback copied. Paste it to your coach.");
+  const { end, cueFeedback, matchNote, reviewSaved, actions } = useProto();
+  const [toast, setToast] = useState(false);
+  const performance = useRef<HTMLElement>(null);
   const [view, setView] = useState<"bat" | "bowl">("bat");
   const { rows, stats, out } = details[view];
   // Won by wickets, so this was the chase.
   const cues = getCues("chase", end);
   const rated = cues.filter((cue) => cueFeedback[cue.id]).length;
-  const labelFor = (id: string) => cueRatings.find((item) => item.value === cueFeedback[id])?.label ?? "Not rated";
 
-  function shareAll() {
-    const lines = cues.map((cue, i) => `${i + 1}. ${cue.text} ${labelFor(cue.id)}.`);
-    const note = matchNote.trim();
-    share(`${match.home} vs ${match.away} · My feedback`, note ? [...lines, `Note: ${note}`] : lines);
+  function save() {
+    actions.update({ reviewSaved: true });
+    setToast(true);
+    // The review is about to go, so the page and keyboard focus move to what stays.
+    scrollToTop();
+    performance.current?.focus({ preventScroll: true });
   }
 
   return (
     <>
-      <section aria-label="Your match" className={`${whiteCard} pb-1`}>
-        <h2 className="text-h2 text-heading">Your match</h2>
-        <UnderlineTabs label="Your match" options={views} value={view} onChange={setView} />
+      <section ref={performance} tabIndex={-1} aria-label="Your performance" className={`${whiteCard} pb-1 outline-none`}>
+        <h2 className="text-h2 text-heading">Your performance</h2>
+        <UnderlineTabs label="Your performance" options={views} value={view} onChange={setView} />
         <dl className="mt-4 grid grid-cols-3 divide-x divide-(--color-border-divider)">
           {stats.map(([label, value]) => (
             <div key={label} className="px-3 first:pl-0">
@@ -72,33 +74,39 @@ export function AfterHome() {
         </ul>
       </section>
 
-      <section aria-label="Team feedback" className={whiteCard}>
-        <SectionHeader title="Team feedback" />
-        <div className="space-y-4">{feedback.map((from) => <Message key={from.name} from={from} />)}</div>
-      </section>
+      {!reviewSaved && (
+        <>
+          <section aria-label="Team feedback" className={whiteCard}>
+            <SectionHeader title="Team feedback" />
+            <div className="space-y-4">{feedback.map((from) => <Message key={from.name} from={from} />)}</div>
+          </section>
 
-      <section aria-label="Your feedback" className={whiteCard}>
-        <SectionHeader title="Did your cues work?" aside={`${rated} of ${cues.length} rated`} />
-        <CueList cues={cues}>
-          {(cue) => (
-            <div className="mt-1">
-              <FilterChips label={`How it went: ${cue.text}`} options={cueRatings} value={cueFeedback[cue.id]} onChange={(value) => actions.update({ cueFeedback: { ...cueFeedback, [cue.id]: value } })} />
-            </div>
-          )}
-        </CueList>
-        <label htmlFor="match-note" className="mt-3 block text-body-semibold text-primary">Anything to remember?</label>
-        <textarea
-          id="match-note"
-          rows={3}
-          maxLength={300}
-          value={matchNote}
-          onChange={(event) => actions.update({ matchNote: event.target.value })}
-          placeholder="What you would do again, or change"
-          className={`mt-2 mb-3 block w-full resize-none rounded-xl border border-strong bg-page px-3 py-2.5 text-body-md text-primary placeholder:text-secondary ${focusRing}`}
-        />
-        <button type="button" onClick={shareAll} disabled={!rated && !matchNote.trim()} className={`${primaryButton} disabled:bg-muted disabled:text-muted`}>Share with coach</button>
-      </section>
-      {message && <Toast message={message} onDone={() => setMessage(null)} />}
+          <section aria-label="Your feedback" className={whiteCard}>
+            <SectionHeader title="Did your cues work?" aside={`${rated} of ${cues.length} rated`} />
+            <CueList cues={cues}>
+              {(cue) => (
+                <div className="mt-1">
+                  <FilterChips label={`How it went: ${cue.text}`} options={cueRatings} value={cueFeedback[cue.id]} onChange={(value) => actions.update({ cueFeedback: { ...cueFeedback, [cue.id]: value } })} />
+                </div>
+              )}
+            </CueList>
+            <label htmlFor="match-note" className="mt-3 block text-body-semibold text-primary">Anything to remember?</label>
+            <p id="match-note-hint" className="text-caption text-secondary">Only you can see this.</p>
+            <textarea
+              id="match-note"
+              aria-describedby="match-note-hint"
+              rows={3}
+              maxLength={300}
+              value={matchNote}
+              onChange={(event) => actions.update({ matchNote: event.target.value })}
+              placeholder="What you would do again, or change"
+              className={`mt-2 mb-3 block w-full resize-none rounded-xl border border-strong bg-page px-3 py-2.5 text-body-md text-primary placeholder:text-secondary ${focusRing}`}
+            />
+            <button type="button" onClick={save} disabled={!rated && !matchNote.trim()} className={`${primaryButton} disabled:bg-muted disabled:text-muted`}>Save for next match</button>
+          </section>
+        </>
+      )}
+      {toast && <Toast message="Saved for your next match." onDone={() => setToast(false)} />}
     </>
   );
 }

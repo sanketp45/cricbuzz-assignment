@@ -5,12 +5,12 @@ import { useProto } from "@/lib/proto-store";
 import { Icon } from "./Icons";
 import { focusRing } from "./styles";
 
-export function BottomNav({ current }: { current: "Home" | "Matchups" | "Practice" }) {
+export function BottomNav({ current }: { current: "Home" | "Matchups" | "Clips" | "Practice" }) {
   const { homeHref } = useProto();
   const items = [
     { href: homeHref, label: "Home", icon: "home" },
     { href: "/matchups", label: "Matchups", icon: "people" },
-    { href: "/face-the-over", label: "Face the over", icon: "over" },
+    { href: "/clips", label: "Clips", icon: "clips" },
     { href: "/practice", label: "Practice", icon: "calendar" },
   ] as const;
   return (

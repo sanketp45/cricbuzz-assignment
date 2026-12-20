@@ -3,7 +3,7 @@
 import { GroundMap } from "@/components/raju/GroundMap";
 import { ProbabilityBars } from "@/components/raju/ProbabilityBars";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
-import { ConfidenceBadge } from "@/components/raju/Small";
+import { SourceNote } from "@/components/raju/Small";
 import { whiteCard } from "@/components/raju/styles";
 import { useProto } from "@/lib/proto-store";
 import { match, venueStats } from "@/lib/raju-data";
@@ -12,7 +12,7 @@ export function Ground() {
   const { end, actions } = useProto();
   return (
     <Screen grey>
-      <ScreenHeader title="Ground" previous />
+      <ScreenHeader title="Ground" parent="/home?state=hotel" />
       <main className="space-y-3 p-3 pb-6">
         <section className={whiteCard}>
           <h2 className="text-h2 text-heading">{match.venue}</h2>
@@ -38,7 +38,7 @@ export function Ground() {
               </div>
             ))}
           </dl>
-          <div className="mt-4"><ConfidenceBadge>{venueStats.basis}</ConfidenceBadge></div>
+          <div className="mt-4"><SourceNote>{venueStats.basis}</SourceNote></div>
         </section>
 
         <section className={whiteCard}>

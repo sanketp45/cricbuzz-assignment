@@ -1,8 +1,8 @@
 /** Face the over: pure functions only. The same choices always give the same over. */
 import { BALLS, scenarios, type Ball, type Intent, type Scenario, type ScenarioKey } from "./faceTheOver.ts";
 
-/** How many runs a certain wicket is worth when picking the best call. */
-export const RISK_WEIGHT = 6;
+/** How many runs a certain wicket is worth when picking the best call. At 12, digging out wins when the yorker is the likely ball, which is what the cues say. */
+export const RISK_WEIGHT = 12;
 
 const sumOver = (ball: Ball, value: (delivery: number) => number) =>
   ball.probs.reduce((sum, percent, delivery) => sum + (percent / 100) * value(delivery), 0);

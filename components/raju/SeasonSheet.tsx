@@ -1,7 +1,7 @@
 import { match, season } from "@/lib/raju-data";
 import { Avatar } from "./Avatar";
 import { Sheet } from "./Sheet";
-import { ConfidenceBadge } from "./Small";
+import { SourceNote } from "./Small";
 
 export function SeasonSheet({ onClose }: { onClose: () => void }) {
   return (
@@ -24,7 +24,7 @@ export function SeasonSheet({ onClose }: { onClose: () => void }) {
           <span key={score} className="rounded-full border border-strong px-3 py-1 text-body-semibold text-primary">{score}</span>
         ))}
       </div>
-      <ConfidenceBadge>{season.basis}</ConfidenceBadge>
+      <SourceNote>{season.basis}</SourceNote>
     </Sheet>
   );
 }

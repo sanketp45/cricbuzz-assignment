@@ -16,7 +16,7 @@ export function WhereDrawer({ mode, zone, onClose }: { mode: Mode; zone: ZoneId 
   if (mode === "bowl") {
     return (
       <Sheet title="Where Rao scores" height="tall" onClose={onClose}>
-        <p className="text-caption text-secondary">Last {raoShots.balls} death balls · illustrative</p>
+        <p className="text-caption text-secondary">Last {raoShots.balls} death balls</p>
         <ShotMap name="A Rao" data={raoShots} />
       </Sheet>
     );

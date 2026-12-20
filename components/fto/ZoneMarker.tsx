@@ -1,14 +1,9 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import type { ZoneId } from "@/lib/faceTheOver";
 import type { Point } from "./BallDot";
 import type { PitchZone } from "./PitchView";
 
-const HOLD_MS = 450;
-
 /** One landing zone. Dark text stays readable because the fill never goes past 75%. */
-export function ZoneMarker({ zone, at, strength, selected, pressable, onPress, onHold }: {
+export function ZoneMarker({ zone, at, strength, selected, pressable, onPress }: {
   zone: PitchZone;
   at: Point;
   /** 0 to 1 */
@@ -17,13 +12,7 @@ export function ZoneMarker({ zone, at, strength, selected, pressable, onPress, o
   /** True when a tap selects, false when it opens the drawer. */
   pressable: boolean;
   onPress: (id: ZoneId, from: SVGGElement) => void;
-  onHold?: (id: ZoneId, from: SVGGElement) => void;
 }) {
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const held = useRef(false);
-  const stop = () => clearTimeout(timer.current);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
   return (
     <g
       role="button"
@@ -32,33 +21,20 @@ export function ZoneMarker({ zone, at, strength, selected, pressable, onPress, o
       aria-pressed={pressable ? selected : undefined}
       aria-haspopup={pressable ? undefined : "dialog"}
       className="group cursor-pointer outline-none"
-      onPointerDown={(event) => {
-        held.current = false;
-        if (!onHold) return;
-        const from = event.currentTarget;
-        stop();
-        timer.current = setTimeout(() => { held.current = true; onHold(zone.id, from); }, HOLD_MS);
-      }}
-      onPointerUp={stop}
-      onPointerLeave={stop}
-      onPointerCancel={stop}
-      onContextMenu={(event) => event.preventDefault()}
-      onClick={(event) => {
-        // The click that ends a long press must not also select.
-        if (!held.current) onPress(zone.id, event.currentTarget);
-        held.current = false;
-      }}
+      onClick={(event) => onPress(zone.id, event.currentTarget)}
       onKeyDown={(event) => {
         if (event.key !== "Enter" && event.key !== " ") return;
         event.preventDefault();
         onPress(zone.id, event.currentTarget);
       }}
     >
-      <ellipse cx={at.x} cy={at.y} rx="62" ry="32" fill="none" strokeWidth="3" className="stroke-transparent group-focus-visible:stroke-(--color-text-link)" />
+      <ellipse cx={at.x} cy={at.y} rx="56" ry="32" fill="none" strokeWidth="3" className="stroke-transparent group-focus-visible:stroke-(--color-text-link)" />
+      {/* Hides the pitch lines behind the label. */}
+      <ellipse cx={at.x} cy={at.y} rx="50" ry="26" fill="var(--color-field-pitch)" />
       <ellipse
         cx={at.x}
         cy={at.y}
-        rx="56"
+        rx="50"
         ry="26"
         fill="var(--color-bg-brand)"
         fillOpacity={(0.12 + Math.min(1, strength) * 0.6).toFixed(2)}

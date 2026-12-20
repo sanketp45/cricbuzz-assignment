@@ -6,13 +6,11 @@ import { AppHeader } from "@/components/raju/AppHeader";
 import { BottomNav } from "@/components/raju/BottomNav";
 import { MatchCard } from "@/components/raju/MatchCard";
 import { Screen } from "@/components/raju/Screen";
-import { IllustrativeLabel } from "@/components/raju/Small";
 import { Toast } from "@/components/raju/Toast";
 import { isHomeState, useProto } from "@/lib/proto-store";
-import { getReadiness, getReadinessNote, yorkerDrillToast } from "@/lib/raju-data";
+import { getReadiness, getDrillToast, getReadinessNote } from "@/lib/raju-data";
 import { AfterHome } from "./AfterHome";
 import { BusHome } from "./BusHome";
-import { DevSwitcher } from "./DevSwitcher";
 import { HotelHome } from "./HotelHome";
 import { NetsHome, NightHome } from "./SimpleHomes";
 
@@ -20,31 +18,29 @@ export function Home() {
   const params = useSearchParams();
   const param = params.get("state");
   const state = isHomeState(param) ? param : "hotel";
-  const showDev = params.get("demo") !== "0";
-  const href = `/home?state=${state}${showDev ? "" : "&demo=0"}`;
+  const href = `/home?state=${state}`;
 
-  const { ready, drillAdded, drillSeen, drillsDone, coachSignOff, scenariosDone, homeHref, actions } = useProto();
-  const [toast, setToast] = useState(false);
-  const closeToast = useCallback(() => setToast(false), [setToast]);
+  const { ready, drillsAdded, justAdded, drillsDone, coachSignOff, quizDone, homeHref, actions } = useProto();
+  const [toast, setToast] = useState<string | null>(null);
+  const closeToast = useCallback(() => setToast(null), [setToast]);
 
   useEffect(() => {
     if (ready && homeHref !== href) actions.update({ homeHref: href });
   }, [ready, homeHref, href, actions]);
 
   // A newly added drill is held back for a moment, so Raju sees the score rise.
-  const fresh = drillAdded && !drillSeen;
-  const progress = { drillAdded: drillAdded && !fresh, drillsDone, coachSignOff, scenariosDone };
+  const progress = { drillsAdded: drillsAdded.filter((id) => !justAdded.includes(id)), drillsDone, coachSignOff, quizDone };
   const readiness = getReadiness(state, progress);
   const note = getReadinessNote(state, progress);
-  const reveal = ready && fresh && readiness !== null;
+  const reveal = ready && justAdded.length > 0 && readiness !== null;
   useEffect(() => {
     if (!reveal) return;
     const timer = setTimeout(() => {
-      actions.update({ drillSeen: true });
-      setToast(true);
+      actions.update({ justAdded: [] });
+      setToast(getDrillToast(justAdded));
     }, 600);
     return () => clearTimeout(timer);
-  }, [reveal, actions]);
+  }, [reveal, justAdded, actions]);
 
   return (
     <Screen grey from="left" key={state}>
@@ -57,11 +53,9 @@ export function Home() {
         {state === "night" && <NightHome key={String(ready)} readiness={readiness!} note={note} />}
         {state === "bus" && <BusHome />}
         {state === "after" && <AfterHome />}
-        <IllustrativeLabel />
       </main>
-      {showDev && <DevSwitcher state={state} />}
       <BottomNav current="Home" />
-      {toast && <Toast message={yorkerDrillToast} onDone={closeToast} />}
+      {toast && <Toast message={toast} onDone={closeToast} />}
     </Screen>
   );
 }

@@ -8,29 +8,31 @@ import { DismissalGrid } from "@/components/raju/DismissalGrid";
 import { Icon } from "@/components/raju/Icons";
 import { Screen, ScreenHeader } from "@/components/raju/Screen";
 import { ShotMap } from "@/components/raju/ShotMap";
-import { SectionHeader, ThreatPill } from "@/components/raju/Small";
-import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
+import { SectionHeader, SourceNote, ThreatPill } from "@/components/raju/Small";
+import { focusRing, primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import { WatchFor } from "@/components/raju/WatchFor";
 import { matchups } from "@/lib/matchups";
 import { useProto } from "@/lib/proto-store";
-import { getPlayer, PHOTO_CREDIT, readinessRules } from "@/lib/raju-data";
+import { drills, getPlayer, PHOTO_CREDIT } from "@/lib/raju-data";
 
-/** Players with a Face the over scenario. */
+/** Players with a Face the over scenario, a small extra in his top card. */
 const practice: Record<string, { mode: "bat" | "bowl"; label: string }> = {
   mehta: { mode: "bat", label: "Face the over vs Mehta" },
   rao: { mode: "bowl", label: "Bowl the over to Rao" },
 };
 
 export function PlayerMatchup({ id }: { id: string }) {
-  const { end, drillAdded, actions } = useProto();
+  const { end, drillsAdded, actions } = useProto();
   const player = getPlayer(id);
   const matchup = matchups[id];
   const over = practice[id];
+  const drill = drills.find(({ from }) => from === id);
+  const added = drill && drillsAdded.includes(drill.id);
   return (
     <Screen grey>
-      <ScreenHeader title={`You vs ${player.name}`} previous />
+      <ScreenHeader title={`You vs ${player.name}`} parent="/matchups" />
       <main className="space-y-3 p-3">
-        <p className="text-right text-caption text-muted">{matchup.note}</p>
+        <SourceNote className="text-right text-muted">{matchup.note}</SourceNote>
         <section className={whiteCard}>
           <div className="flex items-center gap-3">
             <Avatar id={id} className="size-12" />
@@ -48,6 +50,12 @@ export function PlayerMatchup({ id }: { id: string }) {
               </div>
             ))}
           </dl>
+          {over && (
+            <Link href={playHref(over.mode, "chase", end)} onClick={actions.newOver} className={`mt-4 -mb-2 flex min-h-11 items-center justify-between rounded-lg border-t border-divider text-body-medium text-link ${focusRing}`}>
+              {over.label}
+              <Icon name="chevron" className="size-4" />
+            </Link>
+          )}
         </section>
 
         {matchup.kind === "bowler" ? (
@@ -92,16 +100,12 @@ export function PlayerMatchup({ id }: { id: string }) {
           <SectionHeader title="Clips" aside={PHOTO_CREDIT} />
           <ClipRow ids={matchup.clipIds} />
         </section>
-
-        {id === "mehta" && (
-          <button type="button" aria-pressed={drillAdded} onClick={actions.addDrill} className={secondaryButton}>
-            {drillAdded ? <><Icon name="check" /> Added · Practice plan</> : `Add yorker drill to practice plan, +${readinessRules.yorkerDrill}`}
-          </button>
-        )}
       </main>
-      {over && (
+      {drill && (
         <div className="sticky bottom-0 z-10 mt-auto border-t border-default bg-page p-4">
-          <Link href={playHref(over.mode, "chase", end)} onClick={actions.newOver} className={primaryButton}>{over.label}</Link>
+          <button type="button" aria-pressed={added} onClick={() => actions.addDrill(drill.id)} className={added ? secondaryButton : primaryButton}>
+            {added ? "Added to practice plan" : `Add ${drill.short} to practice plan`}
+          </button>
         </div>
       )}
     </Screen>

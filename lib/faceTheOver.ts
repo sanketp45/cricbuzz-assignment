@@ -79,9 +79,10 @@ const batBook: Playbook = {
   deliveries: DELIVERIES,
   intents: [
     { id: "defend", name: "Defend", runs: [0, 0, 0, 0], out: [0.03, 0.02, 0.04, 0.02] },
-    { id: "rotate", name: "Rotate", runs: [1, 1, 1, 1], out: [0.05, 0.04, 0.08, 0.03] },
-    { id: "boundary", name: "Boundary", runs: [4, 4, 6, 6], out: [0.4, 0.15, 0.2, 0.1], outOn: YORKER },
-    { id: "digOut", name: "Dig out", runs: [2, 1, 0, 1], out: [0.04, 0.06, 0.1, 0.05] },
+    // The field is deep at the death, so the gaps give 2. A single would take Raju off strike, so no choice ends in 1.
+    { id: "twos", name: "Run 2", runs: [2, 2, 2, 2], out: [0.14, 0.04, 0.08, 0.04] },
+    { id: "bigShot", name: "Big shot", runs: [4, 4, 6, 6], out: [0.4, 0.15, 0.2, 0.1], outOn: YORKER },
+    { id: "digOut", name: "Dig out", runs: [2, 2, 0, 2], out: [0.04, 0.06, 0.1, 0.05] },
   ],
 };
 
@@ -136,7 +137,7 @@ export const scenarios: Record<ScenarioKey, Scenario> = {
     target: 18,
     balls: over(batBook, [
       [[45, 25, 20, 10], YORKER, "Goes full first ball 7 in 10 times. Stay deep."],
-      [[35, 35, 20, 10], WIDE, "After a yorker he often goes wide. Watch the off stump line."],
+      [[35, 35, 20, 10], WIDE, "After a yorker he often goes wide. Fielders are generally deep."],
       [[30, 25, 35, 10], SLOW, "Slower bouncer due. Wait for it, then pull."],
       [[45, 30, 15, 10], YORKER, "Back to the yorker under pressure."],
       [[25, 30, 20, 25], LENGTH, "Misses his length once an over. Be ready to hit."],
@@ -157,7 +158,7 @@ export const scenarios: Record<ScenarioKey, Scenario> = {
       [[35, 20, 30, 15], SLOW, "Dry ball, so his slower one grips. Wait, then pull."],
       [[50, 25, 15, 10], YORKER, "Expect the yorker after a slow one."],
       [[25, 30, 20, 25], LENGTH, "Misses his length once an over. Be ready to hit."],
-      [[30, 40, 20, 10], WIDE, "He goes wide to stay out of your arc."],
+      [[30, 40, 20, 10], WIDE, "He goes wide to stay out of your arc. Fielders are generally deep."],
       [[55, 25, 10, 10], YORKER, "Last ball: yorker 55%. Dig out and run hard."],
     ]),
   },
@@ -214,7 +215,7 @@ export const endCue: Record<Mode, Record<End, string>> = {
 
 /* Where Mehta bowls: the drawer grid */
 
-export const MEHTA_SUBTITLE = "Overs 18 and 20 · last 48 balls · illustrative";
+export const MEHTA_SUBTITLE = "Overs 18 and 20 · last 48 balls";
 export const ZONE_LENGTHS = ["Yorker", "Full", "Good", "Short"] as const;
 export const ZONE_LINES = ["Wide off", "Off", "Stumps", "Leg"] as const;
 /** Length then line, for example "yorker-wide-off". Used in the clips address. */

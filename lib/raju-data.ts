@@ -8,8 +8,6 @@ export type End = "kumble" | "dravid";
 export type Side = "first" | "chase";
 export type Tag = "Bat" | "Bowl";
 
-export const ILLUSTRATIVE = "Illustrative data";
-
 /* Match and season */
 
 export const match = {
@@ -42,7 +40,9 @@ export const season = {
 export type HomeState = "hotel" | "nets" | "night" | "bus" | "after";
 export const readinessParts = ["Study", "Rehearse", "Practice", "Recovery"] as const;
 /** What counts towards each part, in the same order. */
-export const readinessDetails = ["matchups", "overs", "nets", "sleep"];
+export const readinessDetails = ["matchups", "cues", "nets", "rest"];
+/** Every part is worth the same, so the four add up to 100. */
+export const PART_MAX = 25;
 /** Points per part, in the order of readinessParts. They add up to the score. */
 export type Readiness = [number, number, number, number];
 
@@ -52,64 +52,73 @@ export interface HomeStateData {
   clock: string;
   headline: string;
   label: string;
+  /** Where the parts stand before anything is ticked. Practice starts at 0: only ticks fill it. */
   readiness: Readiness | null;
 }
 
 export const homeStates: Record<HomeState, HomeStateData> = {
-  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to match start", readiness: [14, 8, 12, 14] },
-  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to match start", readiness: [18, 14, 14, 15] },
-  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 40m", label: "to match start", readiness: [23, 20, 19, 21] },
+  hotel: { name: "Hotel", clock: "Thu 3:00 PM", headline: "2d 04h", label: "to match start", readiness: [10, 5, 0, 10] },
+  nets: { name: "Nets", clock: "Fri 1:00 PM", headline: "1d 06h", label: "to match start", readiness: [20, 10, 0, 15] },
+  night: { name: "Night", clock: "Fri 9:50 PM", headline: "21h 40m", label: "to match start", readiness: [20, 10, 0, 25] },
   bus: { name: "Bus", clock: "Sat 4:52 PM", headline: "2h 38m", label: "to match start", readiness: null },
   after: { name: "After", clock: "Sat night", headline: "Won by 4 wkts", label: "You 27 (16), 1/32", readiness: null },
 };
 
-export const readinessRules = { yorkerDrill: 6, drillDone: 3, coachSignOff: 2 };
+/**
+ * Points come only from things Raju has done. The drills and the sign off add up to all of Practice.
+ * Turning the Mehta study into a drill finishes Study, and the cue quiz finishes Rehearse.
+ */
+export const readinessRules = { studyToDrill: 5, quiz: 15, coachSignOff: 6 };
 
-export const drills = [
-  { id: "yorker", name: "Yorker drill", session: "Thursday nets", detail: "Dig out and run, vs left arm throwdowns", needsAdding: true },
-  { id: "spin", name: "Googly reads", session: "Friday nets", detail: "Pick it from the hand, play with the spin", needsAdding: false },
-  { id: "wide", name: "Wide yorker targets", session: "Friday nets", detail: "Bowl with a wet ball, cone on the wide line", needsAdding: false },
+/** `from`: the player page that adds it. Without one it is always in the plan. */
+export const drills: { id: string; name: string; short: string; session: string; detail: string; points: number; from?: string }[] = [
+  { id: "yorker", name: "Yorker drill", short: "yorker drill", session: "Thursday nets", detail: "Dig out and run, vs left arm throwdowns", points: 7, from: "mehta" },
+  { id: "spin", name: "Googly reads", short: "googly reads", session: "Friday nets", detail: "Pick it from the hand, play with the spin", points: 6 },
+  { id: "wide", name: "Wide yorker targets", short: "wide yorker drill", session: "Friday nets", detail: "Bowl with a wet ball, cone on the wide line", points: 6, from: "rao" },
 ];
-export const yorkerDrillToast = `${drills[0].name} added to ${drills[0].session}`;
-
-export function getReadiness(
-  state: HomeState,
-  progress: { drillAdded: boolean; drillsDone: string[]; coachSignOff: boolean },
-): Readiness | null {
-  const base = homeStates[state].readiness;
-  if (!base) return null;
-  const [study, rehearse, practice, recovery] = base;
-  const extra =
-    (progress.drillAdded ? readinessRules.yorkerDrill : 0) +
-    progress.drillsDone.length * readinessRules.drillDone +
-    (progress.coachSignOff ? readinessRules.coachSignOff : 0);
-  return [study, rehearse, Math.min(practice + extra, 100 - study - rehearse - recovery), recovery];
+export const inPlan = (added: string[]) => drills.filter((drill) => !drill.from || added.includes(drill.id));
+export const notInPlan = (added: string[]) => drills.filter((drill) => drill.from && !added.includes(drill.id));
+export function getDrillToast(ids: string[]) {
+  const added = drills.filter((drill) => ids.includes(drill.id));
+  return added.length === 1 ? `${added[0].name} added to ${added[0].session}` : `${added.length} drills added to your practice plan`;
 }
 
-/** What to do next, from the time to the match and what is already done. */
-export function getReadinessNote(
-  state: HomeState,
-  { drillAdded, drillsDone, coachSignOff, scenariosDone }: { drillAdded: boolean; drillsDone: string[]; coachSignOff: boolean; scenariosDone: string[] },
-) {
-  const overs = 4 - scenariosDone.length;
-  const open = drills.filter((drill) => (!drill.needsAdding || drillAdded) && !drillsDone.includes(drill.id));
+export interface Progress { drillsAdded: string[]; drillsDone: string[]; coachSignOff: boolean; quizDone: boolean }
+
+export function getReadiness(state: HomeState, { drillsAdded, drillsDone, coachSignOff, quizDone }: Progress): Readiness | null {
+  const base = homeStates[state].readiness;
+  if (!base) return null;
+  const [study, rehearse, practice, rest] = base;
+  const ticked = drills.reduce((sum, drill) => sum + (drillsDone.includes(drill.id) ? drill.points : 0), 0);
+  return [
+    study + (drillsAdded.includes("yorker") ? readinessRules.studyToDrill : 0),
+    rehearse + (quizDone ? readinessRules.quiz : 0),
+    practice + ticked + (coachSignOff ? readinessRules.coachSignOff : 0),
+    rest,
+  ];
+}
+
+/** What to do next, from the time to the match and what is already done. It always names what the score is missing. */
+export function getReadinessNote(state: HomeState, { drillsAdded, drillsDone, coachSignOff, quizDone }: Progress) {
+  const open = inPlan(drillsAdded).filter((drill) => !drillsDone.includes(drill.id));
+  const missing = notInPlan(drillsAdded);
   if (state === "hotel") {
-    if (!drillAdded) return "45 min deep study today. Start with Mehta, your biggest threat.";
-    if (overs) return `Yorker drill is set for Thursday nets. Next, rehearse ${overs === 4 ? "an over" : `${overs} more ${overs === 1 ? "over" : "overs"}`}.`;
-    return "Study and overs are done for today. Rest before nets.";
+    if (!missing.length) return `${drillsAdded.length} drills are set for nets. Next, check the ground.`;
+    return drillsAdded.includes("yorker") ? "Yorker drill is set for Thursday nets. Next, check the ground." : "45 min deep study today. Start with Mehta, your biggest threat.";
   }
   if (state === "nets") {
     if (open.length) return `${open.length} ${open.length === 1 ? "drill" : "drills"} left at nets. Next up, ${open[0].name.toLowerCase()}.`;
-    return coachSignOff ? "Nets are done and signed off. Eat, stretch, recover." : "All drills done. Ask your coach to sign off.";
+    if (missing.length) return `${missing.length === 1 ? "One drill is" : `${missing.length} drills are`} missing. Add the ${missing[0].short} for ${getPlayer(missing[0].from!).name.split(" ")[1]}.`;
+    if (!coachSignOff) return "All drills done. Ask your coach to sign off.";
+    return quizDone ? "Practice is complete. Only rest is left." : "Practice is complete. The cue quiz and rest are left.";
   }
-  return overs
-    ? `Nets are over. Rehearse ${overs === 4 ? "one over" : `${overs} more ${overs === 1 ? "over" : "overs"}`} if you want, read your 5 cues, then sleep.`
-    : "All 4 overs rehearsed. Read your 5 cues once, then sleep.";
+  if (drillsDone.length < drills.length || !coachSignOff) return `Practice is not finished. Tick what you did at nets${quizDone ? "" : ", then take the cue quiz"}.`;
+  return quizDone ? "You are match ready. Read your 5 cues once, then sleep." : "One thing left. Take the cue quiz, then sleep.";
 }
 
 /** A name for how far along the score is. */
 export const getReadinessStage = (score: number) =>
-  score >= 100 ? "Match ready" : score >= 85 ? "Nearly there" : score >= 60 ? "On track" : "Getting started";
+  score >= 100 ? "Match ready" : score >= 85 ? "Nearly there" : score >= 50 ? "On track" : "Getting started";
 
 export const getScore = (parts: Readiness) => parts.reduce((sum, points) => sum + points, 0);
 
@@ -332,12 +341,25 @@ export function getCues(side: Side, end: End): Cue[] {
 }
 
 /** Bowler cues added from a matchup. They follow the five cues on the card, in print and when shared. */
-export function getWatchCues(added: string[]): { player: Player; cues: Cue[] }[] {
+export function getWatchCues(added: string[]): { player: Player; cues: (Cue & WatchCue)[] }[] {
   return players.filter((player) => added.includes(player.id)).map((player) => ({
     player,
-    cues: player.watchFor.map(({ delivery, cue }) => ({ id: `watch-${player.id}-${delivery}`, tag: player.matchup === "Faces" ? "Bat" : "Bowl", text: `${delivery}: ${cue}.` })),
+    cues: player.watchFor.map((watch) => ({ ...watch, id: `watch-${player.id}-${watch.delivery}`, tag: player.matchup === "Faces" ? "Bat" : "Bowl", text: `${watch.delivery}: ${watch.cue}.` })),
   }));
 }
+
+/** What the analyst gets: the cues for both sides, then Watch for. The same content as the two printed sheets. */
+export function getShareLines(end: End, added: string[]) {
+  const sides = (["first", "chase"] satisfies Side[]).flatMap((side) => ["", sideLabels[side], ...getCues(side, end).map((cue, i) => `${i + 1}. ${cue.text}`)]);
+  const watch = getWatchCues(added).map(({ player, cues }) => `${player.name}. ${cues.map((cue) => cue.text).join(" ")}`);
+  return watch.length ? [...sides, "", "Watch for", ...watch] : sides;
+}
+
+export const getShareText = (end: End, added: string[]) =>
+  [`${match.home} vs ${match.away} · ${match.start}`, ...getShareLines(end, added)].join("\n");
+
+/** Demo clock for a share: just after the quiz on Friday night, or the clock of the stage he is in. */
+export const getShareTime = (state: HomeState) => (state === "night" || state === "after" ? "Fri 9:55 PM" : homeStates[state].clock);
 
 export const routine = [
   "Two slow breaths at the rope.",
@@ -350,7 +372,6 @@ export const captain = {
   image: "/players/shah.svg",
   note: "Back your plan. Take it deep and we will be in the game.",
 };
-export const printNote = "Prints for the dressing room. Phones are handed in on arrival.";
 /** 5:30 PM on arrival, counted from the bus clock. */
 export const handIn = {
   title: "38 min to phone hand in",

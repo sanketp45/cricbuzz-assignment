@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useProto } from "@/lib/proto-store";
 import { getQuiz } from "@/lib/quiz";
-import { ILLUSTRATIVE, type End, type Side } from "@/lib/raju-data";
+import type { End, Side } from "@/lib/raju-data";
 import { Icon } from "./Icons";
 import { Sheet } from "./Sheet";
 import { focusRing, primaryButton, secondaryButton } from "./styles";
 
-/** One question per cue, three answers each. Ends with the cues to read again. */
+/** Tactics from the card and things to spot, three answers each. Ends with the cues to read again. */
 export function CueQuiz({ side, end, onClose }: { side: Side; end: End; onClose: () => void }) {
+  const { actions } = useProto();
   const questions = getQuiz(side, end);
   /** The option picked for each question so far. */
   const [picks, setPicks] = useState<number[]>([]);
@@ -22,6 +24,11 @@ export function CueQuiz({ side, end, onClose }: { side: Side; end: End; onClose:
     started.current = true;
   }, [index]);
 
+  function next() {
+    if (index + 1 === questions.length) actions.update({ quizDone: true });
+    setIndex(index + 1);
+  }
+
   function restart() {
     setPicks([]);
     setIndex(0);
@@ -34,7 +41,7 @@ export function CueQuiz({ side, end, onClose }: { side: Side; end: End; onClose:
     return (
       <Sheet title="Cue quiz" height="tall" onClose={onClose}>
         <h3 ref={heading} tabIndex={-1} className="text-display-score text-heading outline-none">{questions.length - missed.length} of {questions.length} right</h3>
-        <p className="mt-1 text-body text-secondary">{missed.length ? "Read these again before you walk out." : "You know your cues. Switch off and enjoy it."}</p>
+        <p className="mt-1 text-body text-secondary">{missed.length ? `Read ${missed.length === 1 ? "this" : "these"} again before you walk out.` : "You know your cues. Switch off and enjoy it."}</p>
         <ul className="mt-3 divide-y divide-(--color-border-divider)">
           {missed.map((question) => <li key={question.id} className="py-3 text-body text-primary">{question.cue}</li>)}
         </ul>
@@ -51,7 +58,10 @@ export function CueQuiz({ side, end, onClose }: { side: Side; end: End; onClose:
   const right = pick === item.answer;
   return (
     <Sheet title="Cue quiz" height="tall" onClose={onClose}>
-      <p className="text-caption text-secondary">Question {index + 1} of {questions.length} · {ILLUSTRATIVE.toLowerCase()}</p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-caption text-secondary">Question {index + 1} of {questions.length}</p>
+        <span className="rounded-full border border-strong px-2 py-0.5 text-caption text-muted">{item.kind}</span>
+      </div>
       <div aria-hidden="true" className="mt-2 flex gap-1">
         {questions.map((question, i) => <span key={question.id} className={`h-1 flex-1 rounded-full ${i <= index ? "bg-brand-strong" : "bg-muted"}`} />)}
       </div>
@@ -79,7 +89,7 @@ export function CueQuiz({ side, end, onClose }: { side: Side; end: End; onClose:
         {answered && <><strong className="font-semibold">{right ? "Right." : "Not quite."}</strong> {item.cue}</>}
       </p>
       {answered && (
-        <button type="button" autoFocus onClick={() => setIndex(index + 1)} className={`mt-3 ${primaryButton}`}>
+        <button type="button" autoFocus onClick={next} className={`mt-3 ${primaryButton}`}>
           {index + 1 < questions.length ? "Next question" : "See your score"}
         </button>
       )}

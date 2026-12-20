@@ -1,5 +1,5 @@
 import type { PitchData } from "@/lib/raju-data";
-import { ConfidenceBadge } from "./Small";
+import { SourceNote } from "./Small";
 
 const head = "pb-2 text-center text-caption-semibold text-secondary";
 
@@ -62,7 +62,7 @@ export function DismissalGrid({ title, data, showBasis = true }: { title: string
           <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-sm bg-status-live" />Out 2 or more times</span>
           <span className="flex items-center gap-1.5"><span aria-hidden="true" className="size-3 rounded-sm bg-status-warning" />Out once</span>
         </div>
-        {showBasis && <ConfidenceBadge>{data.basis}</ConfidenceBadge>}
+        {showBasis && <SourceNote>{data.basis}</SourceNote>}
       </figcaption>
     </figure>
   );

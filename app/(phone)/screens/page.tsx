@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/raju/Icons";
-import { IllustrativeLabel, SectionHeader } from "@/components/raju/Small";
+import { Screen, ScreenHeader } from "@/components/raju/Screen";
+import { SectionHeader } from "@/components/raju/Small";
 import { focusRing, primaryButton, whiteCard } from "@/components/raju/styles";
 import { getReadiness, readinessRules } from "@/lib/raju-data";
 
-export const metadata: Metadata = { title: "Match prep prototype" };
+export const metadata: Metadata = { title: "All screens" };
 
-const score = getReadiness("hotel", { drillAdded: false, drillsDone: [], coachSignOff: false })!.reduce((a, b) => a + b, 0);
+const score = getReadiness("hotel", { drillsAdded: [], drillsDone: [], coachSignOff: false, quizDone: false })!.reduce((a, b) => a + b, 0);
 
 const flow = [
   `Home, two days out. Readiness is ${score}.`,
   "Tap R Mehta in Top threats.",
-  "Tap Face the over vs Mehta.",
-  "Pick an intent, then Next ball, until the over ends.",
-  "Tap Add yorker drill.",
-  `Back to Home. Readiness rises to ${score + readinessRules.yorkerDrill}.`,
+  "Tap Add to match card, under Watch for.",
+  "Tap Add yorker drill to practice plan.",
+  `Back to Home. Readiness rises to ${score + readinessRules.studyToDrill}.`,
 ];
 
 const screens = [
@@ -26,21 +26,21 @@ const screens = [
   { href: "/practice", title: "Practice", detail: "Drills that raise readiness" },
   { href: "/matchups/mehta", title: "Matchup detail, bowler", detail: "You vs R Mehta" },
   { href: "/matchups/rao", title: "Matchup detail, batter", detail: "You vs A Rao, wagon wheel and spike graph" },
-  { href: "/face-the-over", title: "Face the over", detail: "Pick a scenario, then play 6 balls" },
-  { href: "/clips", title: "Clips", detail: "Placeholder" },
-  { href: "/match-day-card", title: "Match day card", detail: "5 cues a side, quiz and print" },
-  { href: "/home?state=nets", title: "Home, nets", detail: "Placeholder with practice plan" },
-  { href: "/home?state=night", title: "Home, night", detail: "Placeholder" },
-  { href: "/home?state=after", title: "Home, after", detail: "Placeholder" },
+  { href: "/clips", title: "Clips", detail: "Every player, pick one to see his clips" },
+  { href: "/match-day-card", title: "Match day card", detail: "5 cues a side, quiz and share with analyst" },
+  { href: "/home?state=nets", title: "Home, nets", detail: "Practice plan and what is left" },
+  { href: "/home?state=night", title: "Home, night", detail: "Open the match day card, then sleep" },
+  { href: "/home?state=after", title: "Home, after", detail: "How he played and which cues worked" },
   { href: "/lab", title: "Lab", detail: "Shared parts, versions, reset demo" },
 ];
 
 export default function IndexPage() {
   return (
-    <main className="flex-1 space-y-3 bg-section p-3">
+    <Screen grey>
+    <ScreenHeader title="All screens" />
+    <main className="flex-1 space-y-3 p-3">
       <header className={whiteCard}>
-        <div className="mb-3 flex"><IllustrativeLabel /></div>
-        <h1 className="text-h1 text-heading">Match prep</h1>
+        <h2 className="text-h1 text-heading">Match prep</h2>
         <p className="mt-1 text-body text-secondary">
           A prototype built around the moments before a match. Phones are handed in at the stadium, so the team bus is the last look.
         </p>
@@ -71,5 +71,6 @@ export default function IndexPage() {
         </ul>
       </section>
     </main>
+    </Screen>
   );
 }

@@ -42,6 +42,7 @@ const groups = [
 // Written out in full so Tailwind can detect the class names.
 const typeClasses = [
   "text-display-score",
+  "text-display-story",
   "text-h1",
   "text-h2",
   "text-body-lg",

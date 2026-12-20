@@ -21,7 +21,7 @@ export function ResultStrip({ ball, call }: { ball: Ball; call: Call }) {
           {chosen.name}: {expected(ball, chosen)} expected, {risk(ball, chosen)}% {batting ? "out risk" : "wicket"}
         </p>
         <p className="mt-1 text-body-semibold text-primary">
-          {right ? "Best call." : `Better: ${find(call.best).name.toLowerCase()}.`}
+          {right ? batting && call.runs === 2 ? "Best call. You keep the strike." : "Best call." : `Better: ${find(call.best).name.toLowerCase()}.`}
         </p>
       </div>
     </section>

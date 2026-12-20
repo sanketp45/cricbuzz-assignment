@@ -20,22 +20,31 @@ function play(key: ScenarioKey, ids: string[]) {
 
 test("expected: p x runs x (1 minus out), to 1 decimal", () => {
   assert.equal(expected(first, bat("defend")), 0);
-  assert.equal(expected(first, bat("rotate")), 0.9); // .4275 + .24 + .184 + .097
-  assert.equal(expected(first, bat("boundary")), 3.4); // 1.08 + .85 + .96 + .54
-  assert.equal(expected(first, bat("digOut")), 1.2); // .864 + .235 + 0 + .095
+  assert.equal(expected(first, bat("twos")), 1.8); // .774 + .48 + .368 + .192
+  assert.equal(expected(first, bat("bigShot")), 3.4); // 1.08 + .85 + .96 + .54
+  assert.equal(expected(first, bat("digOut")), 1.5); // .864 + .47 + 0 + .19
 });
 
 test("risk: p x out, as a whole percentage", () => {
   assert.equal(risk(first, bat("defend")), 3);
-  assert.equal(risk(first, bat("rotate")), 5);
-  assert.equal(risk(first, bat("boundary")), 27);
+  assert.equal(risk(first, bat("twos")), 9);
+  assert.equal(risk(first, bat("bigShot")), 27);
   assert.equal(risk(first, bat("digOut")), 6);
 });
 
-test("bestCall: highest expected minus risk x 6", () => {
-  assert.equal(bestCall(first).id, "boundary"); // 3.43 - 1.61 beats 1.19 - .35
-  // Against a certain yorker the wicket is too dear.
-  assert.equal(bestCall({ ...first, probs: [100, 0, 0, 0] }).id, "digOut");
+test("bestCall: highest expected minus risk x 12", () => {
+  assert.equal(bestCall(first).id, "digOut"); // 1.52 - .70 beats 1.81 - 1.11 and 3.43 - 3.21
+  // With no yorker about, the big shot is worth it.
+  assert.equal(bestCall({ ...first, probs: [0, 0, 0, 100] }).id, "bigShot");
+});
+
+test("bestCall: the batting calls agree with the cues", () => {
+  const best = (key: ScenarioKey) => scenarios[key].balls.map((ball) => bestCall(ball).id);
+  assert.deepEqual(best("bat-chase"), ["digOut", "twos", "bigShot", "digOut", "bigShot", "digOut"]);
+  assert.deepEqual(best("bat-first"), ["digOut", "bigShot", "digOut", "bigShot", "twos", "digOut"]);
+  // The best call never gets you out, and it wins the chase.
+  for (const key of ["bat-chase", "bat-first"] as const) assert.equal(play(key, best(key)).calls.some((call) => call.out), false);
+  assert.equal(summarise(chase, play("bat-chase", best("bat-chase")).calls).result, "Chase complete");
 });
 
 test("bestCall: the bowler gets the safest ball for the conditions", () => {
@@ -43,18 +52,18 @@ test("bestCall: the bowler gets the safest ball for the conditions", () => {
   assert.equal(bestCall(scenarios["bowl-first"].balls[0]).id, "slower");
 });
 
-test("resolve: only Boundary to a yorker is out, everything else scores", () => {
-  assert.deepEqual(resolve(first, bat("boundary")), { delivery: 0, runs: 0, out: true });
+test("resolve: only Big shot to a yorker is out, everything else scores", () => {
+  assert.deepEqual(resolve(first, bat("bigShot")), { delivery: 0, runs: 0, out: true });
   for (const ball of chase.balls) {
     for (const intent of ball.book.intents) {
-      const out = intent.id === "boundary" && ball.actual === 0;
+      const out = intent.id === "bigShot" && ball.actual === 0;
       assert.deepEqual(resolve(ball, intent), { delivery: ball.actual, runs: out ? 0 : intent.runs[ball.actual], out });
     }
   }
 });
 
-test("Boundary on ball 1 gives OUT and ends the over", () => {
-  const picked = reduceOver(startOver("bat-chase"), { type: "pick", intent: "boundary" });
+test("Big shot on ball 1 gives OUT and ends the over", () => {
+  const picked = reduceOver(startOver("bat-chase"), { type: "pick", intent: "bigShot" });
   assert.equal(picked.calls[0].out, true);
   assert.equal(picked.over, true);
   assert.equal(picked.phase, "result");
@@ -65,7 +74,7 @@ test("Boundary on ball 1 gives OUT and ends the over", () => {
 
 test("pick locks the ball, next moves on, again starts over", () => {
   const picked = reduceOver(startOver("bat-chase"), { type: "pick", intent: "digOut" });
-  assert.equal(reduceOver(picked, { type: "pick", intent: "boundary" }), picked);
+  assert.equal(reduceOver(picked, { type: "pick", intent: "bigShot" }), picked);
   const second = reduceOver(picked, { type: "next" });
   assert.deepEqual([second.index, second.phase, second.calls.length], [1, "pick", 1]);
   assert.equal(reduceOver(second, { type: "next" }), second);
@@ -73,18 +82,18 @@ test("pick locks the ball, next moves on, again starts over", () => {
   assert.deepEqual(reduceOver(second, { type: "again" }), startOver("bat-chase"));
 });
 
-test("Dig out on all 6 balls gives 8 runs", () => {
+test("Dig out on all 6 balls gives 10 runs", () => {
   const state = play("bat-chase", Array(6).fill("digOut"));
   assert.equal(state.over, true);
-  assert.equal(summarise(chase, state.calls).result, "8 runs of 18"); // 2 1 0 2 1 2
-  assert.equal(goalLine(chase, state.calls), "Short by 10");
+  assert.equal(summarise(chase, state.calls).result, "10 runs of 18"); // 2 2 0 2 2 2
+  assert.equal(goalLine(chase, state.calls), "Short by 8");
 });
 
 test("reaching the target ends the over early", () => {
-  const state = play("bat-chase", ["digOut", "boundary", "boundary", "digOut", "boundary", "digOut"]);
+  const state = play("bat-chase", ["digOut", "twos", "bigShot", "digOut", "bigShot", "digOut"]);
   assert.equal(state.calls.length, 5);
   assert.equal(goalLine(chase, state.calls), "Won");
-  assert.equal(scoreLine(chase, state.calls), "MUM 186 · BLR 189/5 after 19.5 overs");
+  assert.equal(scoreLine(chase, state.calls), "MUM 186 · BLR 187/5 after 19.5 overs");
   assert.equal(summarise(chase, state.calls).result, "Chase complete");
 });
 
@@ -93,7 +102,7 @@ test("batting first shows par and a projected total", () => {
   assert.equal(goalLine(scenario, []), "Par 180");
   assert.match(scoreLine(scenario, []), /Projected 172$/);
   const state = play("bat-first", Array(6).fill("digOut"));
-  assert.match(scoreLine(scenario, state.calls), /BLR 165\/5 after 20 overs · Projected 165$/);
+  assert.match(scoreLine(scenario, state.calls), /BLR 168\/5 after 20 overs · Projected 168$/);
 });
 
 test("bowling options match the context file for his usual mix", () => {
@@ -117,4 +126,10 @@ test("data adds up", () => {
     for (const ball of scenarios[key].balls) assert.equal(total(ball.probs), 100);
   }
   assert.equal(total(zoneShares.flat()), 100);
+});
+
+test("no batting choice ends in a single, so Raju stays on strike", () => {
+  for (const key of ["bat-chase", "bat-first"] as const) for (const ball of scenarios[key].balls) for (const intent of ball.book.intents) assert.ok(intent.runs.every((runs) => runs % 2 === 0), intent.id);
+  // Twos alone keep him in, but do not win it: he still has to pick the moment for the big shot.
+  assert.equal(goalLine(chase, play("bat-chase", Array(6).fill("twos")).calls), "Short by 6");
 });

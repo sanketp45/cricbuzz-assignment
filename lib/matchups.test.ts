@@ -4,7 +4,7 @@ import { raoShare } from "./faceTheOver.ts";
 import { countShots, getSpikes, getZoneRuns, matchups, raoShots, type ShotFilter } from "./matchups.ts";
 import { getQuiz } from "./quiz.ts";
 import { batting, bowling, getTotals } from "./review.ts";
-import { clips, drills, getCues, getReadiness, getReadinessNote, getReadinessStage, getScore, homeStates, match, players, readinessRules } from "./raju-data.ts";
+import { captain, clips, drills, getCues, getReadiness, getReadinessNote, getReadinessStage, getScore, getShareLines, homeStates, inPlan, match, PART_MAX, players, routine } from "./raju-data.ts";
 
 test("every player has a matchup and real clips", () => {
   assert.deepEqual(Object.keys(matchups).sort(), players.map((p) => p.id).sort());
@@ -45,57 +45,79 @@ test("Rao's zones are the shares used in Face the over", () => {
   assert.deepEqual([share[1] + share[2], share[3] + share[4], share[5] + share[6], share[7] + share[0]], [0, 1, 2, 3].map(raoShare));
 });
 
-test("readiness text follows the stage and the progress", () => {
-  const start = { drillAdded: false, drillsDone: [] as string[], coachSignOff: false, scenariosDone: [] as string[] };
-  const all = ["bat-first", "bat-chase", "bowl-first", "bowl-chase"];
-  assert.match(getReadinessNote("hotel", start), /Start with Mehta/);
-  assert.match(getReadinessNote("hotel", { ...start, drillAdded: true }), /rehearse an over/);
-  assert.match(getReadinessNote("hotel", { ...start, drillAdded: true, scenariosDone: all.slice(1) }), /1 more over\./);
-  assert.match(getReadinessNote("nets", start), /^2 drills left.*googly reads/);
-  assert.match(getReadinessNote("nets", { ...start, drillAdded: true }), /^3 drills left.*yorker drill/);
-  assert.match(getReadinessNote("nets", { ...start, drillsDone: ["spin", "wide"] }), /sign off/);
-  assert.match(getReadinessNote("nets", { ...start, drillsDone: ["spin", "wide"], coachSignOff: true }), /recover/);
-  assert.match(getReadinessNote("night", { ...start, scenariosDone: all }), /All 4 overs/);
-  assert.deepEqual([48, 61, 89, 100].map(getReadinessStage), ["Getting started", "On track", "Nearly there", "Match ready"]);
+const nothing = { drillsAdded: [] as string[], drillsDone: [] as string[], coachSignOff: false, quizDone: false };
+const practiced = { drillsAdded: ["yorker", "wide"], drillsDone: drills.map((drill) => drill.id), coachSignOff: true, quizDone: false };
+
+test("readiness text follows the stage and names what is missing", () => {
+  assert.match(getReadinessNote("hotel", nothing), /Start with Mehta/);
+  assert.match(getReadinessNote("hotel", { ...nothing, drillsAdded: ["yorker"] }), /Yorker drill.*check the ground/);
+  assert.match(getReadinessNote("hotel", { ...nothing, drillsAdded: ["wide"] }), /Start with Mehta/);
+  assert.match(getReadinessNote("hotel", { ...nothing, drillsAdded: ["yorker", "wide"] }), /^2 drills are set/);
+  assert.match(getReadinessNote("nets", nothing), /^1 drill left.*googly reads/);
+  assert.match(getReadinessNote("nets", { ...nothing, drillsAdded: ["yorker", "wide"] }), /^3 drills left.*yorker drill/);
+  assert.match(getReadinessNote("nets", { ...nothing, drillsDone: ["spin"], coachSignOff: true }), /^2 drills are missing.*yorker drill for Mehta/);
+  assert.match(getReadinessNote("nets", { ...nothing, drillsAdded: ["yorker"], drillsDone: ["spin", "yorker"], coachSignOff: true }), /^One drill is missing.*wide yorker drill for Rao/);
+  assert.match(getReadinessNote("nets", { ...practiced, coachSignOff: false }), /sign off/);
+  assert.match(getReadinessNote("nets", practiced), /complete.*quiz and rest/);
+  assert.match(getReadinessNote("night", nothing), /not finished/);
+  assert.match(getReadinessNote("night", practiced), /One thing left.*quiz/);
+  assert.match(getReadinessNote("night", { ...practiced, quizDone: true }), /match ready/);
+  assert.deepEqual([25, 57, 75, 85, 100].map(getReadinessStage), ["Getting started", "On track", "On track", "Nearly there", "Match ready"]);
 });
 
-test("readiness parts add up to the score, and every tick adds its points", () => {
+test("every part stays within 25, and only a finished part is full", () => {
   for (const state of ["hotel", "nets", "night"] as const) {
-    const base = getScore(homeStates[state].readiness!);
-    for (const drillAdded of [false, true]) {
-      const open = drills.filter((drill) => !drill.needsAdding || drillAdded).map((drill) => drill.id);
+    for (const drillsAdded of [[], ["yorker"], ["wide"], ["yorker", "wide"]]) {
+      const open = inPlan(drillsAdded).map((drill) => drill.id);
       for (let mask = 0; mask < 2 ** open.length; mask++) {
-        for (const coachSignOff of [false, true]) {
+        for (const coachSignOff of [false, true]) for (const quizDone of [false, true]) {
           const drillsDone = open.filter((_, i) => mask & (1 << i));
-          const parts = getReadiness(state, { drillAdded, drillsDone, coachSignOff })!;
-          const expected = base + (drillAdded ? readinessRules.yorkerDrill : 0) + drillsDone.length * readinessRules.drillDone + (coachSignOff ? readinessRules.coachSignOff : 0);
-          assert.equal(parts[0] + parts[1] + parts[2] + parts[3], expected);
-          assert.ok(expected <= 100 && parts.every(Number.isInteger));
+          const progress = { drillsAdded, drillsDone, coachSignOff, quizDone };
+          const parts = getReadiness(state, progress)!;
+          assert.ok(parts.every((points) => Number.isInteger(points) && points >= 0 && points <= PART_MAX));
+          // Practice is full exactly when every drill is ticked and the coach has signed off.
+          assert.equal(parts[2] === PART_MAX, drillsDone.length === drills.length && coachSignOff);
+          // "Match ready" and 100 always arrive together.
+          assert.equal(getScore(parts) === 100, state === "night" && /match ready/.test(getReadinessNote(state, progress)));
         }
       }
     }
   }
 });
 
-test("the quiz has one fair question for each cue", () => {
+test("the score tells the same story as the Figma journey", () => {
+  const score = (state: "hotel" | "nets" | "night", progress: typeof nothing) => getScore(getReadiness(state, progress)!);
+  assert.deepEqual([score("hotel", nothing), score("hotel", { ...nothing, drillsAdded: ["yorker"] })], [25, 30]);
+  assert.equal(score("nets", { ...nothing, drillsAdded: ["yorker", "wide"], drillsDone: ["yorker"] }), 57);
+  assert.deepEqual(getReadiness("nets", practiced), [25, 10, 25, 15]);
+  assert.deepEqual([score("night", practiced), score("night", { ...practiced, quizDone: true })], [85, 100]);
+});
+
+test("the quiz asks one fair question for each cue, then Mehta's slower ball", () => {
   for (const side of ["first", "chase"] as const) {
     for (const end of ["kumble", "dravid"] as const) {
       const quiz = getQuiz(side, end);
-      assert.deepEqual(quiz.map((item) => item.cue), getCues(side, end).map((cue) => cue.text));
+      assert.deepEqual(quiz.map((item) => item.cue), [...getCues(side, end).map((cue) => cue.text), "Slower ball: split fingers, ball held deep."]);
       for (const { question, options, answer, id, cue } of quiz) {
         assert.ok(question && options.length === 3 && new Set(options).size === 3 && options[answer], id);
         // The last word of the right answer is in the cue.
         const key = id === "short-side" ? options[answer].split(" ")[0] : options[answer].split(" ").at(-1)!;
         assert.ok(cue.toLowerCase().includes(key.toLowerCase()), `${id}: ${key}`);
       }
+      const short = quiz.find((item) => item.id === "short-side")!;
+      assert.match(short.options[short.answer], end === "kumble" ? /^Leg side, 58m$/ : /^Off side, 58m$/);
+      // The right answer is not always in the same place.
+      assert.equal(new Set(quiz.map((item) => item.answer)).size > 1, true);
     }
   }
 });
 
-test("a fully ticked Night reaches match ready", () => {
-  const parts = getReadiness("night", { drillAdded: true, drillsDone: drills.map((drill) => drill.id), coachSignOff: true })!;
-  assert.equal(getScore(parts), 100);
-  assert.equal(getReadinessStage(100), "Match ready");
+test("the analyst gets both sides and Watch for, never the routine or the message", () => {
+  const text = getShareLines("kumble", ["mehta"]).join("\n");
+  for (const side of ["first", "chase"] as const) for (const cue of getCues(side, "kumble")) assert.ok(text.includes(cue.text));
+  assert.match(text, /If we bat first[^]*If we chase[^]*Watch for\nR Mehta\. Slower ball: split fingers/);
+  for (const line of [...routine, captain.note]) assert.ok(!text.includes(line));
+  assert.ok(!getShareLines("kumble", []).includes("Watch for"));
 });
 
 test("every countdown runs to the match start", () => {

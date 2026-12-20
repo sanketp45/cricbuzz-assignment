@@ -1,25 +1,9 @@
-import { ILLUSTRATIVE, threatLabels, type Threat } from "@/lib/raju-data";
+import { threatLabels, type Threat } from "@/lib/raju-data";
 import { focusRing } from "./styles";
 
-export function IllustrativeLabel() {
-  return (
-    <span className="inline-block shrink-0 rounded-full border border-strong px-2 py-0.5 text-caption text-muted">
-      {ILLUSTRATIVE}
-    </span>
-  );
-}
-
-export function ConfidenceBadge({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="flex items-center gap-1.5 text-caption text-secondary">
-      <span aria-hidden="true" className="flex items-end gap-0.5">
-        <span className="h-1.5 w-1 rounded-sm bg-current" />
-        <span className="h-2 w-1 rounded-sm bg-current" />
-        <span className="h-2.5 w-1 rounded-sm bg-current" />
-      </span>
-      {children}
-    </p>
-  );
+/** Says which balls or matches the numbers come from. */
+export function SourceNote({ children, className = "text-secondary" }: { children: React.ReactNode; className?: string }) {
+  return <p className={`text-caption italic ${className}`}><span aria-hidden="true">*</span>{children}</p>;
 }
 
 const threatClasses: Record<Threat, string> = {

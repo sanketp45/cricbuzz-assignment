@@ -1,5 +1,5 @@
 import { variants, type BarsVariant } from "./variants";
-import { ConfidenceBadge } from "./Small";
+import { SourceNote } from "./Small";
 
 export interface Bar { id: string; label: string; value: number; display: string }
 
@@ -33,7 +33,7 @@ export function ProbabilityBars({ label, bars, basis, variant = variants.probabi
           );
         })}
       </ul>
-      <div className="mt-4"><ConfidenceBadge>{basis}</ConfidenceBadge></div>
+      <div className="mt-4"><SourceNote>{basis}</SourceNote></div>
     </div>
   );
 }

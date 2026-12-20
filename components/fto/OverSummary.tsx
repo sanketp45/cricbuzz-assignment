@@ -1,21 +1,23 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import { Icon } from "@/components/raju/Icons";
-import { ConfidenceBadge } from "@/components/raju/Small";
-import { focusRing, primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
+import { SourceNote } from "@/components/raju/Small";
+import { primaryButton, secondaryButton, whiteCard } from "@/components/raju/styles";
 import type { Scenario } from "@/lib/faceTheOver";
 import { scoreLine, summarise, type Call } from "@/lib/faceTheOverEngine";
 import { useProto } from "@/lib/proto-store";
-import { readinessRules } from "@/lib/raju-data";
+import { drills } from "@/lib/raju-data";
 
 export function OverSummary({ scenario, calls, onAgain }: { scenario: Scenario; calls: Call[]; onAgain: () => void }) {
-  const { drillAdded, homeHref, actions } = useProto();
+  const { drillsAdded, actions } = useProto();
   const { result, runs, weakSpot } = summarise(scenario, calls);
   const { intents, deliveries, mode } = scenario.balls[0].book;
   const intentName = (id: string) => intents.find((intent) => intent.id === id)!.name;
   const deliveryName = (call: Call) => (mode === "bat" ? deliveries[call.delivery].name : `Rao went ${deliveries[call.delivery].name}`);
+
+  const drill = drills.find(({ from }) => from === (mode === "bat" ? "mehta" : "rao"))!;
+  const added = drillsAdded.includes(drill.id);
 
   useEffect(() => actions.finishScenario(scenario.key), [actions, scenario.key]);
 
@@ -56,15 +58,14 @@ export function OverSummary({ scenario, calls, onAgain }: { scenario: Scenario; 
             ? <>Ball {weakSpot.ball}, {deliveryName(weakSpot)}. You chose {intentName(weakSpot.intent).toLowerCase()}. <strong>Best call: {intentName(weakSpot.best).toLowerCase()}.</strong></>
             : "None this time. Every call was the best one."}
         </p>
-        <ConfidenceBadge>{scenario.sample}</ConfidenceBadge>
+        <SourceNote>{scenario.sample}</SourceNote>
       </div>
 
       <div className="space-y-2">
         <button type="button" onClick={onAgain} className={secondaryButton}>Again</button>
-        <button type="button" aria-pressed={drillAdded} onClick={actions.addDrill} className={drillAdded ? secondaryButton : primaryButton}>
-          {drillAdded ? <><Icon name="check" /> Drill added · readiness +{readinessRules.yorkerDrill}</> : "Add yorker drill"}
+        <button type="button" aria-pressed={added} onClick={() => actions.addDrill(drill.id)} className={added ? secondaryButton : primaryButton}>
+          {added ? <><Icon name="check" /> Added to practice plan</> : `Add ${drill.short}`}
         </button>
-        <Link href={homeHref} className={`flex min-h-11 items-center justify-center rounded-lg text-body-medium text-link ${focusRing}`}>Back to Home</Link>
       </div>
     </section>
   );

@@ -10,11 +10,10 @@ import { PitchView, type PitchZone } from "@/components/fto/PitchView";
 import { ResultStrip } from "@/components/fto/ResultStrip";
 import { WhereDrawer } from "@/components/fto/WhereDrawer";
 import { Icon } from "@/components/raju/Icons";
-import { Screen, scrollToTop } from "@/components/raju/Screen";
-import { IllustrativeLabel } from "@/components/raju/Small";
+import { Screen, scrollToTop, useGoBack } from "@/components/raju/Screen";
 import { focusRing, primaryButton } from "@/components/raju/styles";
 import { DELIVERIES, endCue, scenarios, type ScenarioKey, type ZoneId } from "@/lib/faceTheOver";
-import { reduceOver, risk, startOver } from "@/lib/faceTheOverEngine";
+import { reduceOver, risk, startOver, type OverState } from "@/lib/faceTheOverEngine";
 import { useProto } from "@/lib/proto-store";
 import { getGroundView, ground, type End } from "@/lib/raju-data";
 
@@ -25,14 +24,19 @@ export function Play() {
   const mode = params.get("mode") === "bowl" ? "bowl" : "bat";
   const innings = params.get("innings") === "first" ? "first" : "chase";
   const end = params.get("end") === "dravid" ? "dravid" : "kumble";
-  return <Over key={`${mode}-${innings}-${end}-${overRun}`} scenarioKey={`${mode}-${innings}`} end={end} />;
+  const run = `${mode}-${innings}-${end}-${overRun}`;
+  return <Over key={run} run={run} scenarioKey={`${mode}-${innings}`} end={end} />;
 }
 
-function Over({ scenarioKey, end }: { scenarioKey: ScenarioKey; end: End }) {
+/** The over in progress, so watching a clip and coming back does not start it again. */
+let paused: { run: string; state: OverState } | null = null;
+
+function Over({ run, scenarioKey, end }: { run: string; scenarioKey: ScenarioKey; end: End }) {
   const scenario = scenarios[scenarioKey];
-  const [state, dispatch] = useReducer(reduceOver, scenarioKey, startOver);
+  const [state, dispatch] = useReducer(reduceOver, scenarioKey, (key) => (paused?.run === run ? paused.state : startOver(key)));
+  useEffect(() => { paused = { run, state }; }, [run, state]);
   /** The ball has reached its zone, so the result can show. */
-  const [landed, setLanded] = useState(false);
+  const [landed, setLanded] = useState(state.phase === "result");
   const [target, setTarget] = useState<ZoneId | null>(null);
   const [drawer, setDrawer] = useState<{ zone: ZoneId | null } | null>(null);
 
@@ -74,7 +78,7 @@ function Over({ scenarioKey, end }: { scenarioKey: ScenarioKey; end: End }) {
 
   return (
     <Screen grey>
-      <PlayHeader end={end} />
+      <PlayHeader back={`/matchups/${batting ? "mehta" : "rao"}`} end={end} />
       <main className="flex-1 space-y-2 p-3">
         {state.phase === "summary" ? (
           <OverSummary scenario={scenario} calls={state.calls} onAgain={() => move("again")} />
@@ -90,7 +94,6 @@ function Over({ scenarioKey, end }: { scenarioKey: ScenarioKey; end: End }) {
                 max={batting ? 55 : 14}
                 selected={target}
                 onZone={batting ? openDrawer : (id) => { if (state.phase === "pick") setTarget(id); }}
-                onHold={batting ? undefined : openDrawer}
                 ball={call && {
                   key: String(state.index),
                   zone: batting ? DELIVERIES[call.delivery].id : (call.intent as ZoneId),
@@ -98,13 +101,13 @@ function Over({ scenarioKey, end }: { scenarioKey: ScenarioKey; end: End }) {
                   onLand: land,
                 }}
               />
-              {!batting && (
-                <button type="button" aria-haspopup="dialog" aria-label="Where Rao scores" onClick={(event) => openDrawer(null, event.currentTarget)} className={`absolute right-2 bottom-11 flex size-11 items-center justify-center rounded-full bg-page text-link shadow-sm ${focusRing}`}>
-                  <Icon name="info" />
-                </button>
-              )}
-              <div className="flex min-h-8 items-center px-3 text-caption text-secondary">
-                {batting ? "Tap a zone to see where he lands it" : "Tap a zone to aim, hold to see where he scores"}
+              <div className="flex min-h-11 items-center justify-between gap-2 px-3 text-caption text-secondary">
+                {batting ? "Tap a zone to see where he lands it" : (
+                  <>
+                    Tap a zone to aim
+                    <button type="button" aria-haspopup="dialog" onClick={(event) => openDrawer(null, event.currentTarget)} className={`min-h-11 rounded-lg text-body-medium text-link ${focusRing}`}>See where Rao generally scores</button>
+                  </>
+                )}
               </div>
             </section>
 
@@ -136,8 +139,9 @@ function Over({ scenarioKey, end }: { scenarioKey: ScenarioKey; end: End }) {
   );
 }
 
-function PlayHeader({ end }: { end: End }) {
+function PlayHeader({ back, end }: { back: string; end: End }) {
   const view = getGroundView(end);
+  const goBack = useGoBack(back);
   const [open, setOpen] = useState(false);
   const tip = useRef<HTMLDivElement>(null);
 
@@ -155,12 +159,11 @@ function PlayHeader({ end }: { end: End }) {
 
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-1 border-b border-default bg-page pr-3 pl-1">
-      <Link href="/face-the-over" aria-label="Close, back to scenarios" className={`flex size-11 shrink-0 items-center justify-center rounded-full ${focusRing}`}>
+      <Link href={back} onClick={goBack} aria-label="Close" className={`flex size-11 shrink-0 items-center justify-center rounded-full ${focusRing}`}>
         <Icon name="close" />
       </Link>
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-body-bold text-heading">Face the over</h1>
-        <IllustrativeLabel />
       </div>
       <div ref={tip} className="relative">
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={`min-h-11 rounded-xl border border-strong px-3 text-left text-caption text-secondary ${focusRing}`}>

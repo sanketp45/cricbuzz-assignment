@@ -1,4 +1,4 @@
-import { ConfidenceBadge } from "@/components/raju/Small";
+import { SourceNote } from "@/components/raju/Small";
 import { ZONE_LENGTHS, ZONE_LINES, zoneRecords, zoneShares } from "@/lib/faceTheOver";
 import { LEFT_ARM_SAMPLE } from "@/lib/raju-data";
 import type { Cell } from "./ZoneGrid";
@@ -19,7 +19,7 @@ export function ZoneDetail({ cell }: { cell: Cell | null }) {
               </div>
             ))}
           </dl>
-          <ConfidenceBadge>{LEFT_ARM_SAMPLE}</ConfidenceBadge>
+          <SourceNote>{LEFT_ARM_SAMPLE}</SourceNote>
         </>
       ) : (
         <p className="text-center text-body text-secondary">Tap a cell to see your record in that zone</p>

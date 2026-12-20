@@ -11,9 +11,11 @@ npm run build
 
 ## Structure
 
+- `app/page.tsx`: the start page, the journey in five steps. The shared link always opens here.
 - `app/(phone)/`: screens. Routes added here get the phone frame automatically (full width on mobile, 375x812 on desktop).
 - `app/tokens/`: the `/tokens` page, showing every color and type style. It reads `globals.css`, so it always matches the code.
 - `app/_components/PhoneFrame.tsx`: the phone frame.
+- `lib/story.ts`, `components/story/`: the five chapter notes around the app. Beside the phone on a laptop, on their own pages on a phone.
 - `components/raju/`: shared components. `variants.ts` picks the version used in screens. See them all at `/lab`.
 - `lib/raju-data.ts`: every number and cue. All made up.
 - `components/fto/`: parts of Face the over.
@@ -78,6 +80,7 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | Class | Size / line height (px) | Weight |
 | --- | --- | --- |
 | `text-display-score` | 30/36 | 700 |
+| `text-display-story` | 40/48 | 700 |
 | `text-h1` | 20/28 | 700 |
 | `text-h2` | 18/28 | 700 |
 | `text-body-lg` | 18/28 | 400 |

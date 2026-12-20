@@ -1,9 +1,12 @@
 "use client";
 
 import { useProto } from "@/lib/proto-store";
-import { captain, getCues, getWatchCues, ILLUSTRATIVE, match, printNote, routine, sideLabels, type Side } from "@/lib/raju-data";
+import { getCues, getWatchCues, match, sideLabels, type Side } from "@/lib/raju-data";
 
-/** Hidden on screen. Printing any page in the phone frame prints this, one side per sheet. */
+/**
+ * The analyst's print. Hidden on screen. Printing any page in the phone frame gives this, one side per sheet.
+ * Cues only: the walk out routine and the captain's message are private, so they stay on the phone.
+ */
 export function PrintCard() {
   const { end, watchForAdded } = useProto();
   const watch = getWatchCues(watchForAdded);
@@ -26,15 +29,9 @@ export function PrintCard() {
           {watch.length > 0 && (
             <>
               <h2 className="mt-3 text-body-bold">Watch for</h2>
-              {watch.map(({ player, cues }) => <p key={player.id} className={watch.length > 2 ? "text-caption" : "text-note"}><strong>{player.name}.</strong> {cues.map((cue) => cue.text).join(" ")}</p>)}
+              {watch.map(({ player, cues }) => <p key={player.id} className={watch.length > 2 ? "text-caption" : "text-note"}><strong>{player.name}.</strong> {cues.map((cue) => <span key={cue.id}><strong>{cue.delivery}:</strong> {cue.cue}. </span>)}</p>)}
             </>
           )}
-          <h2 className="mt-3 text-body-bold">Walk out routine</h2>
-          <ol className="text-body-relaxed">
-            {routine.map((step, i) => <li key={step}>{i + 1}. {step}</li>)}
-          </ol>
-          <p className="mt-3 text-body-relaxed"><strong>{captain.role} {captain.name}.</strong> {captain.note}</p>
-          <p className="mt-3 text-caption">{printNote} {ILLUSTRATIVE}.</p>
         </section>
       ))}
     </div>
