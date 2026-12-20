@@ -11,7 +11,7 @@ npm run build
 
 ## Structure
 
-- `app/(phone)/page.tsx`: the start page, a black phone with a Start button and the journey in five steps. The shared link always opens here.
+- `app/(phone)/page.tsx`: the start page, the first screen under a dark overlay with a Start button and the journey in five steps. The shared link always opens here.
 - `app/(phone)/`: screens. Routes added here get the phone frame automatically (full width on mobile, 375x812 on desktop).
 - `app/tokens/`: the `/tokens` page, showing every color and type style. It reads `globals.css`, so it always matches the code.
 - `app/_components/PhoneFrame.tsx`: the phone frame.
@@ -62,6 +62,7 @@ Defined in `app/globals.css`. Use only these semantic classes in components, nev
 | `--color-text-danger`, `-warning` | `text-danger`, `text-warning` | Red and amber text on light fills |
 | `--color-bg-danger-subtle`, `-warning-subtle` | `bg-danger-subtle`, `bg-warning-subtle` | Threat badges |
 | `--color-bg-scrim` | none | Dims the screen behind a sheet |
+| `--color-bg-start-scrim` | none | Dims the first screen behind Start |
 | `--color-bg-info` | `bg-info` | Format badge |
 | `--color-bg-strip` | `bg-strip` | Action strip on the match card |
 | `--color-threat-high`, `-medium`, `-low` | `bg-threat-*`, `border-threat-*` | Threat level: red, amber, grey |

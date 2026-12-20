@@ -51,6 +51,7 @@
   --color-bg-story-bar: var(--neutral-500);      /* Step bars that are not open */
   --color-border-story: var(--neutral-500);      /* Lines on the chapter note */
   --color-bg-scrim: rgba(17,24,39,0.6);          /* Dims the screen behind a sheet */
+  --color-bg-start-scrim: rgba(0,0,0,0.75);      /* Dims the first screen behind Start */
   --color-bg-data-muted: var(--gray-300);        /* Chart bars that are not the highlight */
   --color-border-default: var(--gray-200);       /* Card outlines and tab underline */
   --color-border-strong: var(--gray-300);        /* Inputs and heavier outlines */
